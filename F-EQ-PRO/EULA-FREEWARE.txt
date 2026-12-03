@@ -1,0 +1,81 @@
+F-EQ PRO — FREEWARE BINARY END-USER LICENCE
+Version 1.0 — 3 December 2026
+Copyright (c) 2026 FAZIL IRAK. All rights reserved.
+
+1. Product and licensor
+This licence applies to the authorised, compiled F-EQ PRO software and its
+accompanying original documentation and artwork (the Software). The licensor
+is FAZIL IRAK, an individual developer using that publishing name. This name
+does not represent a statement that a separate company has been incorporated.
+Third-party components are addressed in section 6.
+
+2. Free use
+Subject to this licence, you receive a worldwide, non-exclusive, royalty-free
+licence to install and use this released version on computers you own or
+control, for personal, educational and commercial audio work. You may make
+backup copies. There is no licence fee, expiry period or required subscription
+for this version. You retain all rights you otherwise have in your recordings
+and other output; no royalty or attribution to FAZIL IRAK is required for them.
+Free use does not grant ownership of the Software or its source code.
+
+3. Copies and redistribution
+You may redistribute complete, unmodified copies of this binary distribution,
+including this licence, the third-party notices and all accompanying licence
+files. Do not misrepresent authorship, remove notices, rebrand the Software or
+imply an endorsement by FAZIL IRAK or any third-party author. FAZIL IRAK offers
+this release free of charge. Rights of redistribution or sale independently
+conferred by applicable third-party terms remain unaffected by this licence.
+
+4. Closed source
+No licence to obtain, publish or distribute the original F-EQ PRO source code,
+or to modify, translate or create derivative versions of the Software, is
+granted. You may not reverse engineer, decompile or disassemble the Software,
+except where applicable law permits this despite a contractual restriction or
+where the relevant third-party licence expressly allows it. All rights not
+expressly granted are reserved. This is not an open-source licence.
+
+5. Updates and ending use
+Future updates, support and compatibility with every host or system are not
+promised. A later version's different terms do not replace this licence for
+the copy you already received. You may end your use at any time by deleting
+your copies. FAZIL IRAK may terminate the permissions under this licence for
+a material breach that remains uncorrected for 30 days after written notice.
+Termination does not affect rights independently granted by third parties.
+
+6. Third-party rights
+Components identified in THIRD_PARTY_NOTICES.md and licenses/ remain owned by
+their respective authors and subject to their applicable terms. Those terms
+prevail for those components if they conflict with this licence. Nothing here
+restricts rights they grant, imposes this proprietary licence on those
+components, or requires you to license your audio output. Source-code rights
+are determined by the applicable component licence, not by this document.
+
+7. Warranty and liability
+To the fullest extent permitted by applicable law, the Software is provided
+AS IS and AS AVAILABLE, without express or implied warranty, including
+merchantability, fitness for a particular purpose and non-infringement.
+Uninterrupted or error-free operation is not guaranteed. Keep backups of your
+audio projects. To the fullest extent permitted by law, FAZIL IRAK is not
+liable for indirect or consequential loss, lost profits, lost data or business
+interruption resulting from use of the Software. Nothing excludes liability
+for fraud, wilful misconduct, death or personal injury caused by negligence,
+or any liability or consumer right that the law does not allow to be excluded.
+
+8. Acceptance and language
+Please read these terms before installing or using the Software. If you do
+not agree, do not install or use it. If a provision is unenforceable, the
+remaining provisions continue to apply to the extent permitted by law.
+The English text is the operative licence; the Turkish explanation below
+does not reduce mandatory rights under applicable local law.
+
+TURKCE ACIKLAMA
+F-EQ PRO'nun bu derlenmis surumunu kendi kontrolunuzdeki bilgisayarlarda
+kisisel, egitim ve ticari muzik/ses islerinizde ucretsiz ve sure siniri
+olmadan kullanabilirsiniz. Kayitlariniz icin telif ucreti veya atif gerekmez.
+Paket; lisanslari ve bildirimleri korunarak, degistirilmeden paylasilabilir.
+FAZIL IRAK bu surumu ucretsiz sunar. Kaynak kodu yayinlama veya yazilimi
+degistirme hakki verilmez. Ucuncu taraf lisanslarinin ve emredici hukukun
+tanidigi haklar saklidir. Yazilim mevcut haliyle sunulur; gelecek guncelleme,
+her DAW ile uyumluluk ve kesintisiz calisma taahhudu yoktur. Kanunen
+kaldirilamayan tuketici haklari ve sorumluluklar korunur. Ayrintili kosullar
+yukaridaki Ingilizce metindedir.

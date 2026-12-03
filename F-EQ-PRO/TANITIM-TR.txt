@@ -1,0 +1,56 @@
+F-EQ PRO
+Tonunu şekillendir. Dinamikleri kontrol et.
+
+F-EQ PRO, hassas frekans düzenleme ile dinamik ve spektral işlemeyi geniş bir EQ çalışma alanında birleştirir. 24 banda kadar esnek kontrol, bant başına kanal yönlendirmesi ve ihtiyacın olduğunda açılan kompakt panellerle sesine odaklan.
+
+Clean ile transparan ton düzenlemesi yap; Gentle, Warm ve Tape Saturation ile sesine karakter ekle. İster bir vokalde rezonansları kontrol et, ister bas ve kick arasında yer aç, ister miksinin genel dengesini düzenle.
+
+ÖNE ÇIKAN ÖZELLİKLER
+
+• 24 banda kadar EQ: Bell, Low/High Shelf, Low/High Cut, Notch, Band Pass, Tilt Shelf, Flat Tilt ve All Pass. Kesim filtrelerinde 12–96 dB/oct, 12 dB adımlı eğimler.
+• Dinamik EQ: desteklenen çan, raf ve tilt filtrelerinde bağımsız threshold, ratio, attack, release, knee ve range. Aşağı/yukarı sıkıştırma, aşağı/yukarı genişletme ve aralıkla sınırlı gating.
+• Spectral Dynamics: bant içindeki frekans bileşenlerine daha seçici müdahale. Standard, Fine ve Deep çözünürlükleri.
+• Sidechain: harici tetikleme, bağımsız detektör filtresi ve sidechain dinleme. Harici yönlendirme desteği kullanılan DAW'a bağlıdır.
+• Bant başına Stereo, Mid, Side, Left ve Right işleme.
+• Zero Latency, Natural Phase ve Linear Phase seçenekleri. Clean + Dynamic EQ ile Zero Latency yolu ek işlem gecikmesi oluşturmaz; diğer modlar gecikme ekleyebilir.
+• Clean, Gentle, Warm ve Tape Saturation karakterleri. Doygunluğu mevcut Output panelindeki Drive ile ayarla.
+• EQ Sketch ile eğri çizimi, Spectrum Grab ile rezonans tepelerini yakalama ve çoklu bant seçimi.
+• EQ Match ile yakalanan girişin veya WAV/AIFF/FLAC referansının tonal dengesinden bir başlangıç eğrisi oluşturma.
+• Pre, Post ve harici spektrum analizi; çözünürlük, görüntüleme aralığı, eğim, hız ve Freeze kontrolleri.
+• A/B, Undo/Redo, EQ sıfırlama, presetler, bant solo, Delta dinleme, polarity ve wet/dry.
+• İsteğe bağlı piyano klavyesi, MIDI Learn, yeniden boyutlandırılabilir pencere ve farklı skin seçenekleri. Skin ile pencere boyutu sonraki açılış için hatırlanır.
+
+ÜCRETSİZ İNDİR
+
+Sürüm: 0.6.6 — Windows x64
+Formatlar: VST3, CLAP ve Standalone
+Lisans: Ücretsiz kullanım / kapalı kaynak
+Geliştirici: FAZIL IRAK
+
+Windows paketi hazırlanmıştır; herkese açık indirme bağlantısı henüz yayımlanmamıştır. Binary yayını onaylandıktan sonra bu bölüme indirme bağlantısı eklenecektir.
+
+Bu sürüm kişisel ve ticari ses/müzik çalışmalarında ücretsiz kullanılabilir. Kaynak kodu açık değildir. Ayrıntılı koşullar paketteki EULA-FREEWARE.txt dosyasındadır. macOS, Linux, AU ve AAX/AudioSuite sürümleri bu pakette bulunmaz.
+
+KURULUM
+
+1. ZIP dosyasını indirip bir klasöre çıkar. Kurulumdan önce EULA-FREEWARE.txt dosyasını oku.
+2. Eski sürümü değiştireceksen F-EQ PRO'yu kullanan DAW ve uygulamaları kapat.
+3. VST3 için “F-EQ PRO.vst3” klasörünü, içindeki Contents klasörüyle birlikte şu dizine kopyala:
+   C:\Program Files\Common Files\VST3\
+4. CLAP için “F-EQ PRO.clap” dosyasını DAW'ının CLAP arama klasörüne kopyala. Yaygın konum:
+   C:\Program Files\Common Files\CLAP\
+5. DAW'ını aç, eklentileri yeniden tarat ve F-EQ PRO'yu yükle. Hostunun desteklediği formatı seçmen yeterli.
+6. Bağımsız kullanmak istersen “F-EQ PRO.exe” dosyasını çıkardığın, yazılabilir klasörden çalıştırıp ses aygıtını seç.
+
+Program Files dizinine kopyalama yönetici izni isteyebilir. ZIP otomatik kurulum yapmaz.
+
+MSVCP140 veya VCRUNTIME140 eksik hatası alırsan Microsoft'un resmi sayfasından güncel Visual C++ v14 x64 Redistributable paketini kur ve DAW'ını yeniden başlat:
+https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist
+
+Kaldırmak için DAW'ı kapat, kopyaladığın eklenti dosyalarını sil ve yeniden tarat. Bu işlem DAW projelerini veya kullanıcı presetlerini silmez.
+
+Paket içindeki SHA256.json ve ayrı ZIP özeti dosyaları indirme bütünlüğünü kontrol etmek içindir. Hash değerleri yayıncı kimliğini doğrulayan kod imzası değildir.
+
+Bu sürüm otomatik ses işleme ve host testlerinden geçirilmiştir. Her DAW ve ses aygıtında aynı performans garanti edilmez; dinleme değerlendirmesi ve gerçek DAW kabulü ayrı kontrollerdir. Gecikmeyi değiştiren mod seçimleri, host çalması durduğunda uygulanır.
+
+© 2026 FAZIL IRAK. Tüm hakları saklıdır.

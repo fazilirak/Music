@@ -2,7 +2,7 @@
 
 Independent music software and development resources by [FAZIL AHMET IRAK](https://fazilirak.com).
 
-[Explore all seven products — Türkçe](https://fazilirak.com/muzik-yazilimlari/) · [English](https://fazilirak.com/music-software/). Each product carries Fazıl Irak’s developer identity; original upstream/component copyrights and licences remain applicable.
+[Explore the products — Türkçe](https://fazilirak.com/muzik-yazilimlari/) · [English](https://fazilirak.com/music-software/). Each product carries Fazıl Irak’s developer identity; original upstream/component copyrights and licences remain applicable.
 
 | Project | Developer / maintainer | Windows | macOS | Linux x64 | Source |
 | --- | --- | --- | --- | --- | --- |
@@ -13,8 +13,17 @@ Independent music software and development resources by [FAZIL AHMET IRAK](https
 | [Jellybone](Shaper/README.md) | Fazıl Irak | [0.9.2](https://github.com/fazilirak/Music/releases/download/Jellybone-v0.9.2/Jellybone-0.9.2-Windows-x64.zip) | [Universal 0.9.2](https://github.com/fazilirak/Music/releases/download/Jellybone-v0.9.2/Jellybone-0.9.2-macOS-Universal.tar.gz) | [0.8.8](https://github.com/fazilirak/Music/releases/download/Jellybone-v0.8.8/Jellybone-0.8.8-Linux-x64.tar.gz) | [Source / licences](https://github.com/fazilirak/Music/releases/tag/Jellybone-v0.9.2) |
 | [Model F](Model-F/README.md) | Fazıl Irak | [0.3.0](https://github.com/fazilirak/Music/releases/download/Model-F-v0.3.0/Model-F-0.3.0-Windows-x64.zip) | [Universal 0.3.0](https://github.com/fazilirak/Music/releases/download/Model-F-v0.3.0/Model-F-0.3.0-macOS-Universal.tar.gz) | [0.3.0](https://github.com/fazilirak/Music/releases/download/Model-F-v0.3.0/Model-F-0.3.0-Linux-x64.tar.gz) | [Source / licences](https://github.com/fazilirak/Music/releases/tag/Model-F-v0.3.0) |
 | [F-EQ](F-EQ/README.md) | Fazıl Irak | [0.1.14](https://github.com/fazilirak/Music/releases/download/F-EQ-v0.1.14/F-EQ-0.1.14-Windows-x64.zip) | [Universal 0.1.14](https://github.com/fazilirak/Music/releases/download/F-EQ-v0.1.14/F-EQ-0.1.14-macOS-Universal.tar.gz) | [0.1.14](https://github.com/fazilirak/Music/releases/download/F-EQ-v0.1.14/F-EQ-0.1.14-Linux-x64.tar.gz) | [Source / licences](https://github.com/fazilirak/Music/releases/tag/F-EQ-v0.1.14) |
+| [F-EQ PRO](F-EQ-PRO/README.md) | FAZIL IRAK | 0.6.6 · [download status](F-EQ-PRO/README.md#download) | — | — | [Freeware / closed source](F-EQ-PRO/EULA-FREEWARE.txt) |
 
 F-Kick and F-TransForm also provide macOS Universal VST3, AU and standalone packages. [Build, installation and test scope](docs/ORIGINALS_MACOS_TR.md).
+
+## F-EQ PRO — freeware / closed source
+
+**Shape the tone. Control the dynamics.** A 24-band EQ with Dynamic EQ, Spectral Dynamics, per-band Stereo/Mid/Side/L/R routing and Clean/Gentle/Warm/Tape Saturation character choices. Windows x64: VST3, CLAP and standalone.
+
+[Features and installation](F-EQ-PRO/README.md) · [Türkçe introduction](F-EQ-PRO/TANITIM-TR.txt) · [Freeware licence](F-EQ-PRO/EULA-FREEWARE.txt)
+
+Version 0.6.6 is prepared; its public binary download is not published yet. F-EQ PRO's source code is proprietary and is not included in this repository. This is a separate product from F-EQ; existing project licences remain unchanged.
 
 ## 19 November 2026 releases
 
@@ -55,7 +64,7 @@ Müzik yazılımlarımı bu depoda ayrı proje klasörleriyle yayımlıyorum. F-
 
 ## Licensing
 
-Each project has its own licence. F-Saturator is AGPLv3-or-later; see [its licence](F-Saturator/LICENSE), [JUCE notice](F-Saturator/JUCE-LICENSE.md) and embedded font notices. This repository does not assign a common licence to projects that may be added later.
+Each project has its own licence. F-Saturator is AGPLv3-or-later; see [its licence](F-Saturator/LICENSE), [JUCE notice](F-Saturator/JUCE-LICENSE.md) and embedded font notices. This repository does not assign a common licence to projects that may be added later. F-EQ PRO is freeware with proprietary source code; see [its binary EULA](F-EQ-PRO/EULA-FREEWARE.txt). Its licence does not change the licences of F-EQ or any other project.
 
 Website: https://fazilirak.com · Contact: info@fazilirak.com
 
