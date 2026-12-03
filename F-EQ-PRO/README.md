@@ -10,7 +10,7 @@ F-EQ PRO by **FAZIL IRAK** brings a 24-band equalizer, Dynamic EQ and Spectral D
 
 **Freeware · Closed source · Windows x64 · Version 0.6.6**
 
-[**Download free — Windows x64**](https://github.com/fazilirak/Music/releases/download/F-EQ-PRO-v0.6.6/F-EQ-PRO-Freeware-Windows-0.6.6-r1.zip) · [Release notes](https://github.com/fazilirak/Music/releases/tag/F-EQ-PRO-v0.6.6) · [Installation](#installation--windows-x64) · [Website](https://fazilirak.com)
+[**Download free — Windows x64**](https://github.com/fazilirak/Music/releases/download/F-EQ-PRO-v0.6.6/F-EQ-PRO-Freeware-Windows-0.6.6-r1.zip) · [Release notes](https://github.com/fazilirak/Music/releases/tag/F-EQ-PRO-v0.6.6) · [Installation](#installation--windows-x64) · [Product website](https://fazilirak.com/f-eq-pro-english/) · [Türkçe ürün sayfası](https://fazilirak.com/f-eq-pro/)
 
 ## Features
 
