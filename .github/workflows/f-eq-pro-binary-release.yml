@@ -1,0 +1,77 @@
+name: Publish F-EQ PRO freeware binary
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/f-eq-pro-binary-release.yml']
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: f-eq-pro-v0-6-6-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Verify the approved binary and publish its release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TARGET: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          file='F-EQ-PRO-Freeware-Windows-0.6.6-r1.zip'
+          tag='F-EQ-PRO-v0.6.6'
+          expected='9771a34f32a2a1e7e899c961419eac37c4f4b1ca5f6fa6e600029903f5c9fc08'
+          # Approved prebuilt ZIP only. No checkout, compilation or source upload.
+          gh api "repos/$GH_REPO/git/blobs/1248af3d12a65c56625d67f3ba1b16c4b22f8d3b" --jq '.content' > binary.b64
+          base64 --decode binary.b64 > "$file"
+          printf '%s  %s\n' "$expected" "$file" > "$file.sha256.txt"
+          sha256sum --check "$file.sha256.txt"
+          cat > notes.md <<'NOTES'
+          # F-EQ PRO — Flagship EQ & Dynamics
+          
+          **Shape the tone. Control the dynamics.**
+          
+          Introducing FAZIL IRAK's flagship equalizer: 24-band EQ, Dynamic EQ and Spectral Dynamics in a focused interactive workspace.
+          
+          ![F-EQ PRO](https://raw.githubusercontent.com/fazilirak/Music/main/F-EQ-PRO/assets/f-eq-pro.png)
+          
+          ## Highlights
+          - Up to 24 bands and ten filter shapes.
+          - Per-band Stereo / Mid / Side / Left / Right processing and external sidechain.
+          - Zero Latency, Natural Phase and Linear Phase choices.
+          - Clean, Gentle, Warm and Tape Saturation character.
+          - EQ Sketch, Spectrum Grab, EQ Match, multi-band selection and A/B.
+          - Pre/Post/external spectrum analysis, compact controls and selectable skins.
+          
+          ## Download and licence
+          **Windows x64 — VST3 / CLAP / Standalone — Freeware / Closed Source.**
+          
+          Download the explicitly named **F-EQ-PRO-Freeware-Windows-0.6.6-r1.zip** asset. Its separate SHA256 file verifies download integrity.
+          Personal and commercial audio work is free under the included EULA. The original F-EQ PRO source remains private.
+          
+          GitHub's automatic Source code links are snapshots of the public Music repository, not F-EQ PRO implementation sources.
+          The package contains 20 dependency licence/attribution texts. No F-EQ PRO source code, SDK source or test executables are included.
+          
+          [Features and installation](https://github.com/fazilirak/Music/tree/main/F-EQ-PRO) · [Türkçe](https://github.com/fazilirak/Music/blob/main/F-EQ-PRO/TANITIM-TR.txt) · [Website](https://fazilirak.com)
+          
+          ## Validation
+          Existing validated 0.6.6 binaries are preserved. Automated DSP/host checks and VST3 pluginval strictness 10 passed.
+          Listening evaluation and real DAW acceptance remain separate; this is not a guarantee of compatibility with every host or zero CPU deadline overruns.
+          macOS, Linux, AU and AAX/AudioSuite builds are not included. Windows binaries are unsigned.
+          
+          Copyright © 2026 FAZIL IRAK. All rights reserved.
+          NOTES
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo 'A release already exists. It will not be overwritten automatically.'
+            exit 1
+          fi
+          gh release create "$tag" "$file" "$file.sha256.txt" --target "$RELEASE_TARGET" --title 'F-EQ PRO 0.6.6 — Flagship EQ & Dynamics' --notes-file notes.md --draft --latest=false
+          mkdir verify
+          gh release download "$tag" --pattern "$file" --dir verify
+          (cd verify && printf '%s  %s\n' "$expected" "$file" | sha256sum --check -)
+          gh release edit "$tag" --draft=false --latest=false
