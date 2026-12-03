@@ -22,8 +22,8 @@ Clean ile transparan ton düzenlemesi yap; Gentle, Warm ve Tape Saturation ile s
 
 ÜCRETSİZ İNDİR
 
-Sürüm: 0.6.6 — Windows x64
-Formatlar: VST3, CLAP ve Standalone
+Sürüm: 0.6.6 — Windows x64 ve macOS Universal (Apple Silicon + Intel)
+Formatlar: Windows için VST3 / CLAP / Standalone; macOS için AU / VST3 / CLAP / Standalone
 Lisans: Ücretsiz kullanım / kapalı kaynak
 Geliştirici: FAZIL IRAK
 
@@ -36,9 +36,9 @@ https://github.com/fazilirak/Music/releases/tag/F-EQ-PRO-v0.6.6
 İndirme bütünlüğü için SHA256 dosyası:
 https://github.com/fazilirak/Music/releases/download/F-EQ-PRO-v0.6.6/F-EQ-PRO-Freeware-Windows-0.6.6-r1.zip.sha256.txt
 
-Bu sürüm kişisel ve ticari ses/müzik çalışmalarında ücretsiz kullanılabilir. Kaynak kodu açık değildir. Ayrıntılı koşullar paketteki EULA-FREEWARE.txt dosyasındadır. macOS, Linux, AU ve AAX/AudioSuite sürümleri bu pakette bulunmaz.
+Bu sürüm kişisel ve ticari ses/müzik çalışmalarında ücretsiz kullanılabilir. Kaynak kodu açık değildir. Ayrıntılı koşullar paketteki EULA-FREEWARE.txt dosyasındadır. Windows ZIP’i yalnızca Windows içindir; Mac için aşağıdaki ayrı Universal ZIP’i kullan. Linux ve AAX/AudioSuite sürümleri bulunmaz.
 
-KURULUM
+WINDOWS KURULUMU
 
 1. ZIP dosyasını indirip bir klasöre çıkar. Kurulumdan önce EULA-FREEWARE.txt dosyasını oku.
 2. Eski sürümü değiştireceksen F-EQ PRO'yu kullanan DAW ve uygulamaları kapat.
@@ -59,5 +59,23 @@ Kaldırmak için DAW'ı kapat, kopyaladığın eklenti dosyalarını sil ve yeni
 Paket içindeki SHA256.json ve ayrı ZIP özeti dosyaları indirme bütünlüğünü kontrol etmek içindir. Hash değerleri yayıncı kimliğini doğrulayan kod imzası değildir.
 
 Bu sürüm otomatik ses işleme ve host testlerinden geçirilmiştir. Her DAW ve ses aygıtında aynı performans garanti edilmez; dinleme değerlendirmesi ve gerçek DAW kabulü ayrı kontrollerdir. Gecikmeyi değiştiren mod seçimleri, host çalması durduğunda uygulanır.
+
+macOS UNIVERSAL İNDİRME VE KURULUM
+
+Apple Silicon ve Intel için (macOS 11 veya sonrası):
+https://github.com/fazilirak/Music/releases/download/F-EQ-PRO-v0.6.6/F-EQ-PRO-Freeware-macOS-0.6.6-r1.zip
+SHA256:
+https://github.com/fazilirak/Music/releases/download/F-EQ-PRO-v0.6.6/F-EQ-PRO-Freeware-macOS-0.6.6-r1.zip.sha256.txt
+
+DAW’ını kapat, ZIP’i çıkar ve EULA-FREEWARE.txt dosyasını oku. İlgili bundle’ın tamamını Contents klasörüyle birlikte kopyala:
+• AU: ~/Library/Audio/Plug-Ins/Components/F-EQ PRO.component
+• VST3: ~/Library/Audio/Plug-Ins/VST3/F-EQ PRO.vst3
+• CLAP: ~/Library/Audio/Plug-Ins/CLAP/F-EQ PRO.clap
+• Standalone: F-EQ PRO.app dosyasını Applications klasörüne kopyala.
+
+Finder → Git → Klasöre Git ile konumları açabilir, eksik klasörleri oluşturabilirsin. Sonra eklentileri DAW’ında yeniden tarat.
+Mac binary’leri ad-hoc imzalıdır; Apple Developer ID imzası ve notarizasyonu yoktur. macOS indirilen bundle’ların açılmasını veya yüklenmesini engelleyebilir. Apple’ın açıklaması: https://support.apple.com/102445
+Aynı Universal binary’ler Apple Silicon ve Intel runner’larda otomatik ses işleme/kullanım testleri, CLAP host testi, auval ve VST3/AU pluginval seviye 10 kontrollerini geçti. Gerçek DAW ve dinleme değerlendirmeleri ayrı kontrollerdir.
+Kaynak kodu, SDK ve test programları dağıtım paketinde bulunmaz.
 
 © 2026 FAZIL IRAK. Tüm hakları saklıdır.
