@@ -1,4 +1,4 @@
-F-EQ PRO
+F-EQ PRO — FAZIL IRAK’ın Amiral Gemisi
 Tonunu şekillendir. Dinamikleri kontrol et.
 
 F-EQ PRO, hassas frekans düzenleme ile dinamik ve spektral işlemeyi geniş bir EQ çalışma alanında birleştirir. 24 banda kadar esnek kontrol, bant başına kanal yönlendirmesi ve ihtiyacın olduğunda açılan kompakt panellerle sesine odaklan.
@@ -27,7 +27,14 @@ Formatlar: VST3, CLAP ve Standalone
 Lisans: Ücretsiz kullanım / kapalı kaynak
 Geliştirici: FAZIL IRAK
 
-Windows paketi hazırlanmıştır; herkese açık indirme bağlantısı henüz yayımlanmamıştır. Binary yayını onaylandıktan sonra bu bölüme indirme bağlantısı eklenecektir.
+Windows için ücretsiz indir:
+https://github.com/fazilirak/Music/releases/download/F-EQ-PRO-v0.6.6/F-EQ-PRO-Freeware-Windows-0.6.6-r1.zip
+
+Sürüm notları:
+https://github.com/fazilirak/Music/releases/tag/F-EQ-PRO-v0.6.6
+
+İndirme bütünlüğü için SHA256 dosyası:
+https://github.com/fazilirak/Music/releases/download/F-EQ-PRO-v0.6.6/F-EQ-PRO-Freeware-Windows-0.6.6-r1.zip.sha256.txt
 
 Bu sürüm kişisel ve ticari ses/müzik çalışmalarında ücretsiz kullanılabilir. Kaynak kodu açık değildir. Ayrıntılı koşullar paketteki EULA-FREEWARE.txt dosyasındadır. macOS, Linux, AU ve AAX/AudioSuite sürümleri bu pakette bulunmaz.
 

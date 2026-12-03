@@ -1,12 +1,16 @@
 # F-EQ PRO
 
+**FAZIL IRAK’s flagship EQ & dynamics processor.**
+
 **Shape the tone. Control the dynamics.**
+
+![F-EQ PRO — 24-band EQ and dynamics](assets/f-eq-pro.png)
 
 F-EQ PRO by **FAZIL IRAK** brings a 24-band equalizer, Dynamic EQ and Spectral Dynamics into a spacious, interactive workspace. Use Clean for transparent tone shaping, or add colour with Gentle, Warm and Tape Saturation.
 
 **Freeware · Closed source · Windows x64 · Version 0.6.6**
 
-[Download status](#download) · [Installation](#installation--windows-x64) · [Website](https://fazilirak.com)
+[**Download free — Windows x64**](https://github.com/fazilirak/Music/releases/download/F-EQ-PRO-v0.6.6/F-EQ-PRO-Freeware-Windows-0.6.6-r1.zip) · [Release notes](https://github.com/fazilirak/Music/releases/tag/F-EQ-PRO-v0.6.6) · [Installation](#installation--windows-x64) · [Website](https://fazilirak.com)
 
 ## Features
 
@@ -25,9 +29,11 @@ F-EQ PRO by **FAZIL IRAK** brings a 24-band equalizer, Dynamic EQ and Spectral D
 
 ## Download
 
-**Windows package prepared; public download not published yet.**
+[**Download F-EQ PRO 0.6.6 — Windows x64**](https://github.com/fazilirak/Music/releases/download/F-EQ-PRO-v0.6.6/F-EQ-PRO-Freeware-Windows-0.6.6-r1.zip)
 
-The intended package name is **F-EQ-PRO-Freeware-Windows-0.6.6-r1.zip**. A download link will be added after the binary publication is approved. See the [repository releases](https://github.com/fazilirak/Music/releases) for currently published products.
+[SHA256 checksum](https://github.com/fazilirak/Music/releases/download/F-EQ-PRO-v0.6.6/F-EQ-PRO-Freeware-Windows-0.6.6-r1.zip.sha256.txt) · [Release notes](https://github.com/fazilirak/Music/releases/tag/F-EQ-PRO-v0.6.6)
+
+Download **F-EQ-PRO-Freeware-Windows-0.6.6-r1.zip** from the release assets.
 
 The ZIP contains **VST3, CLAP and Standalone** builds, the end-user licence and third-party notices. It does not contain the F-EQ PRO source code. macOS, Linux, AU and AAX/AudioSuite builds are not included.
 
@@ -60,4 +66,4 @@ Copyright © 2026 **FAZIL IRAK**. All rights reserved.
 
 ## Türkçe
 
-F-EQ PRO; 24 bantlı EQ, dinamik EQ, spektral dinamik işleme ve dört karakter seçeneğini bir araya getirir. Windows x64 sürümü kişisel ve ticari müzik çalışmalarında ücretsizdir; kaynak kodu kapalıdır. Windows paketi hazırlanmıştır; herkese açık indirme bağlantısı henüz yayımlanmamıştır. Paket yayımlandığında Windows ZIP'ini indirip arşivi çıkarın. VST3 klasörünün tamamını VST3 dizinine veya CLAP dosyasını hostunuzun CLAP dizinine kopyalayın ve eklentileri yeniden taratın. Ayrıntılı lisans ve kurulum bilgileri paketin içindedir.
+F-EQ PRO; 24 bantlı EQ, dinamik EQ, spektral dinamik işleme ve dört karakter seçeneğini bir araya getirir. Windows x64 sürümü kişisel ve ticari müzik çalışmalarında ücretsizdir; kaynak kodu kapalıdır. Yukarıdaki ücretsiz Windows ZIP'ini indirip arşivi çıkarın. VST3 klasörünün tamamını VST3 dizinine veya CLAP dosyasını hostunuzun CLAP dizinine kopyalayın ve eklentileri yeniden taratın. Ayrıntılı lisans ve kurulum bilgileri paketin içindedir.
