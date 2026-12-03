@@ -8,9 +8,13 @@
 
 F-EQ PRO by **FAZIL IRAK** brings a 24-band equalizer, Dynamic EQ and Spectral Dynamics into a spacious, interactive workspace. Use Clean for transparent tone shaping, or add colour with Gentle, Warm and Tape Saturation.
 
-**Freeware · Closed source · Windows x64 · Version 0.6.6**
+**Freeware · Closed source · Windows x64 / macOS Universal · Version 0.6.6**
 
 [**Download free — Windows x64**](https://github.com/fazilirak/Music/releases/download/F-EQ-PRO-v0.6.6/F-EQ-PRO-Freeware-Windows-0.6.6-r1.zip) · [Release notes](https://github.com/fazilirak/Music/releases/tag/F-EQ-PRO-v0.6.6) · [Installation](#installation--windows-x64) · [Product website](https://fazilirak.com/f-eq-pro-english/) · [Türkçe ürün sayfası](https://fazilirak.com/f-eq-pro/)
+
+[**Download free — macOS Universal (Apple Silicon + Intel)**](https://github.com/fazilirak/Music/releases/download/F-EQ-PRO-v0.6.6/F-EQ-PRO-Freeware-macOS-0.6.6-r1.zip)
+
+macOS builds are ad-hoc signed, **not Developer ID signed or notarized**. macOS may block opening/loading them; see the installation notes below.
 
 ## Features
 
@@ -35,11 +39,11 @@ F-EQ PRO by **FAZIL IRAK** brings a 24-band equalizer, Dynamic EQ and Spectral D
 
 Download **F-EQ-PRO-Freeware-Windows-0.6.6-r1.zip** from the release assets.
 
-The ZIP contains **VST3, CLAP and Standalone** builds, the end-user licence and third-party notices. It does not contain the F-EQ PRO source code. macOS, Linux, AU and AAX/AudioSuite builds are not included.
+The ZIP contains **VST3, CLAP and Standalone** builds, the end-user licence and third-party notices. It does not contain the F-EQ PRO source code. A separate **macOS Universal** ZIP provides AU, VST3, CLAP and Standalone builds for Apple Silicon and Intel. Linux and AAX/AudioSuite builds are not included.
 
 The `SHA256.json` inside the package lists file hashes. The separate `.zip.sha256.txt` asset checks the ZIP itself. Checksums verify integrity, not publisher identity.
 
-GitHub's automatically generated **Source code (zip/tar.gz)** links are snapshots of this public Music repository; they are not F-EQ PRO source packages. Use the explicitly named Windows ZIP above.
+GitHub's automatically generated **Source code (zip/tar.gz)** links are snapshots of this public Music repository; they are not F-EQ PRO source packages. Use the explicitly named Windows or macOS binary ZIP.
 
 ## Installation — Windows x64
 
@@ -55,6 +59,21 @@ Copying into Program Files may require administrator permission. The ZIP does no
 If Windows reports a missing MSVCP140/VCRUNTIME140 DLL, install Microsoft's current **Visual C++ v14 x64 Redistributable** from the [official Microsoft download page](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist), then restart the host. The runtime installer is not included.
 
 To uninstall, close the host, remove the files you copied and rescan. Your DAW sessions and user presets are not removed by these steps.
+
+## Installation — macOS Universal
+
+Requires macOS 11 or later. Download and extract [the macOS ZIP](https://github.com/fazilirak/Music/releases/download/F-EQ-PRO-v0.6.6/F-EQ-PRO-Freeware-macOS-0.6.6-r1.zip) and read the included EULA. [Mac ZIP SHA256](https://github.com/fazilirak/Music/releases/download/F-EQ-PRO-v0.6.6/F-EQ-PRO-Freeware-macOS-0.6.6-r1.zip.sha256.txt).
+
+Close your DAW and copy the **entire bundle** into the matching user folder:
+
+- **AU:** `~/Library/Audio/Plug-Ins/Components/F-EQ PRO.component`
+- **VST3:** `~/Library/Audio/Plug-Ins/VST3/F-EQ PRO.vst3`
+- **CLAP:** `~/Library/Audio/Plug-Ins/CLAP/F-EQ PRO.clap`
+- **Standalone:** copy `F-EQ PRO.app` to Applications.
+
+Use Finder → Go → Go to Folder to reach these paths; create missing folders and rescan plug-ins in your DAW. The standalone app requests audio-input permission and saves its session under `~/Library/Application Support/FAZIL IRAK/F-EQ PRO/`.
+
+**Signing status:** these binaries are ad-hoc signed and are **not Apple Developer ID signed or notarized**. macOS may block downloaded bundles. Follow [Apple's guidance](https://support.apple.com/102445); this package does not change system security settings. Automated validation does not replace real DAW or listening acceptance.
 
 ## Licence and validation
 
