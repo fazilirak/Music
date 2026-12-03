@@ -13,7 +13,7 @@ Independent music software and development resources by [FAZIL AHMET IRAK](https
 | [Jellybone](Shaper/README.md) | Fazıl Irak | [0.9.2](https://github.com/fazilirak/Music/releases/download/Jellybone-v0.9.2/Jellybone-0.9.2-Windows-x64.zip) | [Universal 0.9.2](https://github.com/fazilirak/Music/releases/download/Jellybone-v0.9.2/Jellybone-0.9.2-macOS-Universal.tar.gz) | [0.8.8](https://github.com/fazilirak/Music/releases/download/Jellybone-v0.8.8/Jellybone-0.8.8-Linux-x64.tar.gz) | [Source / licences](https://github.com/fazilirak/Music/releases/tag/Jellybone-v0.9.2) |
 | [Model F](Model-F/README.md) | Fazıl Irak | [0.3.0](https://github.com/fazilirak/Music/releases/download/Model-F-v0.3.0/Model-F-0.3.0-Windows-x64.zip) | [Universal 0.3.0](https://github.com/fazilirak/Music/releases/download/Model-F-v0.3.0/Model-F-0.3.0-macOS-Universal.tar.gz) | [0.3.0](https://github.com/fazilirak/Music/releases/download/Model-F-v0.3.0/Model-F-0.3.0-Linux-x64.tar.gz) | [Source / licences](https://github.com/fazilirak/Music/releases/tag/Model-F-v0.3.0) |
 | [F-EQ](F-EQ/README.md) | Fazıl Irak | [0.1.14](https://github.com/fazilirak/Music/releases/download/F-EQ-v0.1.14/F-EQ-0.1.14-Windows-x64.zip) | [Universal 0.1.14](https://github.com/fazilirak/Music/releases/download/F-EQ-v0.1.14/F-EQ-0.1.14-macOS-Universal.tar.gz) | [0.1.14](https://github.com/fazilirak/Music/releases/download/F-EQ-v0.1.14/F-EQ-0.1.14-Linux-x64.tar.gz) | [Source / licences](https://github.com/fazilirak/Music/releases/tag/F-EQ-v0.1.14) |
-| [**F-EQ PRO · Flagship**](F-EQ-PRO/README.md) | FAZIL IRAK | [**0.6.6 · Free download**](https://github.com/fazilirak/Music/releases/download/F-EQ-PRO-v0.6.6/F-EQ-PRO-Freeware-Windows-0.6.6-r1.zip) | — | — | [Freeware / closed source](F-EQ-PRO/EULA-FREEWARE.txt) |
+| [**F-EQ PRO · Flagship**](F-EQ-PRO/README.md) | FAZIL IRAK | [**0.6.6 · Free download**](https://github.com/fazilirak/Music/releases/download/F-EQ-PRO-v0.6.6/F-EQ-PRO-Freeware-Windows-0.6.6-r1.zip) | [**Universal 0.6.6**](https://github.com/fazilirak/Music/releases/download/F-EQ-PRO-v0.6.6/F-EQ-PRO-Freeware-macOS-0.6.6-r1.zip) | — | [Freeware / closed source](F-EQ-PRO/EULA-FREEWARE.txt) |
 
 F-Kick and F-TransForm also provide macOS Universal VST3, AU and standalone packages. [Build, installation and test scope](docs/ORIGINALS_MACOS_TR.md).
 
@@ -23,11 +23,13 @@ F-Kick and F-TransForm also provide macOS Universal VST3, AU and standalone pack
 
 [**Download F-EQ PRO free — Windows x64**](https://github.com/fazilirak/Music/releases/download/F-EQ-PRO-v0.6.6/F-EQ-PRO-Freeware-Windows-0.6.6-r1.zip) · [Release notes](https://github.com/fazilirak/Music/releases/tag/F-EQ-PRO-v0.6.6)
 
-**Shape the tone. Control the dynamics.** A 24-band EQ with Dynamic EQ, Spectral Dynamics, per-band Stereo/Mid/Side/L/R routing and Clean/Gentle/Warm/Tape Saturation character choices. Windows x64: VST3, CLAP and standalone.
+**Shape the tone. Control the dynamics.** A 24-band EQ with Dynamic EQ, Spectral Dynamics, per-band Stereo/Mid/Side/L/R routing and Clean/Gentle/Warm/Tape Saturation character choices. Windows x64: VST3, CLAP and standalone. macOS Universal: AU, VST3, CLAP and standalone.
+
+[**Download for macOS — Apple Silicon + Intel**](https://github.com/fazilirak/Music/releases/download/F-EQ-PRO-v0.6.6/F-EQ-PRO-Freeware-macOS-0.6.6-r1.zip) · Ad-hoc signed; not Developer ID signed or notarized. See the [installation notes](F-EQ-PRO/README.md#installation--macos-universal).
 
 [Features and installation](F-EQ-PRO/README.md) · [Türkçe introduction](F-EQ-PRO/TANITIM-TR.txt) · [Freeware licence](F-EQ-PRO/EULA-FREEWARE.txt)
 
-Version 0.6.6 is available now as a free Windows binary download. F-EQ PRO's source code is proprietary and is not included in this repository. This is a separate product from F-EQ; existing project licences remain unchanged.
+Version 0.6.6 is available now as free Windows and macOS Universal binary downloads. F-EQ PRO's source code is proprietary and is not included in this repository. This is a separate product from F-EQ; existing project licences remain unchanged.
 
 ## 19 November 2026 releases
 
