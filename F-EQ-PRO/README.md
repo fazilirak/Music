@@ -77,7 +77,7 @@ Use Finder → Go → Go to Folder to reach these paths; create missing folders 
 
 ## Licence and validation
 
-This version is free for personal, educational and commercial audio work, under the [freeware EULA](EULA-FREEWARE.txt). Original F-EQ PRO source code remains proprietary. [Third-party licences](THIRD_PARTY_NOTICES.md) retain their own terms.
+This version is free for personal, educational and commercial audio work, under the [freeware EULA](EULA-FREEWARE.txt). Original F-EQ PRO source code remains proprietary. [Windows notices](THIRD_PARTY_NOTICES.md) and [macOS notices](THIRD_PARTY_NOTICES-macOS.md) retain their own terms.
 
 The binary release passed automated DSP/host checks and VST3 pluginval strictness 10. These checks do not promise compatibility with every DAW or zero CPU deadline overruns. Listening evaluation and real DAW acceptance remain separate checks. Latency-changing mode choices wait until host playback stops.
 
@@ -85,4 +85,4 @@ Copyright © 2026 **FAZIL IRAK**. All rights reserved.
 
 ## Türkçe
 
-F-EQ PRO; 24 bantlı EQ, dinamik EQ, spektral dinamik işleme ve dört karakter seçeneğini bir araya getirir. Windows x64 sürümü kişisel ve ticari müzik çalışmalarında ücretsizdir; kaynak kodu kapalıdır. Yukarıdaki ücretsiz Windows ZIP'ini indirip arşivi çıkarın. VST3 klasörünün tamamını VST3 dizinine veya CLAP dosyasını hostunuzun CLAP dizinine kopyalayın ve eklentileri yeniden taratın. Ayrıntılı lisans ve kurulum bilgileri paketin içindedir.
+F-EQ PRO; 24 bantlı EQ, dinamik EQ, spektral dinamik işleme ve dört karakter seçeneğini bir araya getirir. Windows x64 ve macOS Universal sürümleri kişisel ve ticari müzik çalışmalarında ücretsizdir; kaynak kodu kapalıdır. Yukarıdaki ücretsiz Windows ZIP'ini indirip arşivi çıkarın. VST3 klasörünün tamamını VST3 dizinine veya CLAP dosyasını hostunuzun CLAP dizinine kopyalayın ve eklentileri yeniden taratın. Ayrıntılı lisans ve kurulum bilgileri paketin içindedir.
