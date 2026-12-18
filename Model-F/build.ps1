@@ -75,7 +75,7 @@ try {
     if ($PackageSource) {
         $sourceStage = Join-Path $dist "Model-F-Source-$version"
         New-Item -ItemType Directory -Force -Path $sourceStage | Out-Null
-        $sourceItems = @('crates','third_party','xtask','.cargo','Cargo.toml','Cargo.lock','rust-toolchain.toml','rustfmt.toml','clippy.toml','bundler.toml','build.ps1','generate-factory.cjs','generate-factory.py','README.md','LICENSE','THIRD-PARTY-NOTICES.txt','YAPILACAKLAR.md')
+        $sourceItems = @('crates','third_party','xtask','.cargo','Cargo.toml','Cargo.lock','rust-toolchain.toml','rustfmt.toml','clippy.toml','bundler.toml','build.ps1','README.md','LICENSE','THIRD-PARTY-NOTICES.txt','YAPILACAKLAR.md')
         foreach($sourceItem in $sourceItems) {Copy-Item -LiteralPath (Join-Path $projectRoot $sourceItem) -Destination $sourceStage -Recurse -Force}
         Copy-ReleaseDocs -Destination (Join-Path $sourceStage 'docs')
         Compress-Archive -LiteralPath $sourceStage -DestinationPath (Join-Path $dist "Model-F-Source-$version.zip") -Force

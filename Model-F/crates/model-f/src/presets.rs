@@ -162,15 +162,32 @@ fn missing_value(id: &str, param: &FloatParam) -> f32 {
 }
 // factory alt adımı: Preset sürüm geçişi, doğrulama, capture/apply, fabrika/kullanıcı dosyaları ve arama akışıdır.
 pub fn factory() -> Vec<Preset> {
-    // Yeni fabrika seçimi Full kullanır; eski DAW state filtre_state ile Legacy kalır.
-    let mut bank:Vec<Preset> = serde_json::from_str(include_str!("../sounds/factory.json"))
-        .expect("validated built-in Model F bank");
-    // 0.3.1: measured headroom trims are after the colour stage; saved sessions are untouched.
-    let trims:BTreeMap<String,f32>=serde_json::from_str(include_str!("../sounds/factory-trim-031.json")).expect("validated factory headroom trims");
-    for preset in &mut bank {preset.values.insert("output_voicing".into(),1.0);preset.values.insert("preamp_path".into(),1.0);
-        preset.values.insert("preamp_trim".into(),trims[&preset.name]);
+    // Circuit patches start from the synth's Init sound, with only authored controls overridden.
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    struct CircuitPatch {
+        name: String,
+        category: String,
+        description: String,
+        values: BTreeMap<String, f32>,
     }
-    bank
+    let patches: Vec<CircuitPatch> = serde_json::from_str(include_str!("../sounds/factory-circuit.json"))
+        .expect("valid circuit preset recipes");
+    let init = Preset::capture(&ModelFParams::dmini_defaults(), String::new(), String::new());
+    patches.into_iter().map(|patch| {
+        let mut preset = init.clone();
+        preset.name = patch.name;
+        preset.category = patch.category;
+        preset.description = patch.description;
+        preset.values.extend(patch.values);
+        preset
+    }).collect()
+}
+
+#[cfg(test)]
+pub(crate) fn legacy_preset_fixture() -> Preset {
+    serde_json::from_str(include_str!("../tests/fixtures/legacy-preset.modelf"))
+        .expect("legacy preset fixture")
 }
 // directory alt adımı: Preset sürüm geçişi, doğrulama, capture/apply, fabrika/kullanıcı dosyaları ve arama akışıdır.
 pub fn directory() -> PathBuf {
@@ -337,29 +354,24 @@ mod tests {
         assert!(!serde_json::to_string(&preset).unwrap().contains("source_path"));
     }
     #[test]
-    // Regresyon senaryosu factory_has_160_distinct_sounds_and_80_multi_stage_sounds: bu girdide beklenen davranışı ve hata/sınır koşullarını doğrular; başarısız assert ilk araştırma noktasıdır.
-    // Gövdedeki başlıca çağrılar: factory → bank.len → bank.iter → filter. Ayrıntı/sıra için aşağıdaki çağrı yerlerini izleyin.
-    fn factory_has_160_distinct_sounds_and_80_multi_stage_sounds() {
+    fn factory_contains_128_distinct_native_circuit_patches() {
         let bank = factory();
-        assert_eq!(bank.len(), 160);
-        assert_eq!(
-            bank.iter()
-                .filter(|p| p.values["mseg_enable"] > 0.5
-                    && p.values["mseg_target"] > 0.0
-                    && p.values["mseg_amount"].abs() > 0.0)
-                .count(),
-            80
-        );
-        for c in CATEGORIES {
-            assert!(bank.iter().filter(|p| p.category == c).count() >= 26);
+        assert_eq!(bank.len(), 128);
+        for (category, expected) in CATEGORIES.into_iter().zip([22, 22, 22, 22, 20, 20]) {
+            assert_eq!(bank.iter().filter(|p| p.category == category).count(), expected);
         }
         let mut names = std::collections::BTreeSet::new();
         let mut sounds = std::collections::BTreeSet::new();
-        for p in bank {
-            p.validate().unwrap();
-            assert!(names.insert(p.name.clone()));
-            assert!(sounds.insert(serde_json::to_string(&p.values).unwrap()));
-            assert_eq!(p.values["arp_on"] > 0.5, p.category == "Arp" && p.values["mseg_enable"] < 0.5);
+        for preset in &bank {
+            assert!(names.insert(&preset.name), "Duplicate preset: {}", preset.name);
+            preset.validate().unwrap_or_else(|error| panic!("{}: {error}", preset.name));
+            assert_eq!(preset.values["dmini_enabled"], 1.0);
+            assert!(!preset.values.contains_key("global_tuning"));
+            assert!(sounds.insert(serde_json::to_string(&preset.values).unwrap()));
+            if preset.category == "Arp" {
+                assert_eq!(preset.values["mod_pitch_step_status"], 1.0);
+                assert_eq!(preset.values["mod_amp_step_status"], 1.0);
+            }
         }
     }
     #[test]
@@ -391,7 +403,7 @@ mod tests {
     // Regresyon senaryosu legacy_27_control_presets_remain_compatible: bu girdide beklenen davranışı ve hata/sınır koşullarını doğrular; başarısız assert ilk araştırma noktasıdır.
     // Gövdedeki başlıca çağrılar: factory → remove → retain → id.starts_with. Ayrıntı/sıra için aşağıdaki çağrı yerlerini izleyin.
     fn legacy_27_control_presets_remain_compatible() {
-        let mut old = factory().remove(0);
+        let mut old = legacy_preset_fixture();
         old.format = 1;
         old.values
             .retain(|id, _| !id.starts_with("preamp_") && !id.starts_with("mseg_") && id != "overload" && !matches!(id.as_str(), "osc2_waveform" | "osc2_octave" | "osc1_level" | "osc2_level" | "osc1_tune" | "audio_attack" | "audio_decay" | "audio_sustain" | "osc_sync" | "fm_on" | "fm_amount" | "mseg_speed" | "mseg_fix_tempo" | "output_voicing"));
@@ -421,7 +433,7 @@ mod tests {
     #[test]
     // Regresyon senaryosu previous_160_control_presets_default_to_dry_feedback: bu girdide beklenen davranışı ve hata/sınır koşullarını doğrular; başarısız assert ilk araştırma noktasıdır.
     fn previous_160_control_presets_default_to_dry_feedback() {
-        let mut old = factory().remove(0);
+        let mut old = legacy_preset_fixture();
         old.values.retain(|id,_| !id.starts_with("preamp_") && !matches!(id.as_str(), "osc2_waveform" | "osc2_octave" | "osc1_level" | "osc2_level" | "osc1_tune" | "audio_attack" | "audio_decay" | "audio_sustain" | "osc_sync" | "fm_on" | "fm_amount" | "mseg_speed" | "mseg_fix_tempo" | "output_voicing"));
         old.values.remove("overload");
         assert_eq!(old.values.len(), 160);
@@ -435,7 +447,7 @@ mod tests {
     // Gövdedeki başlıca çağrılar: factory → remove → p.values.insert → into. Ayrıntı/sıra için aşağıdaki çağrı yerlerini izleyin.
     fn old_targets_upgrade_without_reinterpreting_oscillator_two_as_volume() {
         for (old, new) in [(0., 1.), (1., 1.), (2., 2.), (3., 2.), (4., 3.), (5., 3.)] {
-            let mut p = factory().remove(120);
+            let mut p = legacy_preset_fixture();
             p.format = 1;
             p.values.insert("mseg_target".into(), old);
             p.values.insert("mseg_amount".into(), -0.4);
@@ -453,21 +465,6 @@ mod tests {
                 }
             );
             p.validate().unwrap();
-        }
-    }
-}
-
-#[cfg(test)]
-mod factory_headroom_tests {
-    use super::*;
-    #[test]
-    fn factory_calibration_changes_final_trim_only_and_preserves_original_bank() {
-        let original:Vec<Preset>=serde_json::from_str(include_str!("../sounds/factory.json")).unwrap();
-        let bank=factory();assert_eq!(original.len(),160);assert_eq!(bank.len(),160);
-        for (old,new) in original.iter().zip(&bank) {
-            assert_eq!(old.name,new.name);assert_eq!(old.description,new.description);
-            for (id,value) in &old.values {if !matches!(id.as_str(),"output_voicing"|"preamp_path") {assert_eq!(new.values[id],*value,"{} / {id}",old.name);}}
-            assert!((-60. ..=0.).contains(&new.values["preamp_trim"]));new.validate().unwrap();
         }
     }
 }

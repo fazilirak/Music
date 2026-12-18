@@ -195,8 +195,8 @@ mod tests {
         assert!(any_active(&p));assert!(target_active(&p,0));assert!(target_active(&p,1));assert!(!target_active(&p,2));
     }
     #[test]
-    fn sub_foundation_indicator_matches_all_visible_statuses() {
-        let preset=crate::presets::factory().into_iter().find(|p|p.name=="Sub Foundation").unwrap();
+    fn legacy_preset_indicator_matches_all_visible_statuses() {
+        let preset=crate::presets::legacy_preset_fixture();
         let p=Arc::new(ModelFParams::default());let ctx=TestProcessContext::<crate::ModelF>::new(p.clone() as Arc<dyn Params>,48000.,ProcessMode::Offline);
         apply(&p,&ctx,preset.values.into_iter().filter(|(id,_)|p.get(id).is_some()).collect());
         assert!(p.mod_system.value()<0.5);assert!(p.mseg_amount.value().abs()>0.0005);
@@ -209,7 +209,7 @@ mod tests {
     }
     #[test]
     fn first_source_toggle_after_preset_reload_does_not_enable_other_targets() {
-        let preset=crate::presets::factory().into_iter().find(|p|p.name=="Sub Foundation").unwrap();
+        let preset=crate::presets::legacy_preset_fixture();
         let p=Arc::new(ModelFParams::default());let ctx=TestProcessContext::<crate::ModelF>::new(p.clone() as Arc<dyn Params>,48000.,ProcessMode::Offline);
         let controls=[("mseg_enable",120.,216.),("lfo_status",960.,298.),("step_status",120.,484.)];
         for page in 0..6 {for (source,x,y) in controls {for _reload in 0..2 {
