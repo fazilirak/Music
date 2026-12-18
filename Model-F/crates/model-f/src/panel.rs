@@ -129,16 +129,16 @@ pub const CONTROLS: &[Control] = &[
     b!("osc_mod", "OSC MOD", 380, 395, 92, 26),
     b!("dmini_lfo_sync", "KEY SYNC", 380, 432, 92, 26),
     k!("noise", "NOISE LEVEL", 540, 257, 23),
-    b!("noise_color", "NOISE", 500, 385, 81, 27),
-    b!("filter_mod", "VCF MOD", 588, 240, 81, 30),
-    b!("release", "DECAY", 588, 385, 81, 27),
+    b!("noise_color", "NOISE", 581, 244, 88, 26),
+    b!("filter_mod", "VCF MOD", 536, 356, 94, 28),
+    b!("release", "DECAY", 536, 400, 94, 28),
     k!("cutoff", "CUTOFF", 739, 257, 31),
     k!("emphasis", "EMPHASIS", 871, 257, 23),
     k!("contour", "CONTOUR AMOUNT", 1003, 257, 23),
     k!("attack", "ATTACK", 739, 397, 23),
     k!("decay", "DECAY / RELEASE", 871, 397, 23),
     k!("sustain", "SUSTAIN", 1003, 397, 23),
-    k!("volume", "VOL", 1003, 160, 14),
+    k!("volume", "VOL", 885, 59, 14),
     k!("dmini_tempo", "TEMPO", 362, 160, 14),
     b!("dmini_seq_bank", "MEMORY", 418, 148, 91, 25),
     b!("dmini_seq_length", "LENGTH", 518, 148, 91, 25),
@@ -317,6 +317,9 @@ pub fn svg(p: &ModelFParams, v: &View) -> String {
     }
 
     text(&mut s, 824., 29., 9, "#8d9799", "EXPORT", "middle");
+    if let Some((index, control)) = CONTROLS.iter().enumerate().find(|(_, c)| c.id == "volume") {
+        draw_knob(&mut s, p, control, v.header_enabled() && v.hover == Some(index));
+    }
     if !v.header_enabled() {s.push_str("</g>");}
     draw_synth(&mut s, p, v);
     text(&mut s, 30.0, 748.0, 10, "#a8b0ae", &v.status.chars().take(100).collect::<String>(), "start");
@@ -499,7 +502,7 @@ fn draw_synth(svg: &mut String, params: &ModelFParams, view: &View) {
     for (x, y, label, anchor) in [
         (330., 309., "OSCILLATOR", "middle"),
         (275., 458., "CONTROLLER", "middle"),
-        (583., 458., "NOISE / SWITCHES", "middle"),
+        (583., 458., "SWITCHES", "middle"),
         (1061., 311., "FILTER · 24 dB/OCT", "end"),
         (871., 458., "CONTOUR", "middle"),
     ] {
@@ -507,9 +510,9 @@ fn draw_synth(svg: &mut String, params: &ModelFParams, view: &View) {
     }
     for (index, control) in CONTROLS.iter().enumerate() {
         let Control { id, label, x, y, w, h, knob } = *control;
-        let value = value(params, id);
-        let active = view.hover == Some(index);
-        let accent = if active { "#ffb198" } else { "#f29377" };
+        if id == "volume" {
+            continue;
+        }
         if id == "global_tuning" {
             if !view.header_enabled() {
                 svg.push_str(r##"<g opacity=".3">"##);
@@ -519,14 +522,9 @@ fn draw_synth(svg: &mut String, params: &ModelFParams, view: &View) {
                 svg.push_str("</g>");
             }
         } else if knob {
-            let angle = (-225.0 + 270.0 * f64::from(params.display_normalized(id))).to_radians();
-            let (sin, cos) = angle.sin_cos();
-            let _ = write!(svg, r##"<circle cx="{x}" cy="{y}" r="{w}" fill="#101416" stroke="#67767c" stroke-width="1.4"/><circle cx="{x}" cy="{y}" r="{}" fill="#2a3235" stroke="#424e53"/><path d="M{} {}L{} {}" stroke="{accent}" stroke-width="2.5" stroke-linecap="round"/>"##,
-                w - 5.0, x + cos * (w - 13.0), y + sin * (w - 13.0), x + cos * (w - 3.0), y + sin * (w - 3.0));
-            let label_size = if w <= 14.0 { 10 } else { 11 };
-            text(svg, x, y - w - 7.0, label_size, "#e0e6e7", label, "middle");
-            text(svg, x, y + w + 15.0, 12, accent, &value, "middle");
+            draw_knob(svg, params, control, view.hover == Some(index));
         } else {
+            let value = value(params, id);
             let selected = value == "ON" || value == "PINK";
             let caption = match id {
                 "osc_mod" | "filter_mod" | "release" | "dmini_lfo_sync" => format!("{label} {value}"),
@@ -574,6 +572,18 @@ fn draw_synth(svg: &mut String, params: &ModelFParams, view: &View) {
         }
     }
     svg.push_str("</g>");
+}
+
+fn draw_knob(svg: &mut String, params: &ModelFParams, control: &Control, hovered: bool) {
+    let Control { id, label, x, y, w, .. } = *control;
+    let accent = if hovered { "#ffb198" } else { "#f29377" };
+    let angle = (-225.0 + 270.0 * f64::from(params.display_normalized(id))).to_radians();
+    let (sin, cos) = angle.sin_cos();
+    let _ = write!(svg, r##"<circle cx="{x}" cy="{y}" r="{w}" fill="#101416" stroke="#67767c" stroke-width="1.4"/><circle cx="{x}" cy="{y}" r="{}" fill="#2a3235" stroke="#424e53"/><path d="M{} {}L{} {}" stroke="{accent}" stroke-width="2.5" stroke-linecap="round"/>"##,
+        w - 5.0, x + cos * (w - 13.0), y + sin * (w - 13.0), x + cos * (w - 3.0), y + sin * (w - 3.0));
+    let label_size = if w <= 14.0 { 10 } else { 11 };
+    text(svg, x, y - w - 7.0, label_size, "#e0e6e7", label, "middle");
+    text(svg, x, y + w + 15.0, 12, accent, &value(params, id), "middle");
 }
 
 pub fn render(svg: &str, width: u32, height: u32) -> Result<resvg::tiny_skia::Pixmap, String> {

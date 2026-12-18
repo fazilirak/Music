@@ -12,12 +12,12 @@ use model_f_core::{
 
 pub const MODES: [&str; 6] = ["POLY", "UNISON", "OCTAVE", "FIFTH", "RING", "RING POLY"];
 pub const WAVES: [&str; 6] = [
-    "TRIANGLE",
+    "TRI",
     "RAMP",
     "SAW",
-    "SQUARE",
-    "MEDIUM PULSE",
-    "NARROW PULSE",
+    "SQR",
+    "MID PLS",
+    "NAR PLS",
 ];
 pub const SCALES: [&str; 6] = ["32′", "16′", "8′", "4′", "2′", "1′"];
 pub const LFO_WAVES: [&str; 4] = ["SAW", "TRIANGLE", "SQUARE", "RANDOM"];
