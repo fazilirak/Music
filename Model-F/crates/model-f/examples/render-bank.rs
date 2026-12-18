@@ -109,16 +109,13 @@ fn main() {
         let mut peak = 0f32;
         let mut energy = 0f64;
         let mut count = 0usize;
-        let selected = index % 13 == 0 || matches!(index,146|147|148) || [
-            "Super Weight",
-            "Seven Suns",
-            "Copper Tines",
-            "Seven Clouds",
-            "Radio Ghost",
-            "Seven Runner",
-            "Copper Ratchet",
-            "Moving Horizon",
-            "Machine Garden",
+        let selected = index % 13 == 0 || [
+            "Pressure Coil",
+            "Meridian Solo",
+            "Lantern Tines",
+            "Night Diffusion",
+            "Ion Rattle",
+            "Orbit Relay",
         ]
         .contains(&preset.name.as_str());
         let mut rendered = Vec::new();
@@ -187,8 +184,9 @@ fn main() {
         }
         plugin.deactivate();
         println!(
-            "{:03}/160 {:5} {:20} peak={peak:.4} rms={rms:.4} {speed:.1}x",
+            "{:03}/{} {:5} {:20} peak={peak:.4} rms={rms:.4} {speed:.1}x",
             index + 1,
+            bank.len(),
             preset.category,
             preset.name
         );

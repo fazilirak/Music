@@ -28,11 +28,11 @@ fn main() {
     let mut ui=panel::View {envelope:true,..Default::default()};ui.env.page=1;
     let svg=panel::svg(&p,&ui);
     panel::render(&svg,panel::W,panel::H).unwrap().save_png(dir.join("modulators-activity-states.png")).unwrap();
-    let preset=model_f::presets::factory().into_iter().find(|p|p.name=="Sub Foundation").unwrap();
+    let preset=model_f::presets::factory().into_iter().find(|p|p.name=="Carbon Sub").unwrap();
     for (id,par) in p.list() {set(id,preset.values.get(id).copied().unwrap_or_else(||par.default_plain_value()));}
     for page in [0,2] {
         let mut ui=panel::View {name:preset.name.clone(),status:format!("Loaded: {} / {}",preset.name,preset.category),envelope:true,..Default::default()};ui.env.page=page;
         let svg=panel::svg(&p,&ui);
-        panel::render(&svg,panel::W,panel::H).unwrap().save_png(dir.join(format!("sub-foundation-page-{page}.png"))).unwrap();
+        panel::render(&svg,panel::W,panel::H).unwrap().save_png(dir.join(format!("carbon-sub-page-{page}.png"))).unwrap();
     }
 }

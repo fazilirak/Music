@@ -48,18 +48,6 @@ fn independent_controls_legacy_resolution_and_envelope_modes() {
     assert!(saved.values["audio_decay"]>=0.0 && saved.values["osc2_waveform"]>=0.0);
 }
 #[test]
-fn bank_has_active_ad_and_multi_sequences_across_every_category() {
-    let bank=presets::factory();
-    for category in presets::CATEGORIES {
-        let sounds:Vec<_>=bank.iter().filter(|p|p.category==category).collect();
-        for mode in [0.0,1.0] {assert!(sounds.iter().filter(|p|p.values["mseg_enable"]==mode && p.values["mseg_amount"].abs()>0.0).count()>=13);}
-        assert!(sounds.iter().any(|p|p.values["osc_sync"]>0.5));assert!(sounds.iter().any(|p|p.values["fm_on"]>0.5));
-        for p in sounds.iter().filter(|p|p.values["mseg_enable"]>0.5) {assert_eq!(p.values["mseg_mode"],1.0);for i in 0..16 {assert_eq!(p.values[&format!("mseg_p{i}_on")],1.0);}}
-    }
-    for t in 1..=3 {assert!(bank.iter().any(|p|p.values["mseg_enable"]>0.5 && p.values["mseg_target"]==t as f32));}
-}
-
-#[test]
 fn tempo_controls_and_reset_are_isolated_to_multi_shape() {
     let p=Arc::new(ModelFParams::default());
     let ctx=TestProcessContext::<ModelF>::new(p.clone() as Arc<dyn Params>,48000.0,ProcessMode::Offline);

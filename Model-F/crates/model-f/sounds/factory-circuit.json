@@ -1,0 +1,1546 @@
+[
+  {
+    "category": "Bass",
+    "name": "Carbon Sub",
+    "description": "Steady 32-foot triangle with a dark cutoff and a tight release.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 0, "dmini_wave": 0, "cutoff": -2.7,
+      "emphasis": 0.7, "contour": 2.6, "decay": 2.8, "sustain": 7.5,
+      "volume": 4.5
+    }
+  },
+  {
+    "category": "Bass",
+    "name": "Pressure Coil",
+    "description": "Pulse bass with a resonant pluck and short note tails.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 1, "dmini_wave": 4, "dmini_detune": 4.2,
+      "cutoff": -1.9, "emphasis": 4.3, "contour": 7.2, "decay": 2.2,
+      "sustain": 2.1, "volume": 3.8
+    }
+  },
+  {
+    "category": "Bass",
+    "name": "Octave Piston",
+    "description": "Stacked octaves with a fast filter strike and a solid held note.",
+    "values": {
+      "dmini_mode": 2, "dmini_scale": 1, "dmini_wave": 2, "dmini_detune": 2.3,
+      "cutoff": -1.35, "emphasis": 1.2, "contour": 6.2, "decay": 3.1,
+      "sustain": 6.7, "volume": 3.8
+    }
+  },
+  {
+    "category": "Bass",
+    "name": "Basalt Anchor",
+    "description": "Low unison sine-like triangle with a slow, weighty cutoff.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 0, "dmini_wave": 0, "dmini_detune": 2.1,
+      "cutoff": -2.1, "emphasis": 1.1, "contour": 2.2, "attack": 0.2,
+      "decay": 3.4, "sustain": 8.2, "volume": 4.2
+    }
+  },
+  {
+    "category": "Bass",
+    "name": "Substrate",
+    "description": "Muted square on 32-foot for short low ostinatos.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 0, "dmini_wave": 3, "dmini_detune": 0.4,
+      "cutoff": -2.65, "emphasis": 1.25, "contour": 4.3, "attack": 0.05,
+      "decay": 2.3, "sustain": 3.8, "volume": 4
+    }
+  },
+  {
+    "category": "Bass",
+    "name": "Circuit Pick",
+    "description": "Narrow pulse with a hard onset and short decay.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 1, "dmini_wave": 5, "dmini_detune": 6.7,
+      "cutoff": -0.9, "emphasis": 3.9, "contour": 7, "attack": 0.04,
+      "decay": 1.25, "sustain": 2.8, "volume": 4.2
+    }
+  },
+  {
+    "category": "Bass",
+    "name": "Heavy Current",
+    "description": "Detuned ramp with a broad, steady sustain for held bass notes.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 1, "dmini_wave": 1, "dmini_detune": 13.2,
+      "cutoff": -1.45, "emphasis": 0.9, "contour": 1.7, "attack": 0.2,
+      "decay": 4.1, "sustain": 8.5, "volume": 3.7
+    }
+  },
+  {
+    "category": "Bass",
+    "name": "Magnet Well",
+    "description": "Rounded triangle with falling filter resonance.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 0, "dmini_wave": 0, "dmini_detune": 5.1,
+      "cutoff": -2.9, "emphasis": 3.5, "contour": 5.4, "attack": 0.04,
+      "decay": 3.8, "sustain": 5.2, "volume": 4.55, "mod_system": 1,
+      "mod_cutoff_lfo_status": 1, "mod_cutoff_lfo_wave": 0, "mod_cutoff_lfo_freq": 0.42, "mod_cutoff_lfo_depth": 0.07
+    }
+  },
+  {
+    "category": "Bass",
+    "name": "Alley Voltage",
+    "description": "Clipped-feeling fifth stack with punch and little tail.",
+    "values": {
+      "dmini_mode": 3, "dmini_scale": 1, "dmini_wave": 3, "dmini_detune": -3.2,
+      "cutoff": -1.6, "emphasis": 2.9, "contour": 4.9, "attack": 0.05,
+      "decay": 2.4, "sustain": 4.1, "volume": 3.6
+    }
+  },
+  {
+    "category": "Bass",
+    "name": "Duct Pulse",
+    "description": "Medium pulse with a low, rubbery bend.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 1, "dmini_wave": 4, "dmini_detune": 8,
+      "cutoff": -2.25, "emphasis": 3.15, "contour": 6.6, "attack": 0.13,
+      "decay": 2.75, "sustain": 6.3, "volume": 4.2, "mod_system": 1,
+      "mod_pitch_lfo_status": 1, "mod_pitch_lfo_wave": 0, "mod_pitch_lfo_freq": 0.95, "mod_pitch_lfo_depth": 0.012
+    }
+  },
+  {
+    "category": "Bass",
+    "name": "Deep Etch",
+    "description": "Sub octave and bright upper transient for hard bass hits.",
+    "values": {
+      "dmini_mode": 2, "dmini_scale": 1, "dmini_wave": 1, "dmini_detune": 1.1,
+      "cutoff": -2.1, "emphasis": 2.45, "contour": 7.75, "attack": 0,
+      "decay": 2.8, "sustain": 6.4, "volume": 3.9
+    }
+  },
+  {
+    "category": "Bass",
+    "name": "Bearing Dust",
+    "description": "Bass ramp with a thin edge of filtered pink noise.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 1, "dmini_wave": 1, "dmini_detune": 5.9,
+      "cutoff": -1.4, "emphasis": 2.35, "contour": 4.2, "attack": 0.1,
+      "decay": 3.2, "sustain": 5.8, "volume": 3.85, "noise": 0.75,
+      "noise_color": 1
+    }
+  },
+  {
+    "category": "Bass",
+    "name": "Chromatic Soot",
+    "description": "Ring-square bass with a metallic strike and restrained decay.",
+    "values": {
+      "dmini_mode": 4, "dmini_scale": 1, "dmini_wave": 3, "dmini_detune": 18,
+      "cutoff": -1.1, "emphasis": 2.8, "contour": 5.8, "attack": 0.06,
+      "decay": 2.5, "sustain": 4.6, "volume": 4.25
+    }
+  },
+  {
+    "category": "Bass",
+    "name": "Junction Slap",
+    "description": "Quick 16-foot triangle pluck for syncopated basslines.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 1, "dmini_wave": 0, "dmini_detune": 3.5,
+      "cutoff": -0.8, "emphasis": 2.1, "contour": 5.9, "attack": 0,
+      "decay": 1.8, "sustain": 1.55, "volume": 5.2
+    }
+  },
+  {
+    "category": "Bass",
+    "name": "Borehole",
+    "description": "Deep square with a slow resonant wah.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 0, "dmini_wave": 3, "dmini_detune": 2.2,
+      "cutoff": -2.5, "emphasis": 5.2, "contour": 2.3, "attack": 0.5,
+      "decay": 4.5, "sustain": 6.9, "volume": 3.8, "mod_system": 1,
+      "mod_cutoff_lfo_status": 1, "mod_cutoff_lfo_wave": 0, "mod_cutoff_lfo_freq": 0.71, "mod_cutoff_lfo_depth": 0.18
+    }
+  },
+  {
+    "category": "Bass",
+    "name": "Saturn Shaft",
+    "description": "Open octave stack with a longer held body and clean decay.",
+    "values": {
+      "dmini_mode": 2, "dmini_scale": 1, "dmini_wave": 2, "dmini_detune": 4.1,
+      "cutoff": -0.4, "emphasis": 1.4, "contour": 3.7, "attack": 0.35,
+      "decay": 5, "sustain": 7.4, "volume": 3.5
+    }
+  },
+  {
+    "category": "Bass",
+    "name": "Rivet Kick",
+    "description": "Very low triangle with a fast downwards pitch contour.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 0, "dmini_wave": 0, "dmini_detune": 0.6,
+      "cutoff": -1.45, "emphasis": 1.6, "contour": 5.6, "attack": 0,
+      "decay": 1.05, "sustain": 0.5, "volume": 5, "mod_system": 1,
+      "mod_pitch_lfo_status": 2, "mod_pitch_lfo_wave": 3, "mod_pitch_lfo_freq": 4.7, "mod_pitch_lfo_depth": 0.08,
+      "mod_pitch_lfo_phase": 0.05
+    }
+  },
+  {
+    "category": "Bass",
+    "name": "Delta Thump",
+    "description": "Warm pulse with slow cutoff opening through each attack.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 1, "dmini_wave": 4, "dmini_detune": 3.3,
+      "cutoff": -2.35, "emphasis": 1.8, "contour": 6.3, "attack": 0.75,
+      "decay": 3.4, "sustain": 5.85, "volume": 4.25
+    }
+  },
+  {
+    "category": "Bass",
+    "name": "Powder Relay",
+    "description": "Dry saw bass with a little random filter motion.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 1, "dmini_wave": 2, "dmini_detune": 7.5,
+      "cutoff": -0.55, "emphasis": 3.2, "contour": 4.75, "attack": 0.05,
+      "decay": 2.15, "sustain": 4.9, "volume": 3.5, "mod_system": 1,
+      "mod_cutoff_lfo_status": 1, "mod_cutoff_lfo_wave": 7, "mod_cutoff_lfo_freq": 1.8, "mod_cutoff_lfo_depth": 0.06
+    }
+  },
+  {
+    "category": "Bass",
+    "name": "Gasket Swing",
+    "description": "Firm narrow pulse with subtle tremolo on held notes.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 1, "dmini_wave": 5, "dmini_detune": -8.3,
+      "cutoff": -1.05, "emphasis": 2.9, "contour": 4.85, "attack": 0.13,
+      "decay": 3.1, "sustain": 6.4, "volume": 4.1, "mod_system": 1,
+      "mod_amp_lfo_status": 1, "mod_amp_lfo_wave": 0, "mod_amp_lfo_freq": 3.1, "mod_amp_lfo_depth": 0.26
+    }
+  },
+  {
+    "category": "Bass",
+    "name": "Oxide Bed",
+    "description": "Low triangle fundamental with a breath of white noise.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 0, "dmini_wave": 0, "dmini_detune": 10,
+      "cutoff": -3, "emphasis": 2.4, "contour": 2.6, "attack": 0.15,
+      "decay": 3.2, "sustain": 8.4, "volume": 5.1, "noise": 1.15,
+      "noise_color": 0
+    }
+  },
+  {
+    "category": "Bass",
+    "name": "Metro Bulk",
+    "description": "Fifth-weighted ramp bass with a fast filter jab.",
+    "values": {
+      "dmini_mode": 3, "dmini_scale": 1, "dmini_wave": 1, "dmini_detune": 4.7,
+      "cutoff": -1.9, "emphasis": 3.5, "contour": 7.2, "attack": 0,
+      "decay": 1.9, "sustain": 4.3, "volume": 3.55
+    }
+  },
+  {
+    "category": "Lead",
+    "name": "Meridian Solo",
+    "description": "Bright detuned saw with a delayed vibrato on oscillator one.",
+    "values": {
+      "dmini_mode": 1, "dmini_wave": 2, "dmini_scale": 3, "dmini_detune": 11.5,
+      "cutoff": 1.35, "emphasis": 3, "contour": 3.6, "attack": 0.4,
+      "decay": 4.2, "sustain": 7.8, "volume": 3.5, "mod_system": 1,
+      "mod_pitch_lfo_status": 1, "mod_pitch_lfo_freq": 5.2, "mod_pitch_lfo_delay": 0.28, "mod_pitch_lfo_fade": 0.3,
+      "mod_pitch_lfo_depth": 0.004
+    }
+  },
+  {
+    "category": "Lead",
+    "name": "Vector Reed",
+    "description": "Narrow pulse with nasal resonance and a light bloom on sustained notes.",
+    "values": {
+      "dmini_mode": 1, "dmini_wave": 5, "dmini_detune": 6.8, "cutoff": 0.8,
+      "emphasis": 5.1, "contour": 3.1, "attack": 1.4, "decay": 3.7,
+      "sustain": 6.9, "volume": 4.2
+    }
+  },
+  {
+    "category": "Lead",
+    "name": "Fifth Signal",
+    "description": "Fifth intervals over a square wave with a slow filter wobble.",
+    "values": {
+      "dmini_mode": 3, "dmini_wave": 3, "dmini_detune": -4.7, "cutoff": 0.35,
+      "emphasis": 2.4, "contour": 3.2, "attack": 0.2, "decay": 4.2,
+      "sustain": 8, "volume": 3.5, "dmini_lfo_rate": 0.45, "mod_depth": 0.7,
+      "filter_mod": 1
+    }
+  },
+  {
+    "category": "Lead",
+    "name": "Beacon Glide",
+    "description": "Saw lead with a slight delayed vibrato and a bright rise.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 3, "dmini_wave": 2, "dmini_detune": 8.1,
+      "cutoff": 1.55, "emphasis": 2.8, "contour": 3.9, "attack": 0.35,
+      "decay": 4.2, "sustain": 7.4, "volume": 3.4, "mod_system": 1,
+      "mod_pitch_lfo_status": 1, "mod_pitch_lfo_wave": 0, "mod_pitch_lfo_freq": 5.7, "mod_pitch_lfo_depth": 0.006,
+      "mod_pitch_lfo_delay": 0.22, "mod_pitch_lfo_fade": 0.24
+    }
+  },
+  {
+    "category": "Lead",
+    "name": "Ion Clarinet",
+    "description": "Rounded square lead with a narrow resonant formant.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 2, "dmini_wave": 3, "dmini_detune": 2.8,
+      "cutoff": 0.9, "emphasis": 4.6, "contour": 2.75, "attack": 0.8,
+      "decay": 4.15, "sustain": 7.9, "volume": 3.95
+    }
+  },
+  {
+    "category": "Lead",
+    "name": "Cinder Ribbon",
+    "description": "Detuned ramp with a soft attack and stereo drift.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 3, "dmini_wave": 1, "dmini_detune": 18.2,
+      "cutoff": 0.35, "emphasis": 2.1, "contour": 2.4, "attack": 1.75,
+      "decay": 4.7, "sustain": 8.1, "volume": 3.5, "mod_system": 1,
+      "mod_pan_lfo_status": 1, "mod_pan_lfo_wave": 0, "mod_pan_lfo_freq": 0.46, "mod_pan_lfo_depth": 0.35
+    }
+  },
+  {
+    "category": "Lead",
+    "name": "Pinwheel Call",
+    "description": "High narrow pulse with a short, repeating filter flutter.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 3, "dmini_wave": 5, "dmini_detune": 5.4,
+      "cutoff": 1.3, "emphasis": 3.3, "contour": 4.1, "attack": 0.25,
+      "decay": 4.4, "sustain": 7.1, "volume": 3.55, "mod_system": 1,
+      "mod_cutoff_lfo_status": 1, "mod_cutoff_lfo_wave": 0, "mod_cutoff_lfo_freq": 7.2, "mod_cutoff_lfo_depth": 0.105
+    }
+  },
+  {
+    "category": "Lead",
+    "name": "Zephyr Horn",
+    "description": "Triangle lead with fifths and a gradual resonance swell.",
+    "values": {
+      "dmini_mode": 3, "dmini_scale": 2, "dmini_wave": 0, "dmini_detune": 4,
+      "cutoff": -0.05, "emphasis": 2.15, "contour": 5.1, "attack": 2.6,
+      "decay": 5, "sustain": 8.7, "volume": 4.2
+    }
+  },
+  {
+    "category": "Lead",
+    "name": "Nickel Skyline",
+    "description": "Bright ring lead with controlled metallic sidebands.",
+    "values": {
+      "dmini_mode": 4, "dmini_scale": 3, "dmini_wave": 3, "dmini_detune": 26.7,
+      "cutoff": 2.2, "emphasis": 2.35, "contour": 3.1, "attack": 0.22,
+      "decay": 3.8, "sustain": 7.35, "volume": 3.9
+    }
+  },
+  {
+    "category": "Lead",
+    "name": "Last Light",
+    "description": "Octave saw melody with a slow stereo sway.",
+    "values": {
+      "dmini_mode": 2, "dmini_scale": 2, "dmini_wave": 2, "dmini_detune": 12.9,
+      "cutoff": 1.8, "emphasis": 1.55, "contour": 3.05, "attack": 0.65,
+      "decay": 4.4, "sustain": 8, "volume": 3.4, "mod_system": 1,
+      "mod_pan_lfo_status": 1, "mod_pan_lfo_wave": 0, "mod_pan_lfo_freq": 0.83, "mod_pan_lfo_depth": 0.32
+    }
+  },
+  {
+    "category": "Lead",
+    "name": "Pocket Siren",
+    "description": "Rising pulse accent followed by a steady high note.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 4, "dmini_wave": 4, "dmini_detune": 3.8,
+      "cutoff": 1.4, "emphasis": 3.45, "contour": 5.9, "attack": 0.11,
+      "decay": 4, "sustain": 6.6, "volume": 3.6, "mod_system": 1,
+      "mod_pitch_lfo_status": 2, "mod_pitch_lfo_wave": 2, "mod_pitch_lfo_freq": 2.5, "mod_pitch_lfo_depth": 0.035
+    }
+  },
+  {
+    "category": "Lead",
+    "name": "Rail Flute",
+    "description": "Smooth upper-register triangle with pitch tremble.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 4, "dmini_wave": 0, "dmini_detune": 6.9,
+      "cutoff": 2.2, "emphasis": 0.75, "contour": 2.7, "attack": 2.1,
+      "decay": 4.35, "sustain": 7.5, "volume": 4.4, "mod_system": 1,
+      "mod_pitch_lfo_status": 1, "mod_pitch_lfo_wave": 0, "mod_pitch_lfo_freq": 4.2, "mod_pitch_lfo_depth": 0.003,
+      "mod_pitch_lfo_delay": 0.22, "mod_pitch_lfo_fade": 0.24
+    }
+  },
+  {
+    "category": "Lead",
+    "name": "Telegraph Reed",
+    "description": "Immediate nasal pulse for rapid articulation.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 2, "dmini_wave": 5, "dmini_detune": -4.6,
+      "cutoff": 1.25, "emphasis": 5.6, "contour": 4.8, "attack": 0.02,
+      "decay": 2.6, "sustain": 5.2, "volume": 3.7
+    }
+  },
+  {
+    "category": "Lead",
+    "name": "South Arc",
+    "description": "Broad fifth saw with a light gated shimmer.",
+    "values": {
+      "dmini_mode": 3, "dmini_scale": 2, "dmini_wave": 2, "dmini_detune": 8.3,
+      "cutoff": 0.86, "emphasis": 2.65, "contour": 5.8, "attack": 0.38,
+      "decay": 4.5, "sustain": 7.3, "volume": 3.4, "mod_system": 1,
+      "mod_amp_lfo_status": 1, "mod_amp_lfo_wave": 0, "mod_amp_lfo_freq": 6.1, "mod_amp_lfo_depth": 0.22
+    }
+  },
+  {
+    "category": "Lead",
+    "name": "Bright Vane",
+    "description": "Ramp lead with short note tails and a clean top.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 3, "dmini_wave": 1, "dmini_detune": 2.2,
+      "cutoff": 2.65, "emphasis": 1.9, "contour": 3, "attack": 0.08,
+      "decay": 2.6, "sustain": 7.4, "volume": 3.25
+    }
+  },
+  {
+    "category": "Lead",
+    "name": "Dusk Whistle",
+    "description": "Resonant triangle with a soft octave edge and slow filter modulation.",
+    "values": {
+      "dmini_mode": 2, "dmini_scale": 3, "dmini_wave": 0, "dmini_detune": 4.5,
+      "cutoff": 0.4, "emphasis": 5.7, "contour": 3.4, "attack": 1.4,
+      "decay": 4.6, "sustain": 7.45, "volume": 4, "mod_system": 1,
+      "mod_cutoff_lfo_status": 1, "mod_cutoff_lfo_wave": 0, "mod_cutoff_lfo_freq": 1.25, "mod_cutoff_lfo_depth": 0.18
+    }
+  },
+  {
+    "category": "Lead",
+    "name": "Weld Spark",
+    "description": "Narrow pulse with a brushed, noisy attack.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 3, "dmini_wave": 5, "dmini_detune": 10.5,
+      "cutoff": 1.55, "emphasis": 2.8, "contour": 6.15, "attack": 0.03,
+      "decay": 2.85, "sustain": 5.9, "volume": 3.6, "noise": 1.4,
+      "noise_color": 0
+    }
+  },
+  {
+    "category": "Lead",
+    "name": "Spiral Lantern",
+    "description": "Square lead with an unsynced filter sweep and full sustain.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 2, "dmini_wave": 3, "dmini_detune": 13.1,
+      "cutoff": 0.65, "emphasis": 4.25, "contour": 4.35, "attack": 1.1,
+      "decay": 4.55, "sustain": 8.4, "volume": 3.65, "mod_system": 1,
+      "mod_cutoff_lfo_status": 1, "mod_cutoff_lfo_wave": 0, "mod_cutoff_lfo_freq": 0.62, "mod_cutoff_lfo_depth": 0.22
+    }
+  },
+  {
+    "category": "Lead",
+    "name": "Granite Oboe",
+    "description": "Warm medium pulse melody with a restrained cutoff and narrow vibrato.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 2, "dmini_wave": 4, "dmini_detune": 1.9,
+      "cutoff": -0.12, "emphasis": 4, "contour": 3.5, "attack": 1.22,
+      "decay": 4.8, "sustain": 7.7, "volume": 4.25, "mod_system": 1,
+      "mod_pitch_lfo_status": 1, "mod_pitch_lfo_wave": 0, "mod_pitch_lfo_freq": 4.9, "mod_pitch_lfo_depth": 0.005,
+      "mod_pitch_lfo_delay": 0.22, "mod_pitch_lfo_fade": 0.24
+    }
+  },
+  {
+    "category": "Lead",
+    "name": "Neon Fable",
+    "description": "Thick high ramp with fifths and a breathy top.",
+    "values": {
+      "dmini_mode": 3, "dmini_scale": 3, "dmini_wave": 1, "dmini_detune": 11.6,
+      "cutoff": 1.6, "emphasis": 1.65, "contour": 4, "attack": 0.7,
+      "decay": 4.7, "sustain": 7.9, "volume": 3.2, "noise": 0.65,
+      "noise_color": 0
+    }
+  },
+  {
+    "category": "Lead",
+    "name": "Delta Orbit",
+    "description": "A resonant ring lead that dips subtly in volume.",
+    "values": {
+      "dmini_mode": 4, "dmini_scale": 2, "dmini_wave": 2, "dmini_detune": 34,
+      "cutoff": 0.9, "emphasis": 4.85, "contour": 3.8, "attack": 0.95,
+      "decay": 4.85, "sustain": 7.5, "volume": 3.8, "mod_system": 1,
+      "mod_amp_lfo_status": 1, "mod_amp_lfo_wave": 0, "mod_amp_lfo_freq": 2, "mod_amp_lfo_depth": 0.35
+    }
+  },
+  {
+    "category": "Lead",
+    "name": "Silver Stitch",
+    "description": "A centered, dry pulse lead for short runs.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 3, "dmini_wave": 4, "dmini_detune": -2.7,
+      "cutoff": 2.15, "emphasis": 1.3, "contour": 4.35, "attack": 0.03,
+      "decay": 2.25, "sustain": 6.9, "volume": 3.6
+    }
+  },
+  {
+    "category": "Key",
+    "name": "Porcelain Pluck",
+    "description": "Paraphonic triangle keys with a short decay and soft filter attack.",
+    "values": {
+      "dmini_mode": 0, "dmini_wave": 0, "dmini_detune": 1.6, "cutoff": 1.5,
+      "emphasis": 0.9, "contour": 3.3, "attack": 0.05, "decay": 2.8,
+      "sustain": 1.1, "volume": 4.8
+    }
+  },
+  {
+    "category": "Key",
+    "name": "Lantern Tines",
+    "description": "Ring-poly tones with a bright strike and a darker sustained edge.",
+    "values": {
+      "dmini_mode": 5, "dmini_wave": 0, "dmini_detune": 12.7, "cutoff": 1.4,
+      "emphasis": 2.1, "contour": 5.1, "attack": 0.12, "decay": 3.8,
+      "sustain": 2.6, "volume": 5.2
+    }
+  },
+  {
+    "category": "Key",
+    "name": "Frost Organ",
+    "description": "Paraphonic square-wave keys with a flat sustain and fast release.",
+    "values": {
+      "dmini_mode": 0, "dmini_wave": 3, "dmini_detune": 3.1, "cutoff": 0.15,
+      "emphasis": 1.1, "contour": 1.1, "attack": 0.2, "decay": 1.85,
+      "sustain": 9.3, "volume": 3.15
+    }
+  },
+  {
+    "category": "Key",
+    "name": "Tangent Felt",
+    "description": "Soft triangle keys with a very short attack and darkened transient.",
+    "values": {
+      "dmini_mode": 0, "dmini_scale": 2, "dmini_wave": 0, "dmini_detune": 2.3,
+      "cutoff": -0.05, "emphasis": 1.2, "contour": 3.4, "attack": 0.32,
+      "decay": 3.1, "sustain": 2.35, "volume": 5.3
+    }
+  },
+  {
+    "category": "Key",
+    "name": "Milk Glass",
+    "description": "Bright triangle chimes with a falling upper resonance.",
+    "values": {
+      "dmini_mode": 0, "dmini_scale": 3, "dmini_wave": 0, "dmini_detune": 5.5,
+      "cutoff": 2.05, "emphasis": 3.1, "contour": 3.95, "attack": 0.05,
+      "decay": 3.8, "sustain": 1.55, "volume": 5.2, "mod_system": 1,
+      "mod_cutoff_lfo_status": 1, "mod_cutoff_lfo_wave": 0, "mod_cutoff_lfo_freq": 0.72, "mod_cutoff_lfo_depth": 0.11
+    }
+  },
+  {
+    "category": "Key",
+    "name": "Tungsten Tines",
+    "description": "Ring-poly electric keys with a clear hammer transient.",
+    "values": {
+      "dmini_mode": 5, "dmini_scale": 2, "dmini_wave": 0, "dmini_detune": 15.8,
+      "cutoff": 2.2, "emphasis": 1.9, "contour": 6.75, "attack": 0.08,
+      "decay": 4.6, "sustain": 2.65, "volume": 5
+    }
+  },
+  {
+    "category": "Key",
+    "name": "Hatch Clav",
+    "description": "Dry narrow pulse keys with a steep decay for staccato chords.",
+    "values": {
+      "dmini_mode": 0, "dmini_scale": 2, "dmini_wave": 5, "dmini_detune": 1.1,
+      "cutoff": 0.65, "emphasis": 2.3, "contour": 5.7, "attack": 0.03,
+      "decay": 1.6, "sustain": 1.25, "volume": 4.35
+    }
+  },
+  {
+    "category": "Key",
+    "name": "Icehouse Organ",
+    "description": "Bright paraphonic ramp register with a long held sustain.",
+    "values": {
+      "dmini_mode": 0, "dmini_scale": 3, "dmini_wave": 1, "dmini_detune": 3.4,
+      "cutoff": 1.55, "emphasis": 1.45, "contour": 1.7, "attack": 0.14,
+      "decay": 2.05, "sustain": 9.65, "volume": 3.75
+    }
+  },
+  {
+    "category": "Key",
+    "name": "Quadrant Bells",
+    "description": "Ring-poly triangle bell with a slower decay and thin upper edge.",
+    "values": {
+      "dmini_mode": 5, "dmini_scale": 3, "dmini_wave": 0, "dmini_detune": 23.2,
+      "cutoff": 2.75, "emphasis": 1.32, "contour": 3.7, "attack": 0.07,
+      "decay": 5.6, "sustain": 1.1, "volume": 5
+    }
+  },
+  {
+    "category": "Key",
+    "name": "Laneway Clav",
+    "description": "Punchy square keys coloured by a shallow filter wobble.",
+    "values": {
+      "dmini_mode": 0, "dmini_scale": 2, "dmini_wave": 3, "dmini_detune": 3.9,
+      "cutoff": 0.25, "emphasis": 3.45, "contour": 5.6, "attack": 0.04,
+      "decay": 2.25, "sustain": 3.2, "volume": 4.45, "mod_system": 1,
+      "mod_cutoff_lfo_status": 1, "mod_cutoff_lfo_wave": 0, "mod_cutoff_lfo_freq": 2.4, "mod_cutoff_lfo_depth": 0.065
+    }
+  },
+  {
+    "category": "Key",
+    "name": "Mahogany Spark",
+    "description": "Rounded medium-pulse keys with a bright attack and warm body.",
+    "values": {
+      "dmini_mode": 0, "dmini_scale": 2, "dmini_wave": 4, "dmini_detune": 5.7,
+      "cutoff": 0.1, "emphasis": 1.9, "contour": 5.9, "attack": 0.1,
+      "decay": 3.5, "sustain": 5, "volume": 4.2
+    }
+  },
+  {
+    "category": "Key",
+    "name": "Soft Diode",
+    "description": "Tight ramp pluck with a quick fall into a quiet held tone.",
+    "values": {
+      "dmini_mode": 0, "dmini_scale": 2, "dmini_wave": 1, "dmini_detune": 4.3,
+      "cutoff": 0.72, "emphasis": 2.15, "contour": 5.5, "attack": 0.14,
+      "decay": 3.1, "sustain": 2.2, "volume": 4.4
+    }
+  },
+  {
+    "category": "Key",
+    "name": "Prism Vibes",
+    "description": "Resonant triangle keys with gentle amplitude pulsation.",
+    "values": {
+      "dmini_mode": 0, "dmini_scale": 3, "dmini_wave": 0, "dmini_detune": 8.2,
+      "cutoff": 1.35, "emphasis": 2.85, "contour": 4.55, "attack": 0.22,
+      "decay": 4.2, "sustain": 2.8, "volume": 5.35, "mod_system": 1,
+      "mod_amp_lfo_status": 1, "mod_amp_lfo_wave": 0, "mod_amp_lfo_freq": 4.3, "mod_amp_lfo_depth": 0.24
+    }
+  },
+  {
+    "category": "Key",
+    "name": "Silverplate",
+    "description": "Chorused saw keys with a restrained cutoff and long decay.",
+    "values": {
+      "dmini_mode": 0, "dmini_scale": 2, "dmini_wave": 2, "dmini_detune": 12.2,
+      "cutoff": 0.45, "emphasis": 1.6, "contour": 3.9, "attack": 0.42,
+      "decay": 4.65, "sustain": 4.2, "volume": 3.95
+    }
+  },
+  {
+    "category": "Key",
+    "name": "Ultraviolet Chime",
+    "description": "Ring-poly square pings with a short bright edge.",
+    "values": {
+      "dmini_mode": 5, "dmini_scale": 4, "dmini_wave": 3, "dmini_detune": 33.4,
+      "cutoff": 2.8, "emphasis": 2.15, "contour": 4.65, "attack": 0.01,
+      "decay": 3.2, "sustain": 1.85, "volume": 4.3
+    }
+  },
+  {
+    "category": "Key",
+    "name": "Brush Contact",
+    "description": "Percussive saw keys with a small white-noise scrape.",
+    "values": {
+      "dmini_mode": 0, "dmini_scale": 2, "dmini_wave": 2, "dmini_detune": 2.6,
+      "cutoff": 1.1, "emphasis": 1.8, "contour": 4.7, "attack": 0.07,
+      "decay": 2.8, "sustain": 2.5, "volume": 4, "noise": 0.7,
+      "noise_color": 0
+    }
+  },
+  {
+    "category": "Key",
+    "name": "Hollow Manual",
+    "description": "Mellow organ made with high triangle harmonics.",
+    "values": {
+      "dmini_mode": 0, "dmini_scale": 4, "dmini_wave": 0, "dmini_detune": 2.4,
+      "cutoff": 1.25, "emphasis": 0.65, "contour": 1.5, "attack": 0.24,
+      "decay": 2.85, "sustain": 9.3, "volume": 4.85
+    }
+  },
+  {
+    "category": "Key",
+    "name": "Kinetic Marimba",
+    "description": "Dark triangle strike with a quick falling pitch transient.",
+    "values": {
+      "dmini_mode": 0, "dmini_scale": 2, "dmini_wave": 0, "dmini_detune": 1.4,
+      "cutoff": -0.45, "emphasis": 1.55, "contour": 5.25, "attack": 0.04,
+      "decay": 2.3, "sustain": 0.95, "volume": 5.45, "mod_system": 1,
+      "mod_pitch_lfo_status": 2, "mod_pitch_lfo_wave": 3, "mod_pitch_lfo_freq": 3.7, "mod_pitch_lfo_depth": 0.035,
+      "mod_pitch_lfo_phase": 0.05
+    }
+  },
+  {
+    "category": "Key",
+    "name": "Smoke Octaves",
+    "description": "Light octave doubling with a clean release and piano-like decay.",
+    "values": {
+      "dmini_mode": 2, "dmini_scale": 2, "dmini_wave": 0, "dmini_detune": 2,
+      "cutoff": 0.3, "emphasis": 2.05, "contour": 4.4, "attack": 0.13,
+      "decay": 3.6, "sustain": 2.25, "volume": 4.95
+    }
+  },
+  {
+    "category": "Key",
+    "name": "Vacuum Celeste",
+    "description": "High triangle keys drifting gently across the stereo image.",
+    "values": {
+      "dmini_mode": 0, "dmini_scale": 3, "dmini_wave": 0, "dmini_detune": 11.4,
+      "cutoff": 1.6, "emphasis": 1.75, "contour": 4.15, "attack": 0.18,
+      "decay": 4.4, "sustain": 2.25, "volume": 4.75, "mod_system": 1,
+      "mod_pan_lfo_status": 1, "mod_pan_lfo_wave": 0, "mod_pan_lfo_freq": 0.66, "mod_pan_lfo_depth": 0.31
+    }
+  },
+  {
+    "category": "Key",
+    "name": "Cold Fuse",
+    "description": "Tight resonant pulse transients over a low held register.",
+    "values": {
+      "dmini_mode": 0, "dmini_scale": 1, "dmini_wave": 4, "dmini_detune": 2.9,
+      "cutoff": -0.3, "emphasis": 3.2, "contour": 6.2, "attack": 0.06,
+      "decay": 2.1, "sustain": 3.3, "volume": 4.55
+    }
+  },
+  {
+    "category": "Key",
+    "name": "Opal Harmonics",
+    "description": "Ring-poly tines with a soft onset and a tremolo tail.",
+    "values": {
+      "dmini_mode": 5, "dmini_scale": 3, "dmini_wave": 1, "dmini_detune": 22.7,
+      "cutoff": 1.7, "emphasis": 2, "contour": 3.15, "attack": 0.62,
+      "decay": 5.1, "sustain": 4.25, "volume": 4.45, "mod_system": 1,
+      "mod_amp_lfo_status": 1, "mod_amp_lfo_wave": 0, "mod_amp_lfo_freq": 2.75, "mod_amp_lfo_depth": 0.31
+    }
+  },
+  {
+    "category": "Pad",
+    "name": "Night Diffusion",
+    "description": "Slow ramp waves with a drifting stereo position.",
+    "values": {
+      "dmini_mode": 0, "dmini_wave": 1, "dmini_detune": 15.4, "cutoff": -1.05,
+      "emphasis": 1.65, "contour": 3.5, "attack": 5.4, "decay": 5.9,
+      "sustain": 7.2, "volume": 3.9, "mod_system": 1, "mod_pan_lfo_status": 1,
+      "mod_pan_lfo_freq": 0.21, "mod_pan_lfo_depth": 0.36
+    }
+  },
+  {
+    "category": "Pad",
+    "name": "Slate Choir",
+    "description": "Wide pulse pad with a slow opening filter and independent cutoff movement.",
+    "values": {
+      "dmini_mode": 0, "dmini_wave": 4, "dmini_detune": 19.2, "cutoff": -0.7,
+      "emphasis": 2.45, "contour": 4.25, "attack": 6.1, "decay": 6.1,
+      "sustain": 6.1, "volume": 4.05, "mod_system": 1, "mod_cutoff_lfo_status": 1,
+      "mod_cutoff_lfo_freq": 0.19, "mod_cutoff_lfo_depth": 0.12
+    }
+  },
+  {
+    "category": "Pad",
+    "name": "Pale Current",
+    "description": "Breathing triangle chords with gentle amplitude and pan movement.",
+    "values": {
+      "dmini_mode": 0, "dmini_wave": 0, "dmini_detune": 8.4, "cutoff": 0.85,
+      "emphasis": 0.85, "contour": 2.5, "attack": 4.7, "decay": 6.8,
+      "sustain": 8.1, "volume": 4.65, "mod_system": 1, "mod_pan_lfo_status": 1,
+      "mod_pan_lfo_freq": 0.15, "mod_pan_lfo_depth": 0.27, "mod_amp_lfo_status": 1, "mod_amp_lfo_freq": 0.33,
+      "mod_amp_lfo_depth": 0.24
+    }
+  },
+  {
+    "category": "Pad",
+    "name": "Graphite Veil",
+    "description": "Low saw chords with a gradual cutoff drift and long release.",
+    "values": {
+      "dmini_mode": 0, "dmini_scale": 2, "dmini_wave": 2, "dmini_detune": 20.3,
+      "cutoff": -0.65, "emphasis": 1.5, "contour": 3.8, "attack": 5.8,
+      "decay": 6.9, "sustain": 7.35, "volume": 3.5, "mod_system": 1,
+      "mod_cutoff_lfo_status": 1, "mod_cutoff_lfo_wave": 0, "mod_cutoff_lfo_freq": 0.16, "mod_cutoff_lfo_depth": 0.15
+    }
+  },
+  {
+    "category": "Pad",
+    "name": "Highland Drift",
+    "description": "Open ramp chords with a wide, slow pan cycle.",
+    "values": {
+      "dmini_mode": 0, "dmini_scale": 3, "dmini_wave": 1, "dmini_detune": 16.5,
+      "cutoff": 0.55, "emphasis": 1.15, "contour": 3.15, "attack": 5.75,
+      "decay": 7, "sustain": 7.65, "volume": 3.7, "mod_system": 1,
+      "mod_pan_lfo_status": 1, "mod_pan_lfo_wave": 0, "mod_pan_lfo_freq": 0.14, "mod_pan_lfo_depth": 0.64
+    }
+  },
+  {
+    "category": "Pad",
+    "name": "Deepwater Choir",
+    "description": "Dark medium pulse swell with a slow moving filter peak.",
+    "values": {
+      "dmini_mode": 0, "dmini_scale": 2, "dmini_wave": 4, "dmini_detune": 24.5,
+      "cutoff": -1.65, "emphasis": 3.05, "contour": 4.75, "attack": 6.35,
+      "decay": 7.2, "sustain": 7.2, "volume": 4.1, "mod_system": 1,
+      "mod_cutoff_lfo_status": 1, "mod_cutoff_lfo_wave": 0, "mod_cutoff_lfo_freq": 0.11, "mod_cutoff_lfo_depth": 0.18
+    }
+  },
+  {
+    "category": "Pad",
+    "name": "Fog Meridian",
+    "description": "Triangle pad with a gentle noise bed and gliding attack.",
+    "values": {
+      "dmini_mode": 0, "dmini_scale": 2, "dmini_wave": 0, "dmini_detune": 11.1,
+      "cutoff": -0.15, "emphasis": 1.4, "contour": 3.1, "attack": 6.45,
+      "decay": 7.5, "sustain": 8.7, "volume": 4.9, "noise": 0.7,
+      "noise_color": 1
+    }
+  },
+  {
+    "category": "Pad",
+    "name": "Silt Strings",
+    "description": "Narrow pulse strings with a slow stereo sweep.",
+    "values": {
+      "dmini_mode": 0, "dmini_scale": 2, "dmini_wave": 5, "dmini_detune": 21.3,
+      "cutoff": 0.15, "emphasis": 2, "contour": 3.5, "attack": 4.3,
+      "decay": 6.45, "sustain": 8.2, "volume": 3.8, "mod_system": 1,
+      "mod_pan_lfo_status": 1, "mod_pan_lfo_wave": 0, "mod_pan_lfo_freq": 0.26, "mod_pan_lfo_depth": 0.46
+    }
+  },
+  {
+    "category": "Pad",
+    "name": "Blue Canopy",
+    "description": "Octave-spread triangle pad with a very slow breath.",
+    "values": {
+      "dmini_mode": 2, "dmini_scale": 2, "dmini_wave": 0, "dmini_detune": 5.2,
+      "cutoff": 0.75, "emphasis": 1.95, "contour": 3.1, "attack": 5.9,
+      "decay": 6.7, "sustain": 7.6, "volume": 3.9, "mod_system": 1,
+      "mod_amp_lfo_status": 1, "mod_amp_lfo_wave": 0, "mod_amp_lfo_freq": 0.23, "mod_amp_lfo_depth": 0.42
+    }
+  },
+  {
+    "category": "Pad",
+    "name": "Soft Atmosphere",
+    "description": "Rounded square bed with a subtle falling filter cycle.",
+    "values": {
+      "dmini_mode": 0, "dmini_scale": 2, "dmini_wave": 3, "dmini_detune": 18.4,
+      "cutoff": -0.6, "emphasis": 1.6, "contour": 4.2, "attack": 5.15,
+      "decay": 6.75, "sustain": 7.35, "volume": 4.1, "mod_system": 1,
+      "mod_cutoff_lfo_status": 1, "mod_cutoff_lfo_wave": 0, "mod_cutoff_lfo_freq": 0.29, "mod_cutoff_lfo_depth": 0.13
+    }
+  },
+  {
+    "category": "Pad",
+    "name": "Frost Screen",
+    "description": "Bright ramp chords that shimmer independently in cutoff and pan.",
+    "values": {
+      "dmini_mode": 0, "dmini_scale": 3, "dmini_wave": 1, "dmini_detune": 27,
+      "cutoff": 1.35, "emphasis": 1.35, "contour": 2.5, "attack": 4.25,
+      "decay": 6.3, "sustain": 8.2, "volume": 3.65, "mod_system": 1,
+      "mod_cutoff_lfo_status": 1, "mod_cutoff_lfo_wave": 0, "mod_cutoff_lfo_freq": 0.45, "mod_cutoff_lfo_depth": 0.1,
+      "mod_pan_lfo_status": 1, "mod_pan_lfo_wave": 0, "mod_pan_lfo_freq": 0.18, "mod_pan_lfo_depth": 0.34
+    }
+  },
+  {
+    "category": "Pad",
+    "name": "Pollen Halo",
+    "description": "Triangle swell with slow amplitude oscillation and soft highs.",
+    "values": {
+      "dmini_mode": 0, "dmini_scale": 2, "dmini_wave": 0, "dmini_detune": 22.3,
+      "cutoff": -0.5, "emphasis": 0.8, "contour": 2.1, "attack": 6.27,
+      "decay": 7.58, "sustain": 9, "volume": 4.7, "mod_system": 1,
+      "mod_amp_lfo_status": 1, "mod_amp_lfo_wave": 0, "mod_amp_lfo_freq": 0.32, "mod_amp_lfo_depth": 0.42
+    }
+  },
+  {
+    "category": "Pad",
+    "name": "Lunar Tapestry",
+    "description": "Ring-poly texture with a spacious rise and soft top end.",
+    "values": {
+      "dmini_mode": 5, "dmini_scale": 2, "dmini_wave": 0, "dmini_detune": 16.6,
+      "cutoff": 0.85, "emphasis": 2.35, "contour": 3.25, "attack": 5.25,
+      "decay": 6.7, "sustain": 8, "volume": 4.2, "mod_system": 1,
+      "mod_pan_lfo_status": 1, "mod_pan_lfo_wave": 0, "mod_pan_lfo_freq": 0.1, "mod_pan_lfo_depth": 0.45
+    }
+  },
+  {
+    "category": "Pad",
+    "name": "Winter Tension",
+    "description": "Quiet narrow pulse chord with filtered white noise around it.",
+    "values": {
+      "dmini_mode": 0, "dmini_scale": 2, "dmini_wave": 5, "dmini_detune": 32,
+      "cutoff": -0.55, "emphasis": 2.6, "contour": 3.8, "attack": 6.5,
+      "decay": 7.65, "sustain": 7.9, "volume": 3.65, "noise": 0.8,
+      "noise_color": 0
+    }
+  },
+  {
+    "category": "Pad",
+    "name": "Seabed Organ",
+    "description": "Deep square chords shaped by a very slow envelope.",
+    "values": {
+      "dmini_mode": 0, "dmini_scale": 1, "dmini_wave": 3, "dmini_detune": 9.2,
+      "cutoff": -1.2, "emphasis": 1.95, "contour": 4.45, "attack": 5.8,
+      "decay": 6.25, "sustain": 8.4, "volume": 4.2
+    }
+  },
+  {
+    "category": "Pad",
+    "name": "Aurora Reed",
+    "description": "Medium pulse voices with an upper octave and slow modulation.",
+    "values": {
+      "dmini_mode": 2, "dmini_scale": 2, "dmini_wave": 4, "dmini_detune": 10.4,
+      "cutoff": 0.55, "emphasis": 2, "contour": 3.6, "attack": 4.9,
+      "decay": 7.25, "sustain": 7.2, "volume": 3.65, "mod_system": 1,
+      "mod_cutoff_lfo_status": 1, "mod_cutoff_lfo_wave": 0, "mod_cutoff_lfo_freq": 0.31, "mod_cutoff_lfo_depth": 0.17
+    }
+  },
+  {
+    "category": "Pad",
+    "name": "Cloud Transit",
+    "description": "Saw swell moving from center into alternating stereo positions.",
+    "values": {
+      "dmini_mode": 0, "dmini_scale": 2, "dmini_wave": 2, "dmini_detune": 25.1,
+      "cutoff": -0.25, "emphasis": 1.25, "contour": 3.8, "attack": 6.1,
+      "decay": 7.5, "sustain": 8.8, "volume": 3.5, "mod_system": 1,
+      "mod_pan_lfo_status": 1, "mod_pan_lfo_wave": 0, "mod_pan_lfo_freq": 0.33, "mod_pan_lfo_depth": 0.57
+    }
+  },
+  {
+    "category": "Pad",
+    "name": "Loam Echo",
+    "description": "Low hollow triangle pad with a pink-noise wash and mild tremolo.",
+    "values": {
+      "dmini_mode": 0, "dmini_scale": 1, "dmini_wave": 0, "dmini_detune": 8.5,
+      "cutoff": -0.95, "emphasis": 2.2, "contour": 2.9, "attack": 6.65,
+      "decay": 7.7, "sustain": 7.75, "volume": 5, "noise": 1.2,
+      "noise_color": 1, "mod_system": 1, "mod_amp_lfo_status": 1, "mod_amp_lfo_wave": 0,
+      "mod_amp_lfo_freq": 0.38, "mod_amp_lfo_depth": 0.25
+    }
+  },
+  {
+    "category": "Pad",
+    "name": "Thin Horizon",
+    "description": "High pulse chords with restrained vibrato and a soft volume rise.",
+    "values": {
+      "dmini_mode": 0, "dmini_scale": 3, "dmini_wave": 5, "dmini_detune": 18.6,
+      "cutoff": 1.3, "emphasis": 1.78, "contour": 2.5, "attack": 5.15,
+      "decay": 6.5, "sustain": 7.85, "volume": 3.8, "mod_system": 1,
+      "mod_pitch_lfo_status": 1, "mod_pitch_lfo_wave": 0, "mod_pitch_lfo_freq": 3.1, "mod_pitch_lfo_depth": 0.003
+    }
+  },
+  {
+    "category": "Pad",
+    "name": "Phantom Loom",
+    "description": "Ring-poly ramp bed with rounded resonance and slow pan.",
+    "values": {
+      "dmini_mode": 5, "dmini_scale": 2, "dmini_wave": 1, "dmini_detune": 18.8,
+      "cutoff": 0.4, "emphasis": 1.8, "contour": 4.35, "attack": 5.55,
+      "decay": 7.3, "sustain": 7.55, "volume": 4.4, "mod_system": 1,
+      "mod_pan_lfo_status": 1, "mod_pan_lfo_wave": 0, "mod_pan_lfo_freq": 0.18, "mod_pan_lfo_depth": 0.38
+    }
+  },
+  {
+    "category": "Pad",
+    "name": "Undercurrent Silk",
+    "description": "Soft square tone with subtle cutoff noise and long release.",
+    "values": {
+      "dmini_mode": 0, "dmini_scale": 2, "dmini_wave": 3, "dmini_detune": 23.4,
+      "cutoff": -1.4, "emphasis": 2.1, "contour": 5.2, "attack": 6.3,
+      "decay": 7.65, "sustain": 6.9, "volume": 4.25, "mod_system": 1,
+      "mod_cutoff_lfo_status": 1, "mod_cutoff_lfo_wave": 7, "mod_cutoff_lfo_freq": 0.64, "mod_cutoff_lfo_depth": 0.08
+    }
+  },
+  {
+    "category": "Pad",
+    "name": "Angle of Snow",
+    "description": "A high, diffuse triangle pad with differing pan and amp cycles.",
+    "values": {
+      "dmini_mode": 0, "dmini_scale": 3, "dmini_wave": 0, "dmini_detune": 16.8,
+      "cutoff": 0.48, "emphasis": 1.45, "contour": 3.2, "attack": 5.9,
+      "decay": 7, "sustain": 8.9, "volume": 4.6, "mod_system": 1,
+      "mod_pan_lfo_status": 1, "mod_pan_lfo_wave": 0, "mod_pan_lfo_freq": 0.26, "mod_pan_lfo_depth": 0.55,
+      "mod_amp_lfo_status": 1, "mod_amp_lfo_wave": 0, "mod_amp_lfo_freq": 0.38, "mod_amp_lfo_depth": 0.23
+    }
+  },
+  {
+    "category": "FX",
+    "name": "Switchyard Hiss",
+    "description": "Filtered pink noise with stepped random motion and a long tail.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 0, "dmini_wave": 5, "noise": 6.4,
+      "noise_color": 1, "cutoff": -1.05, "emphasis": 6.8, "contour": 3.9,
+      "attack": 2.8, "decay": 6.2, "sustain": 4.7, "volume": 3.25,
+      "dmini_lfo_wave": 3, "dmini_lfo_rate": 0.62, "mod_depth": 2.7, "filter_mod": 1
+    }
+  },
+  {
+    "category": "FX",
+    "name": "Ion Rattle",
+    "description": "Square-wave ring texture with a pitch sweep on each note.",
+    "values": {
+      "dmini_mode": 4, "dmini_wave": 3, "dmini_detune": 38.2, "cutoff": 1.9,
+      "emphasis": 3.35, "contour": 4.7, "attack": 0.2, "decay": 4.4,
+      "sustain": 4.25, "volume": 4.15, "mod_system": 1, "mod_pitch_lfo_status": 2,
+      "mod_pitch_lfo_wave": 3, "mod_pitch_lfo_freq": 1.05, "mod_pitch_lfo_depth": 0.18
+    }
+  },
+  {
+    "category": "FX",
+    "name": "White Beacon",
+    "description": "Rising contour with white noise and square filter modulation.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 3, "dmini_wave": 2, "dmini_detune": 27,
+      "noise": 4.9, "cutoff": -1.7, "emphasis": 6.9, "contour": 6.1,
+      "attack": 4.1, "decay": 3.4, "sustain": 6.25, "volume": 3.1,
+      "dmini_lfo_wave": 2, "dmini_lfo_rate": 0.57, "dmini_lfo_sync": 1, "mod_depth": 1.5,
+      "filter_mod": 1
+    }
+  },
+  {
+    "category": "FX",
+    "name": "Wire Flare",
+    "description": "Glassy ring sweep with an abrupt peak and a falling tail.",
+    "values": {
+      "dmini_mode": 4, "dmini_scale": 3, "dmini_wave": 4, "dmini_detune": 51,
+      "cutoff": 1.4, "emphasis": 4.2, "contour": 5.8, "attack": 0.24,
+      "decay": 4.35, "sustain": 3.1, "volume": 4.25, "mod_system": 1,
+      "mod_pitch_lfo_status": 2, "mod_pitch_lfo_wave": 3, "mod_pitch_lfo_freq": 2.6, "mod_pitch_lfo_depth": 0.16,
+      "mod_pitch_lfo_phase": 0.05
+    }
+  },
+  {
+    "category": "FX",
+    "name": "Steam Release",
+    "description": "Pink hiss slowly opening into a resonant band.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 0, "dmini_wave": 5, "dmini_detune": 9.3,
+      "cutoff": -1.55, "emphasis": 7.1, "contour": 6.45, "attack": 5.2,
+      "decay": 6.4, "sustain": 5.2, "volume": 3.8, "noise": 7,
+      "noise_color": 1
+    }
+  },
+  {
+    "category": "FX",
+    "name": "Packet Loss",
+    "description": "Rapid random changes to a sharp filtered narrow pulse.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 3, "dmini_wave": 5, "dmini_detune": 19,
+      "cutoff": 1.25, "emphasis": 4.8, "contour": 5.75, "attack": 0.08,
+      "decay": 3.6, "sustain": 6.8, "volume": 3.6, "mod_system": 1,
+      "mod_cutoff_lfo_status": 1, "mod_cutoff_lfo_wave": 7, "mod_cutoff_lfo_freq": 9.4, "mod_cutoff_lfo_depth": 0.31
+    }
+  },
+  {
+    "category": "FX",
+    "name": "Comet Arrival",
+    "description": "Long ascending filter envelope over a detuned upper saw.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 3, "dmini_wave": 2, "dmini_detune": 37,
+      "cutoff": -2.05, "emphasis": 5.3, "contour": 8.5, "attack": 6.15,
+      "decay": 6.55, "sustain": 6.3, "volume": 3.5, "mod_system": 1,
+      "mod_pitch_lfo_status": 2, "mod_pitch_lfo_wave": 2, "mod_pitch_lfo_freq": 0.4, "mod_pitch_lfo_depth": 0.2
+    }
+  },
+  {
+    "category": "FX",
+    "name": "Rotor Scatter",
+    "description": "Ring-square pulses chopped by stepped amplitude.",
+    "values": {
+      "dmini_mode": 4, "dmini_scale": 2, "dmini_wave": 3, "dmini_detune": 44.8,
+      "cutoff": 1.9, "emphasis": 3, "contour": 3.2, "attack": 0.3,
+      "decay": 4.2, "sustain": 7.3, "volume": 4.4, "mod_system": 1,
+      "mod_amp_step_status": 1, "mod_amp_step_count": 6, "mod_amp_step_sync": 0, "mod_amp_step_freq": 2.25,
+      "mod_amp_step_depth": 0.9, "mod_amp_step_smooth": 0.02, "mod_amp_step_0": 1, "mod_amp_step_1": 0.16,
+      "mod_amp_step_2": 0.74, "mod_amp_step_3": 0.16, "mod_amp_step_4": 0.88, "mod_amp_step_5": 0.36
+    }
+  },
+  {
+    "category": "FX",
+    "name": "Vacuum Break",
+    "description": "Abrupt white-noise strike with a narrow resonant decay.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 1, "dmini_wave": 5, "dmini_detune": 4.9,
+      "cutoff": 1.1, "emphasis": 6.25, "contour": 6.2, "attack": 0.04,
+      "decay": 2.5, "sustain": 0.75, "volume": 4, "noise": 8,
+      "noise_color": 0
+    }
+  },
+  {
+    "category": "FX",
+    "name": "Kite Alarm",
+    "description": "Two pitches crossing on a narrow pulse with cyclical modulation.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 4, "dmini_wave": 5, "dmini_detune": 32.8,
+      "cutoff": 2.1, "emphasis": 3.45, "contour": 4.6, "attack": 0.35,
+      "decay": 5.6, "sustain": 7.55, "volume": 3.5, "mod_system": 1,
+      "mod_pitch_lfo_status": 1, "mod_pitch_lfo_wave": 0, "mod_pitch_lfo_freq": 2, "mod_pitch_lfo_depth": 0.145,
+      "mod_amp_lfo_status": 1, "mod_amp_lfo_wave": 0, "mod_amp_lfo_freq": 4.1, "mod_amp_lfo_depth": 0.34
+    }
+  },
+  {
+    "category": "FX",
+    "name": "Feedback Shadow",
+    "description": "An ominous resonant sweep with a dark underlying ramp.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 1, "dmini_wave": 1, "dmini_detune": 13.7,
+      "cutoff": -2.45, "emphasis": 8.1, "contour": 6.9, "attack": 3.25,
+      "decay": 6.45, "sustain": 5.5, "volume": 3.75, "mod_system": 1,
+      "mod_cutoff_lfo_status": 1, "mod_cutoff_lfo_wave": 0, "mod_cutoff_lfo_freq": 0.43, "mod_cutoff_lfo_depth": 0.28
+    }
+  },
+  {
+    "category": "FX",
+    "name": "Ion Curtain",
+    "description": "Metallic ring-poly wash that sweeps across stereo.",
+    "values": {
+      "dmini_mode": 5, "dmini_scale": 3, "dmini_wave": 2, "dmini_detune": 49.1,
+      "cutoff": 1.3, "emphasis": 5.1, "contour": 5.4, "attack": 4.4,
+      "decay": 6.2, "sustain": 5.5, "volume": 3.85, "mod_system": 1,
+      "mod_pan_lfo_status": 1, "mod_pan_lfo_wave": 0, "mod_pan_lfo_freq": 0.54, "mod_pan_lfo_depth": 0.82
+    }
+  },
+  {
+    "category": "FX",
+    "name": "Radiator Pop",
+    "description": "Sub-focused triangle drop with a sharp noise transient.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 0, "dmini_wave": 0, "dmini_detune": 7.3,
+      "cutoff": -0.8, "emphasis": 2.85, "contour": 5.55, "attack": 0.03,
+      "decay": 1.55, "sustain": 0.9, "volume": 5.2, "noise": 2.8,
+      "noise_color": 1, "mod_system": 1, "mod_pitch_lfo_status": 2, "mod_pitch_lfo_wave": 3,
+      "mod_pitch_lfo_freq": 5.3, "mod_pitch_lfo_depth": 0.15, "mod_pitch_lfo_phase": 0.05
+    }
+  },
+  {
+    "category": "FX",
+    "name": "Transit Noise",
+    "description": "Resonant band of pink noise moving in slow pulses.",
+    "values": {
+      "dmini_mode": 0, "dmini_scale": 1, "dmini_wave": 5, "dmini_detune": 20,
+      "cutoff": -1.2, "emphasis": 7.5, "contour": 4.7, "attack": 3.8,
+      "decay": 6.75, "sustain": 7, "volume": 3.6, "noise": 6.8,
+      "noise_color": 1, "mod_system": 1, "mod_amp_lfo_status": 1, "mod_amp_lfo_wave": 0,
+      "mod_amp_lfo_freq": 1.3, "mod_amp_lfo_depth": 0.65
+    }
+  },
+  {
+    "category": "FX",
+    "name": "Magnetic Swarm",
+    "description": "A random filter over a thick octave spread.",
+    "values": {
+      "dmini_mode": 2, "dmini_scale": 2, "dmini_wave": 2, "dmini_detune": 63.1,
+      "cutoff": 0.15, "emphasis": 5, "contour": 4.9, "attack": 2.2,
+      "decay": 5.55, "sustain": 6.5, "volume": 3.1, "mod_system": 1,
+      "mod_cutoff_lfo_status": 1, "mod_cutoff_lfo_wave": 7, "mod_cutoff_lfo_freq": 3.6, "mod_cutoff_lfo_depth": 0.2
+    }
+  },
+  {
+    "category": "FX",
+    "name": "Signal Rain",
+    "description": "Short ring-poly sparks with fast pan movement.",
+    "values": {
+      "dmini_mode": 5, "dmini_scale": 4, "dmini_wave": 4, "dmini_detune": 47.3,
+      "cutoff": 2.1, "emphasis": 4.85, "contour": 3.9, "attack": 0.06,
+      "decay": 2.7, "sustain": 2.25, "volume": 4.15, "mod_system": 1,
+      "mod_pan_lfo_status": 1, "mod_pan_lfo_wave": 0, "mod_pan_lfo_freq": 5.15, "mod_pan_lfo_depth": 0.68
+    }
+  },
+  {
+    "category": "FX",
+    "name": "Contact Static",
+    "description": "Narrow pulse blending into noisy filter chatter.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 3, "dmini_wave": 5, "dmini_detune": -23,
+      "cutoff": 0.7, "emphasis": 6.35, "contour": 5.95, "attack": 0.11,
+      "decay": 4.95, "sustain": 6.9, "volume": 3.45, "noise": 5.5,
+      "noise_color": 0, "mod_system": 1, "mod_cutoff_lfo_status": 1, "mod_cutoff_lfo_wave": 0,
+      "mod_cutoff_lfo_freq": 6.4, "mod_cutoff_lfo_depth": 0.28
+    }
+  },
+  {
+    "category": "FX",
+    "name": "Terminal Whine",
+    "description": "Very high triangle tone with alternating resonant filter motion.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 5, "dmini_wave": 0, "dmini_detune": 34,
+      "cutoff": 2.4, "emphasis": 6.6, "contour": 3.8, "attack": 4.6,
+      "decay": 6.3, "sustain": 8, "volume": 3.35, "mod_system": 1,
+      "mod_cutoff_lfo_status": 1, "mod_cutoff_lfo_wave": 4, "mod_cutoff_lfo_freq": 2.1, "mod_cutoff_lfo_depth": 0.3
+    }
+  },
+  {
+    "category": "FX",
+    "name": "Rail Sweep",
+    "description": "Two bright ramp registers with a long, slanted filter envelope.",
+    "values": {
+      "dmini_mode": 3, "dmini_scale": 3, "dmini_wave": 1, "dmini_detune": 22.9,
+      "cutoff": -1.1, "emphasis": 6.25, "contour": 7.5, "attack": 5.15,
+      "decay": 6.2, "sustain": 6, "volume": 3.4, "mod_system": 1,
+      "mod_cutoff_lfo_status": 1, "mod_cutoff_lfo_wave": 0, "mod_cutoff_lfo_freq": 0.4, "mod_cutoff_lfo_depth": 0.16
+    }
+  },
+  {
+    "category": "FX",
+    "name": "Soft Impact",
+    "description": "Rounded low pulse fading into a dark wash of pink noise.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 0, "dmini_wave": 4, "dmini_detune": 10,
+      "cutoff": -0.85, "emphasis": 2.55, "contour": 5.6, "attack": 0.08,
+      "decay": 4.2, "sustain": 1.8, "volume": 4.3, "noise": 2.95,
+      "noise_color": 1
+    }
+  },
+  {
+    "category": "Arp",
+    "name": "Orbit Relay",
+    "description": "Hold a note for a rising pulse figure with alternating accents.",
+    "values": {
+      "dmini_mode": 1, "dmini_wave": 4, "dmini_detune": 0.9, "cutoff": 0.5,
+      "emphasis": 3.25, "contour": 4.5, "decay": 3.15, "sustain": 7.1,
+      "volume": 3.75, "mod_system": 1, "mod_pitch_step_status": 1, "mod_pitch_step_count": 4,
+      "mod_pitch_step_sync": 0, "mod_pitch_step_freq": 1.85, "mod_pitch_step_depth": 0.25, "mod_pitch_step_0": 0.5,
+      "mod_pitch_step_1": 0.792, "mod_pitch_step_2": 1, "mod_pitch_step_3": 0.792, "mod_pitch2_step_status": 1,
+      "mod_pitch2_step_count": 4, "mod_pitch2_step_sync": 0, "mod_pitch2_step_freq": 1.85, "mod_pitch2_step_depth": 0.25,
+      "mod_pitch2_step_0": 0.5, "mod_pitch2_step_1": 0.792, "mod_pitch2_step_2": 1, "mod_pitch2_step_3": 0.792,
+      "mod_amp_step_status": 1, "mod_amp_step_count": 4, "mod_amp_step_sync": 0, "mod_amp_step_freq": 1.85,
+      "mod_amp_step_depth": 0.96, "mod_amp_step_smooth": 0.025, "mod_amp_step_0": 1, "mod_amp_step_1": 0.42,
+      "mod_amp_step_2": 0.85, "mod_amp_step_3": 0.28
+    }
+  },
+  {
+    "category": "Arp",
+    "name": "Glass Ratchet",
+    "description": "Hold a note for a six-step, descending triangle phrase.",
+    "values": {
+      "dmini_mode": 1, "dmini_wave": 0, "dmini_scale": 3, "dmini_detune": 2.8,
+      "cutoff": 1.25, "emphasis": 1.7, "contour": 3.5, "decay": 3.15,
+      "sustain": 8.2, "volume": 4.5, "mod_system": 1, "mod_pitch_step_status": 1,
+      "mod_pitch_step_count": 6, "mod_pitch_step_sync": 0, "mod_pitch_step_freq": 1.37, "mod_pitch_step_depth": 0.25,
+      "mod_pitch_step_0": 1, "mod_pitch_step_1": 0.792, "mod_pitch_step_2": 0.625, "mod_pitch_step_3": 0.5,
+      "mod_pitch_step_4": 0.625, "mod_pitch_step_5": 0.792, "mod_pitch2_step_status": 1, "mod_pitch2_step_count": 6,
+      "mod_pitch2_step_sync": 0, "mod_pitch2_step_freq": 1.37, "mod_pitch2_step_depth": 0.25, "mod_pitch2_step_0": 1,
+      "mod_pitch2_step_1": 0.792, "mod_pitch2_step_2": 0.625, "mod_pitch2_step_3": 0.5, "mod_pitch2_step_4": 0.625,
+      "mod_pitch2_step_5": 0.792, "mod_amp_step_status": 1, "mod_amp_step_count": 6, "mod_amp_step_sync": 0,
+      "mod_amp_step_freq": 1.37, "mod_amp_step_depth": 0.96, "mod_amp_step_smooth": 0.025, "mod_amp_step_0": 1,
+      "mod_amp_step_1": 0.11, "mod_amp_step_2": 0.77, "mod_amp_step_3": 0.38, "mod_amp_step_4": 0.91,
+      "mod_amp_step_5": 0.25
+    }
+  },
+  {
+    "category": "Arp",
+    "name": "Broken Dial",
+    "description": "Hold a note for a five-step syncopated saw pattern.",
+    "values": {
+      "dmini_mode": 1, "dmini_wave": 2, "dmini_scale": 1, "dmini_detune": 7.2,
+      "cutoff": -0.75, "emphasis": 4.35, "contour": 5.5, "decay": 3.3,
+      "sustain": 7.4, "volume": 3.6, "mod_system": 1, "mod_pitch_step_status": 1,
+      "mod_pitch_step_count": 5, "mod_pitch_step_sync": 0, "mod_pitch_step_freq": 1.53, "mod_pitch_step_depth": 0.25,
+      "mod_pitch_step_0": 0.5, "mod_pitch_step_1": 0.5, "mod_pitch_step_2": 0.708, "mod_pitch_step_3": 0.292,
+      "mod_pitch_step_4": 1, "mod_pitch2_step_status": 1, "mod_pitch2_step_count": 5, "mod_pitch2_step_sync": 0,
+      "mod_pitch2_step_freq": 1.53, "mod_pitch2_step_depth": 0.25, "mod_pitch2_step_0": 0.5, "mod_pitch2_step_1": 0.5,
+      "mod_pitch2_step_2": 0.708, "mod_pitch2_step_3": 0.292, "mod_pitch2_step_4": 1, "mod_amp_step_status": 1,
+      "mod_amp_step_count": 5, "mod_amp_step_sync": 0, "mod_amp_step_freq": 1.53, "mod_amp_step_depth": 0.96,
+      "mod_amp_step_smooth": 0.025, "mod_amp_step_0": 1, "mod_amp_step_1": 0.1, "mod_amp_step_2": 0.83,
+      "mod_amp_step_3": 0.63, "mod_amp_step_4": 0.24
+    }
+  },
+  {
+    "category": "Arp",
+    "name": "Copper Lattice",
+    "description": "Four-step minor arpeggio with space between the accents.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 2, "dmini_wave": 2, "dmini_detune": 3.2,
+      "cutoff": 0.1, "emphasis": 2.8, "contour": 4.4, "attack": 0.08,
+      "decay": 3.45, "sustain": 7.25, "volume": 3.6, "mod_system": 1,
+      "mod_pitch_step_status": 1, "mod_pitch_step_count": 4, "mod_pitch_step_sync": 0, "mod_pitch_step_freq": 2.1,
+      "mod_pitch_step_depth": 0.25, "mod_pitch_step_0": 0.5, "mod_pitch_step_1": 0.625, "mod_pitch_step_2": 0.792,
+      "mod_pitch_step_3": 1, "mod_pitch2_step_status": 1, "mod_pitch2_step_count": 4, "mod_pitch2_step_sync": 0,
+      "mod_pitch2_step_freq": 2.1, "mod_pitch2_step_depth": 0.25, "mod_pitch2_step_0": 0.5, "mod_pitch2_step_1": 0.625,
+      "mod_pitch2_step_2": 0.792, "mod_pitch2_step_3": 1, "mod_amp_step_status": 1, "mod_amp_step_count": 4,
+      "mod_amp_step_sync": 0, "mod_amp_step_freq": 2.1, "mod_amp_step_depth": 0.97, "mod_amp_step_smooth": 0.018,
+      "mod_amp_step_0": 1, "mod_amp_step_1": 0.23, "mod_amp_step_2": 0.75, "mod_amp_step_3": 0.48
+    }
+  },
+  {
+    "category": "Arp",
+    "name": "Northbound",
+    "description": "Six-step rising pulse pattern with two skipped accents.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 2, "dmini_wave": 4, "dmini_detune": 2.5,
+      "cutoff": 0.4, "emphasis": 2.85, "contour": 4.7, "attack": 0.1,
+      "decay": 3.25, "sustain": 7.35, "volume": 3.8, "mod_system": 1,
+      "mod_pitch_step_status": 1, "mod_pitch_step_count": 6, "mod_pitch_step_sync": 0, "mod_pitch_step_freq": 1.56,
+      "mod_pitch_step_depth": 0.25, "mod_pitch_step_0": 0.5, "mod_pitch_step_1": 0.625, "mod_pitch_step_2": 0.708,
+      "mod_pitch_step_3": 0.792, "mod_pitch_step_4": 0.917, "mod_pitch_step_5": 1, "mod_pitch2_step_status": 1,
+      "mod_pitch2_step_count": 6, "mod_pitch2_step_sync": 0, "mod_pitch2_step_freq": 1.56, "mod_pitch2_step_depth": 0.25,
+      "mod_pitch2_step_0": 0.5, "mod_pitch2_step_1": 0.625, "mod_pitch2_step_2": 0.708, "mod_pitch2_step_3": 0.792,
+      "mod_pitch2_step_4": 0.917, "mod_pitch2_step_5": 1, "mod_amp_step_status": 1, "mod_amp_step_count": 6,
+      "mod_amp_step_sync": 0, "mod_amp_step_freq": 1.56, "mod_amp_step_depth": 0.97, "mod_amp_step_smooth": 0.018,
+      "mod_amp_step_0": 1, "mod_amp_step_1": 0.76, "mod_amp_step_2": 0.08, "mod_amp_step_3": 0.84,
+      "mod_amp_step_4": 0.17, "mod_amp_step_5": 0.48
+    }
+  },
+  {
+    "category": "Arp",
+    "name": "Refracted Steps",
+    "description": "Open fifths alternate with a low triangle pedal tone.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 3, "dmini_wave": 0, "dmini_detune": 1.4,
+      "cutoff": 1.45, "emphasis": 1.8, "contour": 3.25, "attack": 0.09,
+      "decay": 3.35, "sustain": 8.05, "volume": 4.6, "mod_system": 1,
+      "mod_pitch_step_status": 1, "mod_pitch_step_count": 6, "mod_pitch_step_sync": 0, "mod_pitch_step_freq": 1.82,
+      "mod_pitch_step_depth": 0.25, "mod_pitch_step_0": 0.5, "mod_pitch_step_1": 0.792, "mod_pitch_step_2": 0.5,
+      "mod_pitch_step_3": 1, "mod_pitch_step_4": 0.5, "mod_pitch_step_5": 0.792, "mod_pitch2_step_status": 1,
+      "mod_pitch2_step_count": 6, "mod_pitch2_step_sync": 0, "mod_pitch2_step_freq": 1.82, "mod_pitch2_step_depth": 0.25,
+      "mod_pitch2_step_0": 0.5, "mod_pitch2_step_1": 0.792, "mod_pitch2_step_2": 0.5, "mod_pitch2_step_3": 1,
+      "mod_pitch2_step_4": 0.5, "mod_pitch2_step_5": 0.792, "mod_amp_step_status": 1, "mod_amp_step_count": 6,
+      "mod_amp_step_sync": 0, "mod_amp_step_freq": 1.82, "mod_amp_step_depth": 0.97, "mod_amp_step_smooth": 0.018,
+      "mod_amp_step_0": 1, "mod_amp_step_1": 0.42, "mod_amp_step_2": 0.81, "mod_amp_step_3": 0.32,
+      "mod_amp_step_4": 0.74, "mod_amp_step_5": 0.53
+    }
+  },
+  {
+    "category": "Arp",
+    "name": "Ash Shuffle",
+    "description": "Bent five-step rhythm around a narrow pulse and minor third.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 1, "dmini_wave": 5, "dmini_detune": 5.7,
+      "cutoff": -0.54, "emphasis": 3.45, "contour": 5.2, "attack": 0.09,
+      "decay": 3.25, "sustain": 7.6, "volume": 3.95, "mod_system": 1,
+      "mod_pitch_step_status": 1, "mod_pitch_step_count": 5, "mod_pitch_step_sync": 0, "mod_pitch_step_freq": 1.39,
+      "mod_pitch_step_depth": 0.25, "mod_pitch_step_0": 0.5, "mod_pitch_step_1": 0.625, "mod_pitch_step_2": 0.5,
+      "mod_pitch_step_3": 0.792, "mod_pitch_step_4": 0.625, "mod_pitch2_step_status": 1, "mod_pitch2_step_count": 5,
+      "mod_pitch2_step_sync": 0, "mod_pitch2_step_freq": 1.39, "mod_pitch2_step_depth": 0.25, "mod_pitch2_step_0": 0.5,
+      "mod_pitch2_step_1": 0.625, "mod_pitch2_step_2": 0.5, "mod_pitch2_step_3": 0.792, "mod_pitch2_step_4": 0.625,
+      "mod_amp_step_status": 1, "mod_amp_step_count": 5, "mod_amp_step_sync": 0, "mod_amp_step_freq": 1.39,
+      "mod_amp_step_depth": 0.97, "mod_amp_step_smooth": 0.018, "mod_amp_step_0": 1, "mod_amp_step_1": 0.28,
+      "mod_amp_step_2": 0.52, "mod_amp_step_3": 0.96, "mod_amp_step_4": 0.15
+    }
+  },
+  {
+    "category": "Arp",
+    "name": "Offset Rails",
+    "description": "Ascending fifth figure with a longer saw accent every eighth step.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 2, "dmini_wave": 2, "dmini_detune": 2.6,
+      "cutoff": -0.2, "emphasis": 2.3, "contour": 4.6, "attack": 0.12,
+      "decay": 3.75, "sustain": 7.65, "volume": 3.75, "mod_system": 1,
+      "mod_pitch_step_status": 1, "mod_pitch_step_count": 8, "mod_pitch_step_sync": 0, "mod_pitch_step_freq": 1.24,
+      "mod_pitch_step_depth": 0.25, "mod_pitch_step_0": 0.5, "mod_pitch_step_1": 0.5, "mod_pitch_step_2": 0.792,
+      "mod_pitch_step_3": 1, "mod_pitch_step_4": 0.792, "mod_pitch_step_5": 0.5, "mod_pitch_step_6": 0.708,
+      "mod_pitch_step_7": 0.792, "mod_pitch2_step_status": 1, "mod_pitch2_step_count": 8, "mod_pitch2_step_sync": 0,
+      "mod_pitch2_step_freq": 1.24, "mod_pitch2_step_depth": 0.25, "mod_pitch2_step_0": 0.5, "mod_pitch2_step_1": 0.5,
+      "mod_pitch2_step_2": 0.792, "mod_pitch2_step_3": 1, "mod_pitch2_step_4": 0.792, "mod_pitch2_step_5": 0.5,
+      "mod_pitch2_step_6": 0.708, "mod_pitch2_step_7": 0.792, "mod_amp_step_status": 1, "mod_amp_step_count": 8,
+      "mod_amp_step_sync": 0, "mod_amp_step_freq": 1.24, "mod_amp_step_depth": 0.97, "mod_amp_step_smooth": 0.018,
+      "mod_amp_step_0": 1, "mod_amp_step_1": 0.16, "mod_amp_step_2": 0.65, "mod_amp_step_3": 0.46,
+      "mod_amp_step_4": 0.83, "mod_amp_step_5": 0.28, "mod_amp_step_6": 0.57, "mod_amp_step_7": 0.45
+    }
+  },
+  {
+    "category": "Arp",
+    "name": "Braided Steps",
+    "description": "Eight square-wave steps with alternating octave and fourth jumps.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 2, "dmini_wave": 3, "dmini_detune": 3.7,
+      "cutoff": 0.6, "emphasis": 2.4, "contour": 3.4, "attack": 0.12,
+      "decay": 3.1, "sustain": 8.05, "volume": 3.95, "mod_system": 1,
+      "mod_pitch_step_status": 1, "mod_pitch_step_count": 8, "mod_pitch_step_sync": 0, "mod_pitch_step_freq": 1.17,
+      "mod_pitch_step_depth": 0.25, "mod_pitch_step_0": 0.5, "mod_pitch_step_1": 1, "mod_pitch_step_2": 0.5,
+      "mod_pitch_step_3": 0.708, "mod_pitch_step_4": 0.792, "mod_pitch_step_5": 1, "mod_pitch_step_6": 0.708,
+      "mod_pitch_step_7": 0.792, "mod_pitch2_step_status": 1, "mod_pitch2_step_count": 8, "mod_pitch2_step_sync": 0,
+      "mod_pitch2_step_freq": 1.17, "mod_pitch2_step_depth": 0.25, "mod_pitch2_step_0": 0.5, "mod_pitch2_step_1": 1,
+      "mod_pitch2_step_2": 0.5, "mod_pitch2_step_3": 0.708, "mod_pitch2_step_4": 0.792, "mod_pitch2_step_5": 1,
+      "mod_pitch2_step_6": 0.708, "mod_pitch2_step_7": 0.792, "mod_amp_step_status": 1, "mod_amp_step_count": 8,
+      "mod_amp_step_sync": 0, "mod_amp_step_freq": 1.17, "mod_amp_step_depth": 0.97, "mod_amp_step_smooth": 0.018,
+      "mod_amp_step_0": 1, "mod_amp_step_1": 0.51, "mod_amp_step_2": 0.85, "mod_amp_step_3": 0.27,
+      "mod_amp_step_4": 0.86, "mod_amp_step_5": 0.45, "mod_amp_step_6": 0.12, "mod_amp_step_7": 0.56
+    }
+  },
+  {
+    "category": "Arp",
+    "name": "Step Current",
+    "description": "Steady ramp ostinato with a ten-step accent pattern.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 2, "dmini_wave": 1, "dmini_detune": 4.5,
+      "cutoff": 0.15, "emphasis": 3.15, "contour": 4.85, "attack": 0.11,
+      "decay": 3.5, "sustain": 7.35, "volume": 3.7, "mod_system": 1,
+      "mod_pitch_step_status": 1, "mod_pitch_step_count": 10, "mod_pitch_step_sync": 0, "mod_pitch_step_freq": 1.03,
+      "mod_pitch_step_depth": 0.25, "mod_pitch_step_0": 0.5, "mod_pitch_step_1": 0.5, "mod_pitch_step_2": 1,
+      "mod_pitch_step_3": 0.5, "mod_pitch_step_4": 0.792, "mod_pitch_step_5": 0.5, "mod_pitch_step_6": 0.5,
+      "mod_pitch_step_7": 1, "mod_pitch_step_8": 0.708, "mod_pitch_step_9": 0.792, "mod_pitch2_step_status": 1,
+      "mod_pitch2_step_count": 10, "mod_pitch2_step_sync": 0, "mod_pitch2_step_freq": 1.03, "mod_pitch2_step_depth": 0.25,
+      "mod_pitch2_step_0": 0.5, "mod_pitch2_step_1": 0.5, "mod_pitch2_step_2": 1, "mod_pitch2_step_3": 0.5,
+      "mod_pitch2_step_4": 0.792, "mod_pitch2_step_5": 0.5, "mod_pitch2_step_6": 0.5, "mod_pitch2_step_7": 1,
+      "mod_pitch2_step_8": 0.708, "mod_pitch2_step_9": 0.792, "mod_amp_step_status": 1, "mod_amp_step_count": 10,
+      "mod_amp_step_sync": 0, "mod_amp_step_freq": 1.03, "mod_amp_step_depth": 0.97, "mod_amp_step_smooth": 0.018,
+      "mod_amp_step_0": 1, "mod_amp_step_1": 0.4, "mod_amp_step_2": 0.17, "mod_amp_step_3": 0.86,
+      "mod_amp_step_4": 0.59, "mod_amp_step_5": 0.76, "mod_amp_step_6": 0.22, "mod_amp_step_7": 0.62,
+      "mod_amp_step_8": 0.52, "mod_amp_step_9": 0.26
+    }
+  },
+  {
+    "category": "Arp",
+    "name": "Red Lumen",
+    "description": "Short bright triangle phrase in a repeating major shape.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 3, "dmini_wave": 0, "dmini_detune": 2.9,
+      "cutoff": 1.95, "emphasis": 1.4, "contour": 4.15, "attack": 0.08,
+      "decay": 3.8, "sustain": 7.6, "volume": 4.85, "mod_system": 1,
+      "mod_pitch_step_status": 1, "mod_pitch_step_count": 4, "mod_pitch_step_sync": 0, "mod_pitch_step_freq": 2.47,
+      "mod_pitch_step_depth": 0.25, "mod_pitch_step_0": 0.5, "mod_pitch_step_1": 0.667, "mod_pitch_step_2": 0.792,
+      "mod_pitch_step_3": 1, "mod_pitch2_step_status": 1, "mod_pitch2_step_count": 4, "mod_pitch2_step_sync": 0,
+      "mod_pitch2_step_freq": 2.47, "mod_pitch2_step_depth": 0.25, "mod_pitch2_step_0": 0.5, "mod_pitch2_step_1": 0.667,
+      "mod_pitch2_step_2": 0.792, "mod_pitch2_step_3": 1, "mod_amp_step_status": 1, "mod_amp_step_count": 4,
+      "mod_amp_step_sync": 0, "mod_amp_step_freq": 2.47, "mod_amp_step_depth": 0.97, "mod_amp_step_smooth": 0.018,
+      "mod_amp_step_0": 1, "mod_amp_step_1": 0.44, "mod_amp_step_2": 0.83, "mod_amp_step_3": 0.21
+    }
+  },
+  {
+    "category": "Arp",
+    "name": "Edge Carousel",
+    "description": "Eight-note pulse loop with mixed direction and varied gates.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 2, "dmini_wave": 4, "dmini_detune": 5.3,
+      "cutoff": 0.4, "emphasis": 3.15, "contour": 4.3, "attack": 0.15,
+      "decay": 3.4, "sustain": 7.5, "volume": 3.65, "mod_system": 1,
+      "mod_pitch_step_status": 1, "mod_pitch_step_count": 8, "mod_pitch_step_sync": 0, "mod_pitch_step_freq": 1.27,
+      "mod_pitch_step_depth": 0.25, "mod_pitch_step_0": 0.5, "mod_pitch_step_1": 0.792, "mod_pitch_step_2": 1,
+      "mod_pitch_step_3": 0.625, "mod_pitch_step_4": 0.708, "mod_pitch_step_5": 0.792, "mod_pitch_step_6": 0.625,
+      "mod_pitch_step_7": 0.5, "mod_pitch2_step_status": 1, "mod_pitch2_step_count": 8, "mod_pitch2_step_sync": 0,
+      "mod_pitch2_step_freq": 1.27, "mod_pitch2_step_depth": 0.25, "mod_pitch2_step_0": 0.5, "mod_pitch2_step_1": 0.792,
+      "mod_pitch2_step_2": 1, "mod_pitch2_step_3": 0.625, "mod_pitch2_step_4": 0.708, "mod_pitch2_step_5": 0.792,
+      "mod_pitch2_step_6": 0.625, "mod_pitch2_step_7": 0.5, "mod_amp_step_status": 1, "mod_amp_step_count": 8,
+      "mod_amp_step_sync": 0, "mod_amp_step_freq": 1.27, "mod_amp_step_depth": 0.97, "mod_amp_step_smooth": 0.018,
+      "mod_amp_step_0": 1, "mod_amp_step_1": 0.37, "mod_amp_step_2": 0.52, "mod_amp_step_3": 0.89,
+      "mod_amp_step_4": 0.32, "mod_amp_step_5": 0.71, "mod_amp_step_6": 0.17, "mod_amp_step_7": 0.61
+    }
+  },
+  {
+    "category": "Arp",
+    "name": "Night Meter",
+    "description": "Straight sixteenth-style saw rhythm with octave accents.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 1, "dmini_wave": 2, "dmini_detune": 4.1,
+      "cutoff": -0.25, "emphasis": 3.45, "contour": 5.7, "attack": 0.07,
+      "decay": 3.35, "sustain": 7.75, "volume": 3.6, "mod_system": 1,
+      "mod_pitch_step_status": 1, "mod_pitch_step_count": 4, "mod_pitch_step_sync": 0, "mod_pitch_step_freq": 2.3,
+      "mod_pitch_step_depth": 0.25, "mod_pitch_step_0": 0.5, "mod_pitch_step_1": 0.5, "mod_pitch_step_2": 1,
+      "mod_pitch_step_3": 0.5, "mod_pitch2_step_status": 1, "mod_pitch2_step_count": 4, "mod_pitch2_step_sync": 0,
+      "mod_pitch2_step_freq": 2.3, "mod_pitch2_step_depth": 0.25, "mod_pitch2_step_0": 0.5, "mod_pitch2_step_1": 0.5,
+      "mod_pitch2_step_2": 1, "mod_pitch2_step_3": 0.5, "mod_amp_step_status": 1, "mod_amp_step_count": 4,
+      "mod_amp_step_sync": 0, "mod_amp_step_freq": 2.3, "mod_amp_step_depth": 0.97, "mod_amp_step_smooth": 0.018,
+      "mod_amp_step_0": 1, "mod_amp_step_1": 0.18, "mod_amp_step_2": 0.76, "mod_amp_step_3": 0.41
+    }
+  },
+  {
+    "category": "Arp",
+    "name": "Hallway Signal",
+    "description": "A high pulse response over a steady repeating low note.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 2, "dmini_wave": 5, "dmini_detune": 3.6,
+      "cutoff": 0.55, "emphasis": 3.7, "contour": 4, "attack": 0.09,
+      "decay": 3.4, "sustain": 8.25, "volume": 3.6, "mod_system": 1,
+      "mod_pitch_step_status": 1, "mod_pitch_step_count": 6, "mod_pitch_step_sync": 0, "mod_pitch_step_freq": 1.58,
+      "mod_pitch_step_depth": 0.25, "mod_pitch_step_0": 0.5, "mod_pitch_step_1": 0.292, "mod_pitch_step_2": 0.5,
+      "mod_pitch_step_3": 1, "mod_pitch_step_4": 0.792, "mod_pitch_step_5": 1, "mod_pitch2_step_status": 1,
+      "mod_pitch2_step_count": 6, "mod_pitch2_step_sync": 0, "mod_pitch2_step_freq": 1.58, "mod_pitch2_step_depth": 0.25,
+      "mod_pitch2_step_0": 0.5, "mod_pitch2_step_1": 0.292, "mod_pitch2_step_2": 0.5, "mod_pitch2_step_3": 1,
+      "mod_pitch2_step_4": 0.792, "mod_pitch2_step_5": 1, "mod_amp_step_status": 1, "mod_amp_step_count": 6,
+      "mod_amp_step_sync": 0, "mod_amp_step_freq": 1.58, "mod_amp_step_depth": 0.97, "mod_amp_step_smooth": 0.018,
+      "mod_amp_step_0": 1, "mod_amp_step_1": 0.31, "mod_amp_step_2": 0.81, "mod_amp_step_3": 0.27,
+      "mod_amp_step_4": 0.75, "mod_amp_step_5": 0.15
+    }
+  },
+  {
+    "category": "Arp",
+    "name": "Arctic Pulse",
+    "description": "A five-step pattern rising and falling on reed-like squares.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 3, "dmini_wave": 3, "dmini_detune": 2.1,
+      "cutoff": 0.92, "emphasis": 2.7, "contour": 4.35, "attack": 0.16,
+      "decay": 3.5, "sustain": 7.25, "volume": 3.8, "mod_system": 1,
+      "mod_pitch_step_status": 1, "mod_pitch_step_count": 5, "mod_pitch_step_sync": 0, "mod_pitch_step_freq": 1.65,
+      "mod_pitch_step_depth": 0.25, "mod_pitch_step_0": 0.5, "mod_pitch_step_1": 0.667, "mod_pitch_step_2": 0.792,
+      "mod_pitch_step_3": 0.667, "mod_pitch_step_4": 0.5, "mod_pitch2_step_status": 1, "mod_pitch2_step_count": 5,
+      "mod_pitch2_step_sync": 0, "mod_pitch2_step_freq": 1.65, "mod_pitch2_step_depth": 0.25, "mod_pitch2_step_0": 0.5,
+      "mod_pitch2_step_1": 0.667, "mod_pitch2_step_2": 0.792, "mod_pitch2_step_3": 0.667, "mod_pitch2_step_4": 0.5,
+      "mod_amp_step_status": 1, "mod_amp_step_count": 5, "mod_amp_step_sync": 0, "mod_amp_step_freq": 1.65,
+      "mod_amp_step_depth": 0.97, "mod_amp_step_smooth": 0.018, "mod_amp_step_0": 1, "mod_amp_step_1": 0.31,
+      "mod_amp_step_2": 0.92, "mod_amp_step_3": 0.49, "mod_amp_step_4": 0.74
+    }
+  },
+  {
+    "category": "Arp",
+    "name": "Transient Spine",
+    "description": "Falling pulse arpeggio with a strong first beat and a short last beat.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 2, "dmini_wave": 4, "dmini_detune": 4.3,
+      "cutoff": 0.55, "emphasis": 2.95, "contour": 5.45, "attack": 0.08,
+      "decay": 3.2, "sustain": 7.4, "volume": 3.9, "mod_system": 1,
+      "mod_pitch_step_status": 1, "mod_pitch_step_count": 6, "mod_pitch_step_sync": 0, "mod_pitch_step_freq": 1.48,
+      "mod_pitch_step_depth": 0.25, "mod_pitch_step_0": 1, "mod_pitch_step_1": 0.917, "mod_pitch_step_2": 0.792,
+      "mod_pitch_step_3": 0.708, "mod_pitch_step_4": 0.625, "mod_pitch_step_5": 0.5, "mod_pitch2_step_status": 1,
+      "mod_pitch2_step_count": 6, "mod_pitch2_step_sync": 0, "mod_pitch2_step_freq": 1.48, "mod_pitch2_step_depth": 0.25,
+      "mod_pitch2_step_0": 1, "mod_pitch2_step_1": 0.917, "mod_pitch2_step_2": 0.792, "mod_pitch2_step_3": 0.708,
+      "mod_pitch2_step_4": 0.625, "mod_pitch2_step_5": 0.5, "mod_amp_step_status": 1, "mod_amp_step_count": 6,
+      "mod_amp_step_sync": 0, "mod_amp_step_freq": 1.48, "mod_amp_step_depth": 0.97, "mod_amp_step_smooth": 0.018,
+      "mod_amp_step_0": 1, "mod_amp_step_1": 0.71, "mod_amp_step_2": 0.36, "mod_amp_step_3": 0.78,
+      "mod_amp_step_4": 0.24, "mod_amp_step_5": 0.49
+    }
+  },
+  {
+    "category": "Arp",
+    "name": "Photo Relay",
+    "description": "Two-note ramp pattern with shifting four-note accents.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 2, "dmini_wave": 1, "dmini_detune": 3.3,
+      "cutoff": 0.32, "emphasis": 2.65, "contour": 3.8, "attack": 0.13,
+      "decay": 3.85, "sustain": 8.1, "volume": 3.8, "mod_system": 1,
+      "mod_pitch_step_status": 1, "mod_pitch_step_count": 4, "mod_pitch_step_sync": 0, "mod_pitch_step_freq": 2.61,
+      "mod_pitch_step_depth": 0.25, "mod_pitch_step_0": 0.5, "mod_pitch_step_1": 0.792, "mod_pitch_step_2": 0.5,
+      "mod_pitch_step_3": 0.792, "mod_pitch2_step_status": 1, "mod_pitch2_step_count": 4, "mod_pitch2_step_sync": 0,
+      "mod_pitch2_step_freq": 2.61, "mod_pitch2_step_depth": 0.25, "mod_pitch2_step_0": 0.5, "mod_pitch2_step_1": 0.792,
+      "mod_pitch2_step_2": 0.5, "mod_pitch2_step_3": 0.792, "mod_amp_step_status": 1, "mod_amp_step_count": 4,
+      "mod_amp_step_sync": 0, "mod_amp_step_freq": 2.61, "mod_amp_step_depth": 0.97, "mod_amp_step_smooth": 0.018,
+      "mod_amp_step_0": 1, "mod_amp_step_1": 0.62, "mod_amp_step_2": 0.46, "mod_amp_step_3": 0.19
+    }
+  },
+  {
+    "category": "Arp",
+    "name": "Voltage Tangle",
+    "description": "A seven-step pattern with non-uniform accents and wide pitch jumps.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 2, "dmini_wave": 2, "dmini_detune": 8.4,
+      "cutoff": 0.58, "emphasis": 3.72, "contour": 4.8, "attack": 0.1,
+      "decay": 3.8, "sustain": 7.75, "volume": 3.65, "mod_system": 1,
+      "mod_pitch_step_status": 1, "mod_pitch_step_count": 7, "mod_pitch_step_sync": 0, "mod_pitch_step_freq": 1.27,
+      "mod_pitch_step_depth": 0.25, "mod_pitch_step_0": 0.5, "mod_pitch_step_1": 0.208, "mod_pitch_step_2": 0.708,
+      "mod_pitch_step_3": 1, "mod_pitch_step_4": 0.792, "mod_pitch_step_5": 0.292, "mod_pitch_step_6": 0.5,
+      "mod_pitch2_step_status": 1, "mod_pitch2_step_count": 7, "mod_pitch2_step_sync": 0, "mod_pitch2_step_freq": 1.27,
+      "mod_pitch2_step_depth": 0.25, "mod_pitch2_step_0": 0.5, "mod_pitch2_step_1": 0.208, "mod_pitch2_step_2": 0.708,
+      "mod_pitch2_step_3": 1, "mod_pitch2_step_4": 0.792, "mod_pitch2_step_5": 0.292, "mod_pitch2_step_6": 0.5,
+      "mod_amp_step_status": 1, "mod_amp_step_count": 7, "mod_amp_step_sync": 0, "mod_amp_step_freq": 1.27,
+      "mod_amp_step_depth": 0.97, "mod_amp_step_smooth": 0.018, "mod_amp_step_0": 1, "mod_amp_step_1": 0.27,
+      "mod_amp_step_2": 0.8, "mod_amp_step_3": 0.37, "mod_amp_step_4": 0.76, "mod_amp_step_5": 0.49,
+      "mod_amp_step_6": 0.11
+    }
+  },
+  {
+    "category": "Arp",
+    "name": "Knife Loop",
+    "description": "Low narrow pulse shifting between root and minor seventh.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 1, "dmini_wave": 5, "dmini_detune": 7.1,
+      "cutoff": -0.44, "emphasis": 3.1, "contour": 5.2, "attack": 0.08,
+      "decay": 3.25, "sustain": 7.85, "volume": 3.95, "mod_system": 1,
+      "mod_pitch_step_status": 1, "mod_pitch_step_count": 4, "mod_pitch_step_sync": 0, "mod_pitch_step_freq": 2.34,
+      "mod_pitch_step_depth": 0.25, "mod_pitch_step_0": 0.5, "mod_pitch_step_1": 0.5, "mod_pitch_step_2": 0.917,
+      "mod_pitch_step_3": 0.5, "mod_pitch2_step_status": 1, "mod_pitch2_step_count": 4, "mod_pitch2_step_sync": 0,
+      "mod_pitch2_step_freq": 2.34, "mod_pitch2_step_depth": 0.25, "mod_pitch2_step_0": 0.5, "mod_pitch2_step_1": 0.5,
+      "mod_pitch2_step_2": 0.917, "mod_pitch2_step_3": 0.5, "mod_amp_step_status": 1, "mod_amp_step_count": 4,
+      "mod_amp_step_sync": 0, "mod_amp_step_freq": 2.34, "mod_amp_step_depth": 0.97, "mod_amp_step_smooth": 0.018,
+      "mod_amp_step_0": 1, "mod_amp_step_1": 0.38, "mod_amp_step_2": 0.74, "mod_amp_step_3": 0.25
+    }
+  },
+  {
+    "category": "Arp",
+    "name": "Carousel Frost",
+    "description": "Ten triangle steps joining a minor climb with an octave turn.",
+    "values": {
+      "dmini_mode": 1, "dmini_scale": 3, "dmini_wave": 0, "dmini_detune": 3.8,
+      "cutoff": 1.38, "emphasis": 2.1, "contour": 4.6, "attack": 0.12,
+      "decay": 4, "sustain": 8.15, "volume": 4.45, "mod_system": 1,
+      "mod_pitch_step_status": 1, "mod_pitch_step_count": 10, "mod_pitch_step_sync": 0, "mod_pitch_step_freq": 1.02,
+      "mod_pitch_step_depth": 0.25, "mod_pitch_step_0": 0.5, "mod_pitch_step_1": 0.625, "mod_pitch_step_2": 0.792,
+      "mod_pitch_step_3": 0.917, "mod_pitch_step_4": 1, "mod_pitch_step_5": 0.792, "mod_pitch_step_6": 0.917,
+      "mod_pitch_step_7": 0.792, "mod_pitch_step_8": 0.625, "mod_pitch_step_9": 0.5, "mod_pitch2_step_status": 1,
+      "mod_pitch2_step_count": 10, "mod_pitch2_step_sync": 0, "mod_pitch2_step_freq": 1.02, "mod_pitch2_step_depth": 0.25,
+      "mod_pitch2_step_0": 0.5, "mod_pitch2_step_1": 0.625, "mod_pitch2_step_2": 0.792, "mod_pitch2_step_3": 0.917,
+      "mod_pitch2_step_4": 1, "mod_pitch2_step_5": 0.792, "mod_pitch2_step_6": 0.917, "mod_pitch2_step_7": 0.792,
+      "mod_pitch2_step_8": 0.625, "mod_pitch2_step_9": 0.5, "mod_amp_step_status": 1, "mod_amp_step_count": 10,
+      "mod_amp_step_sync": 0, "mod_amp_step_freq": 1.02, "mod_amp_step_depth": 0.97, "mod_amp_step_smooth": 0.018,
+      "mod_amp_step_0": 1, "mod_amp_step_1": 0.38, "mod_amp_step_2": 0.68, "mod_amp_step_3": 0.25,
+      "mod_amp_step_4": 0.93, "mod_amp_step_5": 0.47, "mod_amp_step_6": 0.8, "mod_amp_step_7": 0.52,
+      "mod_amp_step_8": 0.32, "mod_amp_step_9": 0.7
+    }
+  }
+]

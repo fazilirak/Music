@@ -343,19 +343,17 @@ impl PanelWindow {
     // Gövdedeki başlıca çağrılar: self.view.search.to_lowercase → presets::factory → len → iter. Ayrıntı/sıra için aşağıdaki çağrı yerlerini izleyin.
     fn refresh_rows(&mut self) {
         let search = self.view.search.to_lowercase();
-        let factory_count = presets::factory().len();
         self.view.rows = self
             .bank
             .iter()
-            .enumerate()
-            .filter(|(i, p)| {
+            .filter(|p| {
                 (if self.view.filter == "User" {
-                    *i >= factory_count
+                    p.source_path.is_some()
                 } else {
                     p.category == self.view.filter
                 }) && preset_matches_search(p,&search)
             })
-            .map(|(_, p)| p.clone())
+            .cloned()
             .collect();
         self.view.offset = self
             .view

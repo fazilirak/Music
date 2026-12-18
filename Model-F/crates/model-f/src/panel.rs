@@ -22,9 +22,9 @@ pub const LOGO_RECT: (f64, f64, f64, f64) = (28.0, 25.0, 210.0, 53.0);
 pub const PANIC_RECT: (f64, f64, f64, f64) = (1010., 687., 82., 43.);
 pub const ABOUT_RECT: (f64, f64, f64, f64) = (300.0, 190.0, 520.0, 380.0);
 pub const ABOUT_CLOSE: (f64, f64, f64, f64) = (475.0, 495.0, 170.0, 38.0);
-pub const SEQ_PLAY_RECT: (f64, f64, f64, f64) = (772., 148., 64., 25.);
-pub const SEQ_REC_RECT: (f64, f64, f64, f64) = (844., 148., 64., 25.);
-pub const SEQ_ERASE_RECT: (f64, f64, f64, f64) = (916., 148., 69., 25.);
+pub const SEQ_PLAY_RECT: (f64, f64, f64, f64) = (725., 148., 64., 25.);
+pub const SEQ_REC_RECT: (f64, f64, f64, f64) = (797., 148., 64., 25.);
+pub const SEQ_ERASE_RECT: (f64, f64, f64, f64) = (869., 148., 69., 25.);
 pub const SEQ_FREESTYLE_RECT: (f64, f64, f64, f64) = (166., 479., 102., 24.);
 pub const SEQ_MOTION_RECT: (f64, f64, f64, f64) = (279., 479., 145., 24.);
 pub const SEQ_SMOOTH_RECT: (f64, f64, f64, f64) = (435., 479., 84., 24.);
@@ -132,17 +132,17 @@ pub const CONTROLS: &[Control] = &[
     b!("noise_color", "NOISE", 500, 385, 81, 27),
     b!("filter_mod", "VCF MOD", 588, 240, 81, 30),
     b!("release", "DECAY", 588, 385, 81, 27),
-    k!("cutoff", "CUTOFF", 727, 256, 31),
-    k!("emphasis", "EMPHASIS", 847, 257, 23),
-    k!("contour", "CONTOUR AMOUNT", 967, 257, 23),
-    k!("attack", "ATTACK", 727, 397, 23),
-    k!("decay", "DECAY / RELEASE", 847, 397, 23),
-    k!("sustain", "SUSTAIN", 967, 397, 23),
-    k!("volume", "VOL", 1044, 171, 18),
-    k!("dmini_tempo", "TEMPO", 409, 156, 14),
-    b!("dmini_seq_bank", "MEMORY", 465, 148, 91, 25),
-    b!("dmini_seq_length", "LENGTH", 565, 148, 91, 25),
-    b!("dmini_seq_scale", "CLOCK SCALE", 665, 148, 98, 25),
+    k!("cutoff", "CUTOFF", 739, 257, 31),
+    k!("emphasis", "EMPHASIS", 871, 257, 23),
+    k!("contour", "CONTOUR AMOUNT", 1003, 257, 23),
+    k!("attack", "ATTACK", 739, 397, 23),
+    k!("decay", "DECAY / RELEASE", 871, 397, 23),
+    k!("sustain", "SUSTAIN", 1003, 397, 23),
+    k!("volume", "VOL", 1003, 160, 14),
+    k!("dmini_tempo", "TEMPO", 362, 160, 14),
+    b!("dmini_seq_bank", "MEMORY", 418, 148, 91, 25),
+    b!("dmini_seq_length", "LENGTH", 518, 148, 91, 25),
+    b!("dmini_seq_scale", "CLOCK SCALE", 618, 148, 98, 25),
 ];
 
 fn keyboard_geometry() -> (f64, f64, f64, f64, u32) {
@@ -180,6 +180,10 @@ pub(crate) fn text(
 
 // button alt adımı: Kontrol geometrisi, fiziksel değer gösterimi, SVG/piksel çizimi ve kullanıcı hit-test haritasıdır.
 pub fn button(s: &mut String, x: f64, y: f64, w: f64, h: f64, label: &str, on: bool) {
+    button_with_label_size(s, x, y, w, h, label, on, if w < 55.0 { 8 } else { 11 });
+}
+
+fn button_with_label_size(s: &mut String, x: f64, y: f64, w: f64, h: f64, label: &str, on: bool, size: u32) {
     let (fill, stroke, color) = if on {
         ("#ed6c46", "#ed6c46", "#17191a")
     } else {
@@ -189,7 +193,7 @@ pub fn button(s: &mut String, x: f64, y: f64, w: f64, h: f64, label: &str, on: b
         s,
         r###"<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="{fill}" stroke="{stroke}"/>"###
     );
-    text(s, x + w / 2.0, y + h / 2.0 + 4.0, if w < 55.0 { 8 } else { 11 }, color, label, "middle");
+    text(s, x + w / 2.0, y + h / 2.0 + 4.0, size, color, label, "middle");
 }
 pub fn value(p: &ModelFParams, id: &str) -> String {
     let v = p.effective(id);
@@ -323,9 +327,9 @@ pub fn svg(p: &ModelFParams, v: &View) -> String {
         let fill = if v.keys & (1 << n) != 0 {
             "#ed6c46"
         } else if black {
-            "#27262a"
+            "#272e31"
         } else {
-            "#bbb08e"
+            "#aeb9bd"
         };
         let _ = write!(
             s,
@@ -333,7 +337,7 @@ pub fn svg(p: &ModelFParams, v: &View) -> String {
             step - 3.0,
         );
         if !v.envelope {
-            let contact = if black { "#a59364" } else { "#5f5749" };
+            let contact = if black { "#7b8b90" } else { "#59686e" };
             for lane in 0..3 {
                 let line_x = x + 7.0 + f64::from(lane) * 9.0;
                 let _ = write!(s, r##"<path d="M{line_x} {}V{}" stroke="{contact}" stroke-width="1" opacity=".55"/>"##, top + 14.0, top + height - 26.0);
@@ -481,31 +485,31 @@ fn draw_synth(svg: &mut String, params: &ModelFParams, view: &View) {
         svg.push_str("</g>");
         return;
     }
-    svg.push_str(r##"<g id="synth-panel"><rect x="28" y="127" width="1064" height="534" rx="17" fill="#262522" stroke="#777267" stroke-width="2"/><path d="M43 472H1077" stroke="#95886c"/><rect x="39" y="541" width="1042" height="106" rx="7" fill="#161715"/>"##);
+    svg.push_str(r##"<g id="synth-panel"><rect x="28" y="127" width="1064" height="534" rx="17" fill="#171c1f" stroke="#495459" stroke-width="2"/><path d="M43 472H1077" stroke="#465459"/><rect x="39" y="541" width="1042" height="106" rx="7" fill="#13181a"/>"##);
     for (x, y, width, height) in [
         (175.0, 192.0, 310.0, 125.0),
         (175.0, 330.0, 310.0, 137.0),
         (491.0, 192.0, 184.0, 125.0),
         (491.0, 330.0, 184.0, 137.0),
-        (682.0, 192.0, 330.0, 125.0),
-        (682.0, 330.0, 330.0, 137.0),
+        (682.0, 192.0, 395.0, 125.0),
+        (682.0, 330.0, 395.0, 137.0),
     ] {
-        let _ = write!(svg, r##"<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="5" fill="#1e1e1b" stroke="#5f5a4d"/>"##);
+        let _ = write!(svg, r##"<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="5" fill="#1e2528" stroke="#414d52"/>"##);
     }
     for (x, y, label, anchor) in [
         (330., 309., "OSCILLATOR", "middle"),
         (275., 458., "CONTROLLER", "middle"),
         (583., 458., "NOISE / SWITCHES", "middle"),
-        (996., 311., "FILTER · 24 dB/OCT", "end"),
-        (847., 458., "CONTOUR", "middle"),
+        (1061., 311., "FILTER · 24 dB/OCT", "end"),
+        (871., 458., "CONTOUR", "middle"),
     ] {
-        text(svg, x, y, 10, "#b5a78a", label, anchor);
+        text(svg, x, y, 11, "#aebbc0", label, anchor);
     }
     for (index, control) in CONTROLS.iter().enumerate() {
         let Control { id, label, x, y, w, h, knob } = *control;
         let value = value(params, id);
         let active = view.hover == Some(index);
-        let accent = if active { "#ffcc7c" } else { "#eab26c" };
+        let accent = if active { "#ffb198" } else { "#f29377" };
         if id == "global_tuning" {
             if !view.header_enabled() {
                 svg.push_str(r##"<g opacity=".3">"##);
@@ -517,17 +521,19 @@ fn draw_synth(svg: &mut String, params: &ModelFParams, view: &View) {
         } else if knob {
             let angle = (-225.0 + 270.0 * f64::from(params.display_normalized(id))).to_radians();
             let (sin, cos) = angle.sin_cos();
-            let _ = write!(svg, r##"<circle cx="{x}" cy="{y}" r="{w}" fill="#10110f" stroke="#92866d" stroke-width="1.4"/><circle cx="{x}" cy="{y}" r="{}" fill="#272621" stroke="#434037"/><path d="M{} {}L{} {}" stroke="{accent}" stroke-width="2.5" stroke-linecap="round"/>"##,
+            let _ = write!(svg, r##"<circle cx="{x}" cy="{y}" r="{w}" fill="#101416" stroke="#67767c" stroke-width="1.4"/><circle cx="{x}" cy="{y}" r="{}" fill="#2a3235" stroke="#424e53"/><path d="M{} {}L{} {}" stroke="{accent}" stroke-width="2.5" stroke-linecap="round"/>"##,
                 w - 5.0, x + cos * (w - 13.0), y + sin * (w - 13.0), x + cos * (w - 3.0), y + sin * (w - 3.0));
-            text(svg, x, y - w - 7.0, 9, "#dbd0b6", label, "middle");
-            text(svg, x, y + w + 15.0, 11, accent, &value, "middle");
+            let label_size = if w <= 14.0 { 10 } else { 11 };
+            text(svg, x, y - w - 7.0, label_size, "#e0e6e7", label, "middle");
+            text(svg, x, y + w + 15.0, 12, accent, &value, "middle");
         } else {
             let selected = value == "ON" || value == "PINK";
             let caption = match id {
                 "osc_mod" | "filter_mod" | "release" | "dmini_lfo_sync" => format!("{label} {value}"),
                 _ => value,
             };
-            button(svg, x, y, w, h, &caption, selected);
+            let label_size = if w < 85.0 && caption.len() > 10 { 11 } else { 12 };
+            button_with_label_size(svg, x, y, w, h, &caption, selected, label_size);
         }
     }
     let sequence = &params.dmini_sequences;
@@ -547,20 +553,20 @@ fn draw_synth(svg: &mut String, params: &ModelFParams, view: &View) {
         (SEQ_CLEAR_MOTION_RECT, "CLEAR MOTION", false),
     ] {
         let (x, y, w, h) = rect;
-        button(svg, x, y, w, h, label, on);
+        button_with_label_size(svg, x, y, w, h, label, on, 12);
     }
-    text(svg, 48.0, 494.0, 10, "#b5a78a", "NOTE SEQUENCER", "start");
-    text(svg, 48.0, 527.0, 9, "#b5a78a", "PATTERN STEPS", "start");
+    text(svg, 48.0, 494.0, 11, "#aebbc0", "NOTE SEQUENCER", "start");
+    text(svg, 48.0, 527.0, 10, "#aebbc0", "PATTERN STEPS", "start");
     for step in 0..crate::dmini_sequence::STEPS {
         let x = 166.0 + step as f64 * 57.0;
         let fill = if step == active {
-            "#eab26c"
+            "#f29377"
         } else if step < length && sequence.has_notes(pattern, step) {
-            "#817956"
+            "#607b82"
         } else if step < length {
-            "#47443b"
+            "#36444a"
         } else {
-            "#2e2c26"
+            "#252e32"
         };
         let _ = write!(svg, r##"<rect x="{x}" y="516" width="48" height="14" rx="2" fill="{fill}"/>"##);
         if step < length && sequence.has_motion(pattern, step) {
