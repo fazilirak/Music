@@ -1,10 +1,10 @@
-# Model F 0.4.1
+# Model F 0.4.2
 
 Model F is a free, open-source circuit-modelled synthesizer developed by **Fazıl Irak**. The synth panel combines three oscillators, a 24 dB/octave transistor ladder filter and a note sequencer.
 
 ![Model F synth panel](docs/panel.png)
 
-[GitHub release and matching sources](https://github.com/fazilirak/Music/releases/tag/Model-F-v0.4.1) · [Türkçe ürün sayfası](https://fazilirak.com/model-f/) · [English product page](https://fazilirak.com/model-f-english/)
+[GitHub release and matching sources](https://github.com/fazilirak/Music/releases/tag/Model-F-v0.4.2) · [Türkçe ürün sayfası](https://fazilirak.com/model-f/) · [English product page](https://fazilirak.com/model-f-english/)
 
 ## Record notes and control movements
 
@@ -26,15 +26,15 @@ Sound Library includes 128 factory presets across Bass, Lead, Key, Pad, FX and A
 
 Earlier presets and sessions open with shared controls mapped to the new synth. Some patches will sound different. Global Tuning is stored with the DAW session, separately from presets.
 
-Windows VST3 recording and playback of Freestyle and Motion Sequence were verified live in FL Studio 2026 for version 0.4.0. See the [0.4.1 release notes](docs/RELEASE-0.4.1.md) for the panel, bank and preset verification details.
+Windows VST3 recording and playback of Freestyle and Motion Sequence were verified live in FL Studio 2026 for version 0.4.0. See the [0.4.2 release notes](docs/RELEASE-0.4.2.md) for the panel changes and the [0.4.1 release notes](docs/RELEASE-0.4.1.md) for preset verification.
 
 ## Türkçe
 
-Model F 0.4.1 üç osilatörü, 24 dB/oktav transistor ladder filtreyi ve nota sequencer’ını antrasit bir panelde sunar. **Freestyle** nota başlangıçlarını ve sürelerini kaydeder. **Motion Sequence** kontrol hareketlerini paterne ekler. **Modulators** sayfasında altı hedef için bağımsız Multi EG, LFO ve Step kaynakları bulunur.
+Model F 0.4.2 üç osilatörü, 24 dB/oktav transistor ladder filtreyi ve nota sequencer’ını antrasit bir panelde sunar. **Freestyle** nota başlangıçlarını ve sürelerini kaydeder. **Motion Sequence** kontrol hareketlerini paterne ekler. **Modulators** sayfasında altı hedef için bağımsız Multi EG, LFO ve Step kaynakları bulunur.
 
 Sound Library’de Bass, Lead, Key, Pad, FX ve Arp kategorilerinde 128 fabrika preseti bulunur. Arp presetlerindeki perde ve ses seviyesi desenlerini duymak için bir notayı basılı tut.
 
-Eski presetler ve oturumlar açılır. Ortak kontroller yeni motora eşlendiği için ton değişebilir. [Türkçe sürüm notları](docs/RELEASE-0.4.1.md#türkçe)
+Eski presetler ve oturumlar açılır. Ortak kontroller yeni motora eşlendiği için ton değişebilir. [Türkçe sürüm notları](docs/RELEASE-0.4.2.md#türkçe)
 
 ## Build and licences
 
