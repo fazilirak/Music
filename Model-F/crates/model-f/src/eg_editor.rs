@@ -156,6 +156,7 @@ pub struct State {
     pub page: usize,
     pub extra_drag: Option<(String,f64,f32)>,
     pub step_drag: bool,
+    pub tracking_drag: Option<usize>,
     pub selected: usize,
     pub drag: Option<Drag>,
     pub gestures: Vec<String>,
@@ -232,6 +233,11 @@ pub(crate) fn curve_handle(shape: &Shape, id: usize, incoming: bool) -> Option<(
     ))
 }
 impl State {
+    /// All envelope-panel pointer gestures must be routed through the motion handler.
+    pub(crate) fn pointer_dragging(&self)->bool {
+        self.drag.is_some() || self.extra_drag.is_some() || self.step_drag || self.tracking_drag.is_some()
+    }
+
     // move_node alt adımı: Envelope editörünün nokta/tutamak hit-test, ızgara, snap ve düzenleme işlemlerini yönetir.
     // Gövdedeki başlıca çağrılar: let → snap → into → Config::from_params. Ayrıntı/sıra için aşağıdaki çağrı yerlerini izleyin.
     fn move_node(&self, p: &ModelFParams, id: usize, x: f64, y: f64) -> Edits {

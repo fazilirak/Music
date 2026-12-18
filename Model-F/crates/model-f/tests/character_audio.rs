@@ -92,15 +92,12 @@ fn shapes_and_block_boundaries_retain_finite_sound() {
     }
 }
 #[test]
-fn compact_selector_and_modal_locks() {
+fn single_synth_panel_and_modal_locks() {
     let p=ModelFParams::default();let normal=panel::View::default();let svg=panel::svg(&p,&normal);
     assert!(!svg.contains("160 FACTORY SOUNDS"));
-    for label in panel::CHARACTER_NAMES {assert!(svg.contains(label));}
+    assert!(svg.contains("synth-panel") && svg.contains("MOTION SEQUENCE") && svg.contains("FREESTYLE"));
+    assert!(!svg.contains("D MINI") && !svg.contains("D-Mini") && !svg.contains("VA Stack"));
     assert!(svg.contains("GLOBAL TUNING")&&svg.contains("440.0 Hz"));
-    for (i,a) in panel::CHARACTER_RECTS.iter().enumerate() {
-        assert!(a.0>=340.0 && a.0+a.2<=770.0 && a.1+a.3<118.0);
-        for b in &panel::CHARACTER_RECTS[..i] {assert!(a.0>=b.0+b.2||b.0>=a.0+a.2);}
-    }
     for view in [panel::View{envelope:true,..Default::default()},panel::View{browser:true,..Default::default()}] {
         assert!(view.blocks_click(350.0,95.0));assert!(!panel::control_enabled_for_view(&p,&view,"global_tuning"));
     }
@@ -138,4 +135,22 @@ fn character_switches_begin_continuously_and_survive_fast_changes() {
         assert!((l[0]-a[0]).abs()<0.001,"start discontinuity character {target}");
         for i in 0..60 {c.panel.character=(i%6) as u8;c.panel.character_shape=i as f64/60.0;e.set(&c);e.render(&[],&mut l,&mut r);e.end_block(128);assert!(l.iter().chain(&r).all(|x|x.is_finite()&&x.abs()<4.0));}
     }
+}
+
+#[test]
+fn every_factory_recall_clears_tracking_and_user_sounds_retain_curves() {
+    let p=Arc::new(ModelFParams::default());let gui=TestGui(p.clone());let setter=ParamSetter::new(&gui);
+    let ctx=TestProcessContext::<ModelF>::new(p.clone() as Arc<dyn Params>,48000.,ProcessMode::Offline);
+    for sound in presets::factory() {
+        for (id,par) in p.list().into_iter().filter(|(id,_)|id.contains("_lfo_track_")) {let _=id;assert!(ctx.automate(par.as_ptr(),par.preview_normalized(1.)));}
+        sound.apply(&p,&setter).unwrap();
+        for (id,par) in p.list().into_iter().filter(|(id,_)|id.contains("_lfo_track_")) {assert_eq!(par.value(),0.,"{} / {id}",sound.name);}
+        assert!(!sound.differs(&p),"{} changed during recall",sound.name);
+    }
+    let mode=p.get("mod_cutoff_lfo_track_mode").unwrap();let node=p.get("mod_cutoff_lfo_track_3").unwrap();
+    ctx.automate(mode.as_ptr(),mode.preview_normalized(2.));ctx.automate(node.as_ptr(),node.preview_normalized(-0.6));
+    let saved=presets::Preset::capture(&p,"Tracking check".into(),"FX".into());
+    let encoded=serde_json::to_vec(&saved).unwrap();let restored:presets::Preset=serde_json::from_slice(&encoded).unwrap();
+    presets::factory()[0].apply(&p,&setter).unwrap();restored.apply(&p,&setter).unwrap();
+    assert_eq!(mode.value(),2.);assert!((node.value()+0.6).abs()<0.002);
 }

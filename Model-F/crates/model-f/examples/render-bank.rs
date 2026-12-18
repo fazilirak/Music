@@ -74,7 +74,7 @@ fn main() {
             ProcessMode::Offline,
         );
         for (id, param) in params.list() {
-            assert!(context.automate(param.as_ptr(), param.preview_normalized(preset.values[id])));
+            assert!(context.automate(param.as_ptr(), param.preview_normalized(preset.values.get(id).copied().unwrap_or_else(||param.default_plain_value()))));
         }
         assert!(plugin.initialize(&ModelF::AUDIO_IO_LAYOUTS[0], &config, &mut Init));
         let notes = if preset.category == "Bass" {
@@ -153,9 +153,24 @@ fn main() {
         let rms = (energy / count as f64).sqrt();
         let seconds = count as f64 / 2.0 / f64::from(rate);
         assert!(peak > 0.0001, "{} is silent", preset.name);
-        assert!(peak < 8.0, "{} is unstable: {peak}", preset.name);
+        assert!(peak < 0.715, "{} headroom exceeded: {peak}", preset.name);
         let speed = seconds / sound_start.elapsed().as_secs_f64();
-        report.push(serde_json::json!({"name":preset.name,"category":preset.category,"peak":peak,"rms":rms,"seconds":seconds,"offline_speed":speed}));
+        let mut range_checks=Vec::new();
+        for (note,velocity) in [(36,0.25),(84,0.95)] {
+            context.push_event(NoteEvent::NoteOn {timing:0,voice_id:None,channel:0,note,velocity});
+            let mut range_peak=0_f32;let mut release_peak=0_f32;
+            for block in 0..188 {
+                if block==94 {context.push_event(NoteEvent::NoteOff {timing:0,voice_id:None,channel:0,note,velocity:0.});}
+                plugin.process(&mut buffer,&mut aux,&mut context);
+                for x in buffer.as_slice_immutable().iter().flat_map(|channel|channel.iter()) {
+                    assert!(x.is_finite(),"{} note {note} produced NaN/Inf",preset.name);
+                    range_peak=range_peak.max(x.abs());if block>=169 {release_peak=release_peak.max(x.abs());}
+                }
+            }
+            assert!(range_peak < 0.715,"{} note {note} headroom exceeded: {range_peak}",preset.name);
+            range_checks.push(serde_json::json!({"note":note,"velocity":velocity,"peak":range_peak,"release_last_100ms_peak":release_peak}));
+        }
+        report.push(serde_json::json!({"name":preset.name,"category":preset.category,"key_velocity_release_checks":range_checks,"peak":peak,"rms":rms,"peak_dbfs":20.*f64::from(peak).log10(),"rms_dbfs":20.*rms.log10(),"headroom_db":-20.*f64::from(peak).log10(),"demo_normalization_db":20.*(0.707/f64::from(peak)).log10(),"seconds":seconds,"offline_speed":speed}));
         if selected {
             // Demo only: peak normalised to -3 dBFS, no clipping in the WAV.
             let gain = 0.707 / peak;

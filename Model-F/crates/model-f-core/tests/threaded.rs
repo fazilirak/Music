@@ -50,7 +50,8 @@ fn threads_give_the_same_samples_as_one() {
             } else {
                 0.0
             },
-        }
+        ..Default::default()
+}
     };
     let (mut at, mut block, mut compared) = (0usize, 0usize, 0usize);
     while at < (1.6 * rate) as usize {

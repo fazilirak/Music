@@ -21,6 +21,9 @@ pub mod params;
 pub mod pool;
 pub mod presets;
 mod window;
+mod dmini;
+mod dmini_motion;
+mod dmini_sequence;
 
 use engine::{Engine, Event};
 use helper::{Helper, MEND, SERVE};
@@ -36,6 +39,7 @@ pub struct ModelF {
     params: Arc<ModelFParams>,
     engine: Engine,
     arp: arp::Arp,
+    sequence: dmini_sequence::Player,
     helper: Option<Helper>,
     rate: f64,
     meter: Arc<AtomicU32>,
@@ -52,9 +56,10 @@ impl Default for ModelF {
     // Gövdedeki başlıca çağrılar: Arc::new → ModelFParams::default → Engine::new → arp::Arp::default. Ayrıntı/sıra için aşağıdaki çağrı yerlerini izleyin.
     fn default() -> Self {
         Self {
-            params: Arc::new(ModelFParams::default()),
+            params: Arc::new(ModelFParams::dmini_defaults()),
             engine: Engine::new(),
             arp: arp::Arp::default(),
+            sequence: Default::default(),
             helper: None,
             rate: 48000.0,
             meter: Arc::new(AtomicU32::new(0)),
@@ -85,32 +90,46 @@ impl ModelF {
     pub fn parameters(&self) -> Arc<ModelFParams> {
         self.params.clone()
     }
+    fn record_sequence_note(&mut self, note: u8, on: bool) {
+        let bank = &self.params.dmini_sequences;
+        if on {
+            self.sequence.start_on_note(bank, |channel, note, on| {
+                self.arp.note(channel, note, on, |event| self.engine.event(event));
+            });
+        }
+        self.sequence.record(bank, note, on);
+    }
     // event alt adımı: Model F host yaşam döngüsü, MIDI/parametre ve Engine render köprüsünü yönetir.
     // Gövdedeki başlıca çağrılar: note → engine.event → self.arp.note → Event::PitchBend. Ayrıntı/sıra için aşağıdaki çağrı yerlerini izleyin.
     fn event(&mut self, e: NoteEvent<()>) {
-        let engine = &mut self.engine;
         match e {
             NoteEvent::NoteOn {
                 channel,
                 note,
                 velocity,
                 ..
-            } => self
-                .arp
-                .note(channel, note, velocity > 0.0, |e| engine.event(e)),
+            } => {
+                self.record_sequence_note(note, velocity > 0.0);
+                self.arp.note(channel, note, velocity > 0.0, |e| self.engine.event(e));
+            }
             NoteEvent::NoteOff { channel, note, .. } | NoteEvent::Choke { channel, note, .. } => {
-                self.arp.note(channel, note, false, |e| engine.event(e))
+                self.record_sequence_note(note, false);
+                self.arp.note(channel, note, false, |e| self.engine.event(e))
             }
             NoteEvent::MidiPitchBend { value, .. } => {
-                engine.event(Event::PitchBend(value * 2.0 - 1.0))
+                self.engine.event(Event::PitchBend(value * 2.0 - 1.0))
             }
-            NoteEvent::MidiCC { cc: 1, value, .. } => engine.event(Event::Modulation(value)),
+            NoteEvent::MidiCC { cc: 1, value, .. } => self.engine.event(Event::Modulation(value)),
             NoteEvent::MidiCC { cc: 120, .. } => {
-                self.arp.clear(|e| engine.event(e));
-                engine.event(Event::AllSoundOff);
+                self.params.dmini_sequences.transport.store(0, Ordering::Relaxed);
+                self.sequence.stop(&self.params.dmini_sequences, |channel, note, on| {
+                    self.arp.note(channel, note, on, |event| self.engine.event(event));
+                });
+                self.arp.clear(|e| self.engine.event(e));
+                self.engine.event(Event::AllSoundOff);
             }
-            NoteEvent::MidiCC { cc: 123, .. } => self.arp.clear(|e| engine.event(e)),
-            NoteEvent::MidiCC { cc: 121, .. } => engine.event(Event::ResetControllers),
+            NoteEvent::MidiCC { cc: 123, .. } => self.arp.clear(|e| self.engine.event(e)),
+            NoteEvent::MidiCC { cc: 121, .. } => self.engine.event(Event::ResetControllers),
             _ => (),
         }
     }
@@ -119,11 +138,11 @@ impl Plugin for ModelF {
     // Önceki kayıt biçimindeki alanları güncel host durumuna uyarlayan geçiş sınırıdır.
     // Gövdedeki başlıca çağrılar: state.version.as_str → ParamValue::F32 → state.params.get → let. Ayrıntı/sıra için aşağıdaki çağrı yerlerini izleyin.
     fn filter_state(state: &mut PluginState) {
+        use nih_plug::wrapper::state::ParamValue;
         if matches!(
             state.version.as_str(),
             "" | "0.1.0" | "0.1.1" | "0.1.2" | "0.1.3"
         ) {
-            use nih_plug::wrapper::state::ParamValue;
             if let Some(ParamValue::F32(target)) = state.params.get("mseg_target") {
                 let amount = match state.params.get("mseg_amount") {
                     Some(ParamValue::F32(v)) => *v,
@@ -138,15 +157,28 @@ impl Plugin for ModelF {
                     .insert("mseg_amount".into(), ParamValue::F32(amount));
             }
         }
+        if !matches!(state.params.get("dmini_enabled"), Some(ParamValue::F32(value)) if *value >= 0.5) {
+            let controls = dmini::migrate_legacy(|id| match state.params.get(id) {
+                Some(ParamValue::F32(value)) => Some(*value),
+                _ => None,
+            });
+            for (id, value) in controls {
+                state.params.insert(id.into(), ParamValue::F32(value));
+            }
+        }
         // Old sessions have only the original 27 controls. Reset all new controls
         // when absent, including when loading into an instance with modulation on.
         // Fazıl Irak, 02.11.2026: alanı olmayan eski oturum aynı tonda/seviyede açılır.
         state.params.entry("output_voicing".into())
             .or_insert(nih_plug::wrapper::state::ParamValue::F32(0.0));
         state.params.entry("preamp_path".into()).or_insert(nih_plug::wrapper::state::ParamValue::F32(0.0));
+        state.fields.entry("dmini_sequences".into()).or_insert_with(|| {
+            serde_json::to_string(&[[0u32; dmini_sequence::STEPS]; dmini_sequence::BANKS])
+                .expect("empty note patterns serialize")
+        });
         let defaults = ModelFParams::default();
         for (id, p) in defaults.list() {
-            if matches!(id,"character" | "character_shape" | "global_tuning") || id.starts_with("mseg_") || id.starts_with("mod_") || id.starts_with("preamp_") || id == "overload" || matches!(id, "osc2_waveform" | "osc2_octave" | "osc1_level" | "osc2_level" | "osc1_tune" | "audio_attack" | "audio_decay" | "audio_sustain" | "osc_sync" | "fm_on" | "fm_amount") {
+            if matches!(id,"character" | "character_shape" | "global_tuning") || id.starts_with("mseg_") || id.starts_with("mod_") || id.starts_with("preamp_") || id.starts_with("dmini_") || id == "overload" || matches!(id, "osc2_waveform" | "osc2_octave" | "osc1_level" | "osc2_level" | "osc1_tune" | "audio_attack" | "audio_decay" | "audio_sustain" | "osc_sync" | "fm_on" | "fm_amount") {
                 state
                     .params
                     .entry(id.into())
@@ -212,6 +244,8 @@ impl Plugin for ModelF {
     // Örnek/filtre/faz gibi çalışma hafızasını yeniden başlangıca alır; parametre tanımıyla aynı işlem değildir.
     fn reset(&mut self) {
         self.arp.clear(|e| self.engine.event(e));
+        self.params.dmini_sequences.transport.store(0, Ordering::Relaxed);
+        self.sequence.stop(&self.params.dmini_sequences, |_, _, _| {});
         self.engine.release_all();
         self.engine.event(Event::ResetControllers);
         self.playing = false;
@@ -230,10 +264,18 @@ impl Plugin for ModelF {
         let mut controls=self.params.controls();
         controls.mseg.duration=crate::mseg::duration_seconds(&self.params,transport.tempo);
         controls.modulators.tempo(transport.tempo,transport.pos_beats());
-        self.engine.set(&controls);
+        let live_motion = self.params.dmini().then(|| dmini_motion::live(&self.params));
+        let mut initial = controls;
+        let mut applying_motion = false;
+        if let Some(live) = live_motion
+            && let Some(motion) = self.sequence.motion(&self.params.dmini_sequences) {
+            dmini::apply_motion(&mut initial, live, motion);
+            applying_motion = true;
+        }
+        self.engine.set(&initial);
         let sync = self.params.arp_sync.value() > 0.5;
         let beat = transport.pos_beats();
-        if sync
+        if !self.params.dmini() && sync
             && self.params.arp_on.value() > 0.5
             && ((self.playing && !transport.playing)
                 || (transport.playing
@@ -249,26 +291,38 @@ impl Plugin for ModelF {
             .configure(&self.params, self.rate, transport.tempo, |e| {
                 self.engine.event(e)
             });
-        let mode = self.params.mode.value().round() as i32;
+        let mode = if self.params.dmini() {
+            7 + self.params.dmini_mode.value().round() as i32
+        } else {
+            self.params.mode.value().round() as i32
+        };
         if mode != self.last_mode {
             self.arp.revoice(|e| self.engine.event(e));
             self.last_mode = mode;
         }
         let mut keys = self.keys.load(Ordering::Acquire);
         if self.panic_requested.swap(false, Ordering::AcqRel) {
+            self.params.dmini_sequences.transport.store(0, Ordering::Relaxed);
             self.arp.clear(|e| self.engine.event(e));
             self.engine.event(Event::AllSoundOff);
             self.last_keys = 0;
             keys = 0;
         }
-        for n in 0..24 {
+        self.sequence.configure(&self.params, self.rate, |channel, note, on| {
+            self.arp.note(channel, note, on, |event| self.engine.event(event));
+        });
+        self.sequence.boundary(&self.params.dmini_sequences, |channel, note, on| {
+            self.arp.note(channel, note, on, |event| self.engine.event(event));
+        });
+        for n in 0..27 {
             let mask = 1 << n;
             if (keys ^ self.last_keys) & mask != 0 {
+                self.record_sequence_note(48 + n as u8, keys & mask != 0);
                 self.arp
                     .note(15, 48 + n as u8, keys & mask != 0, |e| self.engine.event(e));
             }
         }
-        self.last_keys = keys & 0x00ffffff;
+        self.last_keys = keys & 0x07ff_ffff;
         let len = buffer.samples();
         let deadline = (context.process_mode() != ProcessMode::Offline).then(|| {
             std::time::Instant::now()
@@ -279,6 +333,21 @@ impl Plugin for ModelF {
         let mut next = context.next_event();
         let mut i = 0;
         while i < len {
+            self.sequence.boundary(&self.params.dmini_sequences, |channel, note, on| {
+                self.arp.note(channel, note, on, |event| self.engine.event(event));
+            });
+            if let Some(live) = live_motion {
+                self.sequence.observe_motion(&self.params.dmini_sequences, live);
+                if let Some(motion) = self.sequence.motion(&self.params.dmini_sequences) {
+                    let mut current = controls;
+                    dmini::apply_motion(&mut current, live, motion);
+                    self.engine.set(&current);
+                    applying_motion = true;
+                } else if applying_motion {
+                    self.engine.set(&controls);
+                    applying_motion = false;
+                }
+            }
             while let Some(e) = next {
                 if e.timing() as usize > i {
                     break;
@@ -291,12 +360,14 @@ impl Plugin for ModelF {
                 .map_or(len, |e| e.timing() as usize)
                 .min(len)
                 .min(i + 128)
+                .min(i.saturating_add(self.sequence.next_in()))
                 .min(i.saturating_add(self.arp.next_in()));
             let n = end - i;
             if let [l, r, ..] = &mut out[..] {
                 self.engine.render(&[], &mut l[i..end], &mut r[i..end]);
             }
             self.arp.advance(n);
+            self.sequence.advance(n);
             i = end;
         }
         while let Some(e) = next {
@@ -396,6 +467,7 @@ mod panic_tests {
                     ProcessMode::Offline,
                 );
                 for (id, v) in [
+                    ("dmini_enabled", 0.),
                     ("mode", mode),
                     ("decay", 9.),
                     ("sustain", 8.),

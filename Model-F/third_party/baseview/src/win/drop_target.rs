@@ -24,6 +24,11 @@ use crate::{DropData, DropEffect, Event, EventStatus, MouseEvent, PhyPoint, Poin
 
 use super::WindowState;
 
+#[link(name = "ole32")]
+unsafe extern "system" {
+    fn ReleaseStgMedium(medium: *mut STGMEDIUM);
+}
+
 // These function pointers have to be stored in a (const) variable before they can be transmuted
 // Transmuting is needed because winapi has a bug where the pt parameter has an incorrect
 // type `*const POINTL`
@@ -150,27 +155,25 @@ impl DropTarget {
                 return;
             }
 
-            let hdrop = *(*medium.u).hGlobal() as HDROP;
-
-            let item_count = DragQueryFileW(hdrop, 0xFFFFFFFF, null_mut(), 0);
-            if item_count == 0 {
-                self.drop_data = DropData::None;
-                return;
+            let mut paths = Vec::new();
+            if medium.tymed == TYMED_HGLOBAL && !medium.u.is_null() {
+                // Win32 stores the HGLOBAL directly in the union slot. winapi
+                // models that slot as a pointer, but it is the handle itself.
+                let hdrop = medium.u as HDROP;
+                let item_count = DragQueryFileW(hdrop, 0xFFFFFFFF, null_mut(), 0);
+                paths.reserve(item_count as usize);
+                for i in 0..item_count {
+                    let characters = DragQueryFileW(hdrop, i, null_mut(), 0);
+                    let mut buffer = vec![0u16; characters as usize + 1];
+                    let count = DragQueryFileW(hdrop, i, buffer.as_mut_ptr(), buffer.len() as u32);
+                    if count != 0 {
+                        paths.push(OsString::from_wide(&buffer[..count as usize]).into());
+                    }
+                }
             }
+            ReleaseStgMedium(&mut medium);
 
-            let mut paths = Vec::with_capacity(item_count as usize);
-
-            for i in 0..item_count {
-                let characters = DragQueryFileW(hdrop, i, null_mut(), 0);
-                let buffer_size = characters as usize + 1;
-                let mut buffer = vec![0u16; buffer_size];
-
-                DragQueryFileW(hdrop, i, buffer.as_mut_ptr().cast(), buffer_size as u32);
-
-                paths.push(OsString::from_wide(&buffer[..characters as usize]).into())
-            }
-
-            self.drop_data = DropData::Files(paths);
+            self.drop_data = if paths.is_empty() { DropData::None } else { DropData::Files(paths) };
         }
     }
 

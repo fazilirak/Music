@@ -2,7 +2,7 @@
 // Son düzenleme: 26.10.2026
 // Dosyanın görevi: Yazılım panelini native pencereye bağlar; parametre, fare/klavye ve pencere yaşam döngüsünü yönetir.
 use crate::{
-    panel::{self, CONTROLS, H, View, W},
+    panel::{self, Control, H, View, W},
     params::ModelFParams,
     presets::{self, Preset},
     window,
@@ -132,7 +132,7 @@ struct PanelWindow {
     selected: Option<Preset>,
     pending_delete: Option<Preset>,
     pointer: (f64, f64),
-    drag: Option<(usize, f64, f32)>,
+    drag: Option<(Control, f64, f32)>,
     mouse_note: Option<u32>,
     keyboard_notes: u32,
     keyboard_active: bool,
@@ -201,7 +201,7 @@ impl PanelWindow {
     // env_finish alt adımı: Yazılım panelini native pencereye bağlar; parametre, fare/klavye ve pencere yaşam döngüsünü yönetir.
     fn env_finish(&mut self) {
         self.view.env.drag = None;
-        self.view.env.extra_drag=None;self.view.env.step_drag=false;
+        self.view.env.extra_drag=None;self.view.env.step_drag=false;self.view.env.tracking_drag=None;
         let setter = ParamSetter::new(self.context.as_ref());
         for id in self.view.env.gestures.drain(..) {
             if let Some(p) = self.params.get(&id) {
@@ -394,55 +394,30 @@ impl PanelWindow {
     }
     // end_drag alt adımı: Yazılım panelini native pencereye bağlar; parametre, fare/klavye ve pencere yaşam döngüsünü yönetir.
     fn end_drag(&mut self) {
-        if let Some((i, _, _)) = self.drag.take() {
-            if let Some(p) = self.params.get(CONTROLS[i].id) {
+        if let Some((control, _, _)) = self.drag.take() {
+            if let Some(p) = self.params.get(control.id) {
                 ParamSetter::new(self.context.as_ref()).end_set_parameter(p);
             }
         }
     }
     // set_normalized: Yazılım panelini native pencereye bağlar; parametre, fare/klavye ve pencere yaşam döngüsünü yönetir. Burada verilen ayar türetilmiş duruma/çıktıya aktarılır; çağrı sırası aşağıdaki gövdededir.
-    fn set_normalized(&self, i: usize, value: f32, once: bool) {
-        if CONTROLS[i].id.starts_with("preamp_") && self.params.preamp_path.value()<0.5 {
-            let setter=ParamSetter::new(self.context.as_ref());
-            let old=crate::engine::output_gain(f64::from(self.params.volume.value())/10.,true);
-            let base=crate::engine::output_gain(0.7,true);
-            for (p,v) in [(&*self.params.preamp_gain,if self.params.output_voicing.value()>0.5 {10.}else{0.}),(&*self.params.preamp_trim,(20.*(old/base).max(0.001).log10()).clamp(-60.,12.) as f32),(&*self.params.preamp_path,1.)] {
-                setter.begin_set_parameter(p);setter.set_parameter(p,v);setter.end_set_parameter(p);
-            }
-        }
-        let p = self.params.get(CONTROLS[i].id).expect("known control");
+    fn set_normalized(&self, control: &Control, value: f32, once: bool) {
+        let p = self.params.get(control.id).expect("known control");
         let setter = ParamSetter::new(self.context.as_ref());
-        // Fazıl Irak, 24.10.2026: eski ortak ayarı ilk düzenlemede ayır; diğer düğmeler yerinden oynamaz.
-        let group: &[&str] = match CONTROLS[i].id {
-            "audio_attack" | "audio_decay" | "audio_sustain" => &["audio_attack", "audio_decay", "audio_sustain"],
-            "osc2_waveform" | "osc2_octave" => &["osc2_waveform", "osc2_octave"],
-            _ => &[],
-        };
-        for &id in group {
-            let param = self.params.get(id).unwrap();
-            if param.unmodulated_plain_value() < 0.0 {
-                let value = self.params.effective(id);
-                setter.begin_set_parameter(param); setter.set_parameter(param,value); setter.end_set_parameter(param);
-            }
-        }
         if once {
             setter.begin_set_parameter(p);
         }
-        // -1 yalnızca eski dosya geçişi içindir; Audio ADS düğmesinin gerçek hareketi 0–10.
-        let value=value.clamp(0.0,1.0);
-        let normalized=if matches!(CONTROLS[i].id,"audio_attack" | "audio_decay" | "audio_sustain") {p.preview_normalized(value*10.0)} else {value};
-        setter.set_parameter_normalized(p, normalized);
+        setter.set_parameter_normalized(p, value.clamp(0.0, 1.0));
         if once {
             setter.end_set_parameter(p);
         }
     }
     // selector alt adımı: Yazılım panelini native pencereye bağlar; parametre, fare/klavye ve pencere yaşam döngüsünü yönetir.
-    fn selector(&self, i: usize, delta: f32) {
-        let p = self.params.get(CONTROLS[i].id).expect("known control");
+    fn selector(&self, control: &Control, delta: f32) {
+        let p = self.params.get(control.id).expect("known control");
         let lo = p.preview_plain(0.0);
         let hi = p.preview_plain(1.0);
-        let value = self.params.effective(CONTROLS[i].id);
-        let lo = if matches!(CONTROLS[i].id, "osc2_waveform" | "osc2_octave") { 0.0 } else { lo };
+        let value = self.params.effective(control.id);
         let next = if value + delta > hi {
             lo
         } else if value + delta < lo {
@@ -450,7 +425,7 @@ impl PanelWindow {
         } else {
             value + delta
         };
-        self.set_normalized(i, p.preview_normalized(next), true);
+        self.set_normalized(control, p.preview_normalized(next), true);
     }
     // publish_keys alt adımı: Yazılım panelini native pencereye bağlar; parametre, fare/klavye ve pencere yaşam döngüsünü yönetir.
     fn publish_keys(&self) {
@@ -653,13 +628,46 @@ impl PanelWindow {
             }
             return;
         }
-        if let Some(index)=panel::CHARACTER_RECTS.iter().position(|rect|panel::in_rect(*rect,x,y)) {
-            if self.view.header_enabled() {
-                self.end_drag();let p=&*self.params.character;let set=ParamSetter::new(self.context.as_ref());
-                set.begin_set_parameter(p);set.set_parameter(p,index as f32);set.end_set_parameter(p);
-                self.view.status=format!("Character: {}",panel::CHARACTER_NAMES[index]);
+        if !right {
+            use crate::dmini_sequence::{FREESTYLE, MOTION, PLAY, RECORD, SMOOTH};
+            let sequence = &self.params.dmini_sequences;
+            let state = sequence.transport.load(Ordering::Relaxed);
+            let bank = self.params.dmini_seq_bank.value() as usize - 1;
+            for (rect, flag) in [
+                (panel::SEQ_FREESTYLE_RECT, FREESTYLE),
+                (panel::SEQ_MOTION_RECT, MOTION),
+                (panel::SEQ_SMOOTH_RECT, SMOOTH),
+            ] {
+                if panel::in_rect(rect, x, y) {
+                    sequence.toggle(bank, flag);
+                    return;
+                }
             }
-            return;
+            if panel::in_rect(panel::SEQ_CLEAR_MOTION_RECT, x, y) {
+                sequence.clear_motion(bank);
+                self.view.status = format!("Motion cleared from pattern {}.", bank + 1);
+                return;
+            }
+            if panel::in_rect(panel::SEQ_PLAY_RECT, x, y) {
+                sequence.transport.store(if state & PLAY == 0 { state | PLAY } else { 0 }, Ordering::Relaxed);
+                return;
+            }
+            if panel::in_rect(panel::SEQ_REC_RECT, x, y) {
+                let next = state ^ RECORD;
+                sequence.transport.store(next, Ordering::Relaxed);
+                self.view.status = match next {
+                    RECORD => "Armed. Play a note or press PLAY to start.",
+                    state if state == PLAY | RECORD => "Recording into the current pattern.",
+                    _ => "Recording finished.",
+                }.into();
+                return;
+            }
+            if panel::in_rect(panel::SEQ_ERASE_RECT, x, y) {
+                sequence.transport.store(0, Ordering::Relaxed);
+                sequence.clear(bank);
+                self.view.status = format!("Pattern {} cleared.", bank + 1);
+                return;
+            }
         }
         if (40.0..107.0).contains(&y) {
             if (340.0..770.0).contains(&x) && y<78.0 {
@@ -707,28 +715,21 @@ impl PanelWindow {
             self.export();
             return;
         }
-        if (687.0..730.0).contains(&y) {
-            if (420.0..996.0).contains(&x) {
+        if let Some(note) = panel::keyboard_hit(x, y) {
                 self.keyboard_active = true;
                 window.set_wants_keys(true);
-                self.mouse_note = Some(((x - 420.0) / 24.0) as u32);
+                self.mouse_note = Some(note);
                 self.publish_keys();
                 if self.focus.is_none() {
                     self.focus = window::take_keys(window);
                 }
                 return;
-            }
         }
-        if let Some(i) = CONTROLS.iter().position(|c| c.hit(x, y)) {
-            let c = &CONTROLS[i];
+        if let Some(c) = panel::CONTROLS.iter().find(|c| c.hit(x, y)) {
             if !panel::control_enabled_for_view(&self.params, &self.view, c.id) { return; }
-            if c.id == "waveform" && self.params.mode.value().round() == 1.0 {
-                self.view.status = "SuperSaw always uses seven Model F saw oscillators.".into();
-                return;
-            }
             if modifiers.contains(Modifiers::CONTROL) || modifiers.contains(Modifiers::ALT) {
                 if let Some(p) = self.params.get(c.id) {
-                    self.set_normalized(i, p.default_normalized_value(), true);
+                    self.set_normalized(c, p.default_normalized_value(), true);
                 }
                 return;
             }
@@ -738,7 +739,7 @@ impl PanelWindow {
                 if let Some(next)=panel::global_tuning_cycle_at(&self.params,&self.view,x,y,right) {
                     self.end_drag();
                     let normalized=self.params.global_tuning.preview_normalized(next);
-                    self.set_normalized(i,normalized,true);
+                    self.set_normalized(c,normalized,true);
                     self.view.status=format!("GLOBAL TUNING: {next:.1} Hz / left: next • right: previous");
                     return;
                 }
@@ -746,9 +747,9 @@ impl PanelWindow {
             if c.draggable() && !right {
                 let p = self.params.get(c.id).expect("known control");
                 ParamSetter::new(self.context.as_ref()).begin_set_parameter(p);
-                self.drag = Some((i, y, self.params.display_normalized(c.id)));
-            } else if !c.knob {
-                self.selector(i, if right { -1.0 } else { 1.0 });
+                self.drag = Some((*c, y, self.params.display_normalized(c.id)));
+            } else if !c.knob || c.stepped_knob() {
+                self.selector(c, if right { -1.0 } else { 1.0 });
             }
         }
     }
@@ -890,7 +891,7 @@ impl WindowHandler for PanelWindow {
     // on_frame: kullanıcı/pencere olayını bu bileşenin parametre ve sahiplik durumuna taşır; kapanmış nesne ve boş seçim yollarını koruyun.
     // Gövdedeki başlıca çağrılar: self.drag.is_some → self.view.env.drag.is_some → window::lost_capture → self.end_drag. Ayrıntı/sıra için aşağıdaki çağrı yerlerini izleyin.
     fn on_frame(&mut self, window: &mut Window<'_>) {
-        if (self.drag.is_some() || (self.view.env.drag.is_some() || self.view.env.extra_drag.is_some() || self.view.env.step_drag)) && window::lost_capture(window) {
+        if (self.drag.is_some() || (self.view.env.pointer_dragging())) && window::lost_capture(window) {
             self.end_drag();
             self.env_finish();
         }
@@ -945,7 +946,7 @@ impl WindowHandler for PanelWindow {
                     position.x * f64::from(W) / self.logical.0,
                     position.y * f64::from(H) / self.logical.1,
                 );
-                if self.view.envelope && (self.view.env.drag.is_some() || self.view.env.extra_drag.is_some() || self.view.env.step_drag) {
+                if self.view.envelope && (self.view.env.pointer_dragging()) {
                     let edits = crate::mod_ui::motion(
                         &self.params, &mut self.view.env,
                         self.pointer.0,
@@ -955,16 +956,16 @@ impl WindowHandler for PanelWindow {
                     self.env_apply(edits, false);
                     return EventStatus::Captured;
                 }
-                self.view.hover = CONTROLS
+                self.view.hover = panel::CONTROLS
                     .iter()
                     .position(|c| c.hit(self.pointer.0, self.pointer.1));
-                if let Some((i, y, base)) = self.drag {
-                    let value=CONTROLS[i].drag_for_character(base,y-self.pointer.1,modifiers.contains(Modifiers::SHIFT),self.params.character.value().round() as u8);
-                    self.set_normalized(i,value,false);
+                if let Some((control, y, base)) = self.drag {
+                    let value=control.drag_normalized(base,y-self.pointer.1,modifiers.contains(Modifiers::SHIFT));
+                    self.set_normalized(&control,value,false);
                     self.view.status = format!(
                         "{}: {}   /   SHIFT fine  •  CTRL-click reset",
-                        CONTROLS[i].label,
-                        panel::value(&self.params, CONTROLS[i].id)
+                        control.label,
+                        panel::value(&self.params, control.id)
                     );
                 }
             }
@@ -1007,17 +1008,17 @@ impl WindowHandler for PanelWindow {
                         self.view.offset = self.view.offset.saturating_sub(20);
                     }
                 } else if !self.view.save {
-                    if let Some(i) = self.view.hover {
-                        if !panel::control_enabled_for_view(&self.params, &self.view, CONTROLS[i].id) { return EventStatus::Captured; }
-                        if CONTROLS[i].draggable() {
-                            let step=CONTROLS[i].wheel_step(modifiers.contains(Modifiers::SHIFT),self.params.character.value().round() as u8);
+                    if let Some(control) = panel::CONTROLS.iter().find(|control| control.hit(self.pointer.0, self.pointer.1)) {
+                        if !panel::control_enabled_for_view(&self.params, &self.view, control.id) { return EventStatus::Captured; }
+                        if control.draggable() && !control.stepped_knob() {
+                            let step=control.wheel_step(modifiers.contains(Modifiers::SHIFT));
                             self.set_normalized(
-                                i,
-                                self.params.display_normalized(CONTROLS[i].id) + amount * step,
+                                control,
+                                self.params.display_normalized(control.id) + amount * step,
                                 true,
                             );
                         } else {
-                            self.selector(i, amount.signum());
+                            self.selector(control, amount.signum());
                         }
                     }
                 }

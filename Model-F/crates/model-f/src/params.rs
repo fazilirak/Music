@@ -30,13 +30,16 @@ macro_rules! parameters {
         pub struct ModelFParams {
             #[persist = "preset_name"]
             pub preset_name: Arc<RwLock<String>>,
+            #[persist = "dmini_sequences"]
+            pub dmini_sequences: crate::dmini_sequence::Bank,
             $(#[id = $key] pub $id: Box<FloatParam>,)*
         }
         impl Default for ModelFParams {
             fn default() -> Self {
                 Self {
                     preset_name: Arc::new(RwLock::new("Init — Model F".into())),
-                    $($id: boxed_float_param($name,$default,$min,$max,$step),)*
+                    dmini_sequences: Default::default(),
+                    $($id: if stringify!($id) == "dmini_enabled" { Box::new((*boxed_float_param($name,$default,$min,$max,$step)).hide()) } else { boxed_float_param($name,$default,$min,$max,$step) },)*
                 }
             }
         }
@@ -1894,9 +1897,68 @@ parameters! {
     mod_pitch2_step_125: "mod_pitch2_step_125" => ("OSC 2 Pitch Step 126", 0.0, 1.0, 0.5, 0.001),
     mod_pitch2_step_126: "mod_pitch2_step_126" => ("OSC 2 Pitch Step 127", 0.0, 1.0, 0.5, 0.001),
     mod_pitch2_step_127: "mod_pitch2_step_127" => ("OSC 2 Pitch Step 128", 0.0, 1.0, 0.5, 0.001),
+    // Fazıl Irak, 20.11.2026: Yeni ID’ler eski host sırasının sonuna eklenir.
+    mod_pitch_lfo_track_mode: "mod_pitch_lfo_track_mode" => ("pitch LFO Key Tracking", 0.0, 2.0, 0.0, 1.0),
+    mod_pitch_lfo_track_0: "mod_pitch_lfo_track_0" => ("pitch LFO Key Point 1", -1.0, 1.0, 0.0, 0.001),
+    mod_pitch_lfo_track_1: "mod_pitch_lfo_track_1" => ("pitch LFO Key Point 2", -1.0, 1.0, 0.0, 0.001),
+    mod_pitch_lfo_track_2: "mod_pitch_lfo_track_2" => ("pitch LFO Key Point 3", -1.0, 1.0, 0.0, 0.001),
+    mod_pitch_lfo_track_3: "mod_pitch_lfo_track_3" => ("pitch LFO Key Point 4", -1.0, 1.0, 0.0, 0.001),
+    mod_pitch_lfo_track_4: "mod_pitch_lfo_track_4" => ("pitch LFO Key Point 5", -1.0, 1.0, 0.0, 0.001),
+    mod_pitch2_lfo_track_mode: "mod_pitch2_lfo_track_mode" => ("pitch2 LFO Key Tracking", 0.0, 2.0, 0.0, 1.0),
+    mod_pitch2_lfo_track_0: "mod_pitch2_lfo_track_0" => ("pitch2 LFO Key Point 1", -1.0, 1.0, 0.0, 0.001),
+    mod_pitch2_lfo_track_1: "mod_pitch2_lfo_track_1" => ("pitch2 LFO Key Point 2", -1.0, 1.0, 0.0, 0.001),
+    mod_pitch2_lfo_track_2: "mod_pitch2_lfo_track_2" => ("pitch2 LFO Key Point 3", -1.0, 1.0, 0.0, 0.001),
+    mod_pitch2_lfo_track_3: "mod_pitch2_lfo_track_3" => ("pitch2 LFO Key Point 4", -1.0, 1.0, 0.0, 0.001),
+    mod_pitch2_lfo_track_4: "mod_pitch2_lfo_track_4" => ("pitch2 LFO Key Point 5", -1.0, 1.0, 0.0, 0.001),
+    mod_cutoff_lfo_track_mode: "mod_cutoff_lfo_track_mode" => ("cutoff LFO Key Tracking", 0.0, 2.0, 0.0, 1.0),
+    mod_cutoff_lfo_track_0: "mod_cutoff_lfo_track_0" => ("cutoff LFO Key Point 1", -1.0, 1.0, 0.0, 0.001),
+    mod_cutoff_lfo_track_1: "mod_cutoff_lfo_track_1" => ("cutoff LFO Key Point 2", -1.0, 1.0, 0.0, 0.001),
+    mod_cutoff_lfo_track_2: "mod_cutoff_lfo_track_2" => ("cutoff LFO Key Point 3", -1.0, 1.0, 0.0, 0.001),
+    mod_cutoff_lfo_track_3: "mod_cutoff_lfo_track_3" => ("cutoff LFO Key Point 4", -1.0, 1.0, 0.0, 0.001),
+    mod_cutoff_lfo_track_4: "mod_cutoff_lfo_track_4" => ("cutoff LFO Key Point 5", -1.0, 1.0, 0.0, 0.001),
+    mod_resonance_lfo_track_mode: "mod_resonance_lfo_track_mode" => ("resonance LFO Key Tracking", 0.0, 2.0, 0.0, 1.0),
+    mod_resonance_lfo_track_0: "mod_resonance_lfo_track_0" => ("resonance LFO Key Point 1", -1.0, 1.0, 0.0, 0.001),
+    mod_resonance_lfo_track_1: "mod_resonance_lfo_track_1" => ("resonance LFO Key Point 2", -1.0, 1.0, 0.0, 0.001),
+    mod_resonance_lfo_track_2: "mod_resonance_lfo_track_2" => ("resonance LFO Key Point 3", -1.0, 1.0, 0.0, 0.001),
+    mod_resonance_lfo_track_3: "mod_resonance_lfo_track_3" => ("resonance LFO Key Point 4", -1.0, 1.0, 0.0, 0.001),
+    mod_resonance_lfo_track_4: "mod_resonance_lfo_track_4" => ("resonance LFO Key Point 5", -1.0, 1.0, 0.0, 0.001),
+    mod_pan_lfo_track_mode: "mod_pan_lfo_track_mode" => ("pan LFO Key Tracking", 0.0, 2.0, 0.0, 1.0),
+    mod_pan_lfo_track_0: "mod_pan_lfo_track_0" => ("pan LFO Key Point 1", -1.0, 1.0, 0.0, 0.001),
+    mod_pan_lfo_track_1: "mod_pan_lfo_track_1" => ("pan LFO Key Point 2", -1.0, 1.0, 0.0, 0.001),
+    mod_pan_lfo_track_2: "mod_pan_lfo_track_2" => ("pan LFO Key Point 3", -1.0, 1.0, 0.0, 0.001),
+    mod_pan_lfo_track_3: "mod_pan_lfo_track_3" => ("pan LFO Key Point 4", -1.0, 1.0, 0.0, 0.001),
+    mod_pan_lfo_track_4: "mod_pan_lfo_track_4" => ("pan LFO Key Point 5", -1.0, 1.0, 0.0, 0.001),
+    mod_amp_lfo_track_mode: "mod_amp_lfo_track_mode" => ("amp LFO Key Tracking", 0.0, 2.0, 0.0, 1.0),
+    mod_amp_lfo_track_0: "mod_amp_lfo_track_0" => ("amp LFO Key Point 1", -1.0, 1.0, 0.0, 0.001),
+    mod_amp_lfo_track_1: "mod_amp_lfo_track_1" => ("amp LFO Key Point 2", -1.0, 1.0, 0.0, 0.001),
+    mod_amp_lfo_track_2: "mod_amp_lfo_track_2" => ("amp LFO Key Point 3", -1.0, 1.0, 0.0, 0.001),
+    mod_amp_lfo_track_3: "mod_amp_lfo_track_3" => ("amp LFO Key Point 4", -1.0, 1.0, 0.0, 0.001),
+    mod_amp_lfo_track_4: "mod_amp_lfo_track_4" => ("amp LFO Key Point 5", -1.0, 1.0, 0.0, 0.001),
+    dmini_enabled: "dmini_enabled" => ("Synth Compatibility", 0.0, 1.0, 0.0, 1.0),
+    dmini_mode: "dmini_mode" => ("Synth Voice Mode", 0.0, 5.0, 1.0, 1.0),
+    dmini_scale: "dmini_scale" => ("Synth Scale", 0.0, 5.0, 2.0, 1.0),
+    dmini_wave: "dmini_wave" => ("Synth Waveform", 0.0, 5.0, 2.0, 1.0),
+    dmini_detune: "dmini_detune" => ("Synth Detune", -100.0, 100.0, 0.0, 0.1),
+    dmini_lfo_rate: "dmini_lfo_rate" => ("Synth LFO Rate", 0.0, 1.0, 0.34, 0.001),
+    dmini_lfo_wave: "dmini_lfo_wave" => ("Synth LFO Waveform", 0.0, 3.0, 1.0, 1.0),
+    dmini_lfo_sync: "dmini_lfo_sync" => ("Synth LFO Key Sync", 0.0, 1.0, 0.0, 1.0),
+    dmini_tempo: "dmini_tempo" => ("Synth Tempo", 10.0, 600.0, 120.0, 0.1),
+    dmini_seq_bank: "dmini_seq_bank" => ("Synth Pattern", 1.0, 10.0, 1.0, 1.0),
+    dmini_seq_length: "dmini_seq_length" => ("Synth Pattern Length", 1.0, 16.0, 16.0, 1.0),
+    dmini_seq_scale: "dmini_seq_scale" => ("Synth Pattern Scale", 0.0, 2.0, 0.0, 1.0),
 }
 
 impl ModelFParams {
+    pub fn dmini(&self) -> bool {
+        self.dmini_enabled.value() > 0.5
+    }
+
+    pub fn dmini_defaults() -> Self {
+        Self {
+            dmini_enabled: Box::new((*boxed_float_param("Synth Compatibility", 1.0, 0.0, 1.0, 1.0)).hide()),
+            ..Self::default()
+        }
+    }
     // Kalıtılmış eski değerleri çizim, preset ve DSP için aynı yerde çöz.
     pub fn effective(&self, id: &str) -> f32 {
         let v = self.get(id).expect("known parameter").value();
@@ -2111,6 +2173,9 @@ impl ModelFParams {
     // Host/panel ayarlarından DSP kontrol görünümünü hesaplar; normalize ve fiziksel değerleri ayırın.
     // Gövdedeki başlıca çağrılar: Controls::default → self.mode.value → round → self.octave.value. Ayrıntı/sıra için aşağıdaki çağrı yerlerini izleyin.
     pub fn controls(&self) -> Controls {
+        if self.dmini() {
+            return crate::dmini::controls(self);
+        }
         let mut c = Controls::default();
         let p = &mut c.panel;
         p.character=self.character.value().round().clamp(0.0,5.0) as u8;
@@ -2223,7 +2288,7 @@ mod tests {
     fn parameter_storage_fits_a_small_windows_stack() {
         assert!(std::mem::size_of::<ModelFParams>()<32*1024);
         std::thread::Builder::new().stack_size(512*1024).spawn(|| {
-            let p=ModelFParams::default();assert_eq!(p.list().len(),1840);assert_eq!(p.preamp_path.value(),1.);
+            let p=ModelFParams::default();assert_eq!(p.list().len(),1888);assert_eq!(p.preamp_path.value(),1.);
         }).unwrap().join().unwrap();
     }
     #[test]
@@ -2272,5 +2337,18 @@ pub fn overload_feedback(emphasis: f64, enabled: bool) -> f64 {
         0.18 * (1.0 - 0.7 * emphasis.clamp(0., 1.).powi(2))
     } else {
         0.0
+    }
+}
+
+#[cfg(test)]
+mod tracking_parameter_tests {
+    use super::*;
+    #[test]
+    fn tracking_is_appended_after_all_legacy_host_ids() {
+        let p=ModelFParams::default();let list=p.list();let old=include_str!("../tests/fixtures/parameter-ids-030.txt");
+        assert_eq!(list[..1840].iter().map(|(id,_)|*id).collect::<Vec<_>>(),old.lines().collect::<Vec<_>>());
+        assert_eq!(list.len(), 1888);
+        assert!(list[1840..1876].iter().all(|(_, p)| p.value() == 0.));
+        assert!(list[1876..].iter().all(|(id, _)| id.starts_with("dmini_")));
     }
 }
