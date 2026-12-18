@@ -5,6 +5,7 @@ use keyboard_types::{Key,Modifiers};
 use std::fmt::Write;
 const GRAPH:(f64,f64,f64,f64)=(204.,218.,608.,205.);
 const STEPS:(f64,f64,f64,f64)=(204.,486.,860.,137.);
+const TRACK:(f64,f64,f64,f64)=(952.,238.,112.,44.);
 const WAVES:[&str;8]=["SINE","TRIANGLE","SAW UP","SAW DOWN","SQUARE","PULSE","STAIRS","RANDOM"];
 fn point(x:f64,y:f64)->(f64,f64) {(56.+(x-GRAPH.0)/GRAPH.2*1008.,244.+(y-GRAPH.1)/GRAPH.3*240.)}
 fn map(v:&View<'_>,e:Edits)->Edits {e.into_iter().map(|(id,x)|(v.real_id(&id),x)).collect()}
@@ -40,8 +41,19 @@ fn step(v:&View<'_>,x:f64,y:f64,reset:bool)->Edits {
 }
 pub fn down(p:&ModelFParams,s:&mut State,x:f64,y:f64,right:bool,mods:Modifiers)->(Edits,Command) {
     if x>1000.&&y<174. {return(vec![],Command::Close)}
-    if (180. ..208.).contains(&y) && (204. ..1064.).contains(&x) {s.page=(((x-204.)/(860./6.)) as usize).min(5);s.selected=0;s.drag=None;s.extra_drag=None;s.step_drag=false;return(vec![],Command::None)}
+    if (180. ..208.).contains(&y) && (204. ..1064.).contains(&x) {s.page=(((x-204.)/(860./6.)) as usize).min(5);s.selected=0;s.drag=None;s.extra_drag=None;s.step_drag=false;s.tracking_drag=None;return(vec![],Command::None)}
     let v=View::editing(p,s.page);
+    if panel::in_rect((952.,216.,112.,20.),x,y) {
+        let value=v.get("lfo_track_mode").unwrap().value() as usize;
+        return(activate(p,map(&v,vec![("lfo_track_mode".into(),((value+if right {2}else{1})%3) as f32)])),Command::None)
+    }
+    if panel::in_rect(TRACK,x,y) {
+        let key=((x-TRACK.0)/TRACK.2*127.).clamp(0.,127.);
+        let index=(0..5).min_by(|&a,&b|(modulators::TRACK_NOTES[a]-key).abs().total_cmp(&(modulators::TRACK_NOTES[b]-key).abs())).unwrap();
+        s.tracking_drag=if right {None}else{Some(index)};
+        let value=if right || mods.intersects(Modifiers::CONTROL|Modifiers::ALT) {0.}else{(1.-2.*(y-TRACK.1)/TRACK.3).clamp(-1.,1.) as f32};
+        return(activate(p,map(&v,vec![(format!("lfo_track_{index}"),value)])),Command::None)
+    }
     if panel::in_rect(GRAPH,x,y) {let (x,y)=point(x,y);let (e,c)=s.down(&v,x,y,right,mods);return(activate(p,map(&v,e)),c)}
     if panel::in_rect(STEPS,x,y) {s.step_drag=!right;return(activate(p,step(&v,x,y,mods.contains(Modifiers::CONTROL))),Command::None)}
     if (144. ..170.).contains(&y) {
@@ -59,7 +71,7 @@ pub fn down(p:&ModelFParams,s:&mut State,x:f64,y:f64,right:bool,mods:Modifiers)-
         if (388. ..518.).contains(&x) {let id=format!("mseg_n{}_depth",s.selected);s.extra_drag=Some((id.clone(),y,v.get(&id).unwrap().unmodulated_normalized_value()));return(vec![],Command::None)}
         if (536. ..640.).contains(&x) {if mods.intersects(Modifiers::CONTROL|Modifiers::ALT) {return(activate(p,map(&v,vec![("mseg_curve".into(),0.)])),Command::None)}s.extra_drag=Some(("mseg_curve".into(),y,v.mseg_curve.unmodulated_normalized_value()));return(vec![],Command::None)}
     }
-    if (216. ..286.).contains(&y) && (838. ..1064.).contains(&x) {let par=v.get("lfo_wave").unwrap();return(activate(p,map(&v,vec![("lfo_wave".into(),(par.value()+if right {7.}else{1.})%8.)])),Command::None)}
+    if (216. ..286.).contains(&y) && (838. ..944.).contains(&x) {let par=v.get("lfo_wave").unwrap();return(activate(p,map(&v,vec![("lfo_wave".into(),(par.value()+if right {7.}else{1.})%8.)])),Command::None)}
     if (638. ..658.).contains(&y) {
         if (204. ..440.).contains(&x) {let par=v.get("step_retrigger").unwrap();return(activate(p,map(&v,vec![("step_retrigger".into(),1.-par.value())])),Command::None)}
         if (460. ..650.).contains(&x) {let par=v.get("step_snap").unwrap();return(activate(p,map(&v,vec![("step_snap".into(),(par.value()+1.)%4.)])),Command::None)}
@@ -76,6 +88,10 @@ pub fn down(p:&ModelFParams,s:&mut State,x:f64,y:f64,right:bool,mods:Modifiers)-
 }
 pub fn motion(p:&ModelFParams,s:&mut State,x:f64,y:f64,mods:Modifiers)->Edits {
     let v=View::editing(p,s.page);
+    if let Some(index)=s.tracking_drag {
+        let value=if mods.intersects(Modifiers::CONTROL|Modifiers::ALT) {0.}else{(1.-2.*(y-TRACK.1)/TRACK.3).clamp(-1.,1.) as f32};
+        return activate(p,map(&v,vec![(format!("lfo_track_{index}"),value)]))
+    }
     if s.step_drag {return activate(p,step(&v,x,y,mods.contains(Modifiers::CONTROL)))}
     if let Some((id,start,base))=&s.extra_drag {let param=v.get(id).unwrap();let n=base+((start-y)*if mods.contains(Modifiers::SHIFT){0.0005}else{0.005}) as f32;return activate(p,map(&v,vec![(id.clone(),param.preview_plain(n.clamp(0.,1.)))]))}
     let (x,y)=point(x,y);activate(p,map(&v,s.motion(&v,x,y,mods)))
@@ -134,9 +150,20 @@ pub fn draw(out:&mut String,p:&ModelFParams,s:&State) {
     row(out,204.,459.,166.,"Node",mseg::WAVES[v.get(&format!("mseg_n{}_wave",s.selected)).unwrap().value() as usize]);
     row(out,388.,459.,130.,"Node depth",&format!("{:.0}%",v.get(&format!("mseg_n{}_depth",s.selected)).unwrap().value()*100.));
     row(out,536.,459.,104.,"Curve",&format!("{:.2}",v.mseg_curve.value()));
-    let wave=v.get("lfo_wave").unwrap().value() as usize;let mut path=String::new();for i in 0..=220 {let t=i as f64/220.;let value=modulators::oscillator(wave,t+f64::from(v.get("lfo_phase").unwrap().value()));let _=write!(path,"{} {:.1} {:.1} ",if i==0 {"M"}else{"L"},840.+t*220.,250.-value*30.);}
-    let _=write!(out,r##"<rect x="838" y="216" width="226" height="70" fill="#151b1e" stroke="#41494b"/><path d="{path}" stroke="#a8c2c9" fill="none"/>"##);
-    panel::text(out,846.,228.,9,"#ed6c46","LFO","start");panel::text(out,1058.,280.,9,"#899598",WAVES[wave],"end");
+    let wave=v.get("lfo_wave").unwrap().value() as usize;let mut path=String::new();for i in 0..=220 {let t=i as f64/220.;let value=modulators::oscillator(wave,t+f64::from(v.get("lfo_phase").unwrap().value()));let _=write!(path,"{} {:.1} {:.1} ",if i==0 {"M"}else{"L"},840.+t*100.,250.-value*30.);}
+    let _=write!(out,r##"<rect x="838" y="216" width="106" height="70" fill="#151b1e" stroke="#41494b"/><path d="{path}" stroke="#a8c2c9" fill="none"/>"##);
+    panel::text(out,846.,228.,9,"#ed6c46","LFO","start");panel::text(out,938.,280.,8,"#899598",WAVES[wave],"end");
+    let mode=v.get("lfo_track_mode").unwrap().value() as usize;
+    panel::text(out,1008.,228.,9,if mode==0 {"#899598"}else{"#ed6c46"},["KEY: OFF","KEY: RATE","KEY: DEPTH"][mode],"middle");
+    let (tx,ty,tw,th)=TRACK;
+    let _=write!(out,r##"<rect x="{tx}" y="{ty}" width="{tw}" height="{th}" fill="#151b1e" stroke="#41494b"/><path d="M{tx} {}h{tw}" stroke="#41494b"/>"##,ty+th/2.);
+    let mut track_path=String::new();
+    for (i,note) in modulators::TRACK_NOTES.iter().enumerate() {
+        let x=tx+note/127.*tw;let value=f64::from(v.get(&format!("lfo_track_{i}")).unwrap().value());let y=ty+(1.-value)*th/2.;
+        let _=write!(track_path,"{} {x:.2} {y:.2} ",if i==0 {"M"}else{"L"});
+        let _=write!(out,r##"<circle cx="{x}" cy="{y}" r="2.5" fill="#1b2123" stroke="#ed6c46"/>"##);
+    }
+    let _=write!(out,r##"<path d="{track_path}" fill="none" stroke="{}" stroke-width="1.5"/>"##,if mode==0 {"#667174"}else{"#ed6c46"});
     let n=v.get("step_count").unwrap().value() as usize;let (x,y,w,h)=STEPS;let _=write!(out,r##"<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#151b1e" stroke="#41494b"/>"##);
     for i in 0..n {let val=f64::from(v.get(&format!("step_{i}")).unwrap().value());let a=x+i as f64*w/n as f64;let height=val*h;let _=write!(out,r##"<rect x="{a}" y="{}" width="{}" height="{height}" fill="#667881" stroke="#293338"/>"##,y+h-height,w/n as f64);}
     row(out,204.,652.,236.,"Step → EG",if v.get("step_retrigger").unwrap().value()>0.5 {"ON"}else{"OFF"});
@@ -238,5 +265,46 @@ mod tests {
         let e=activate(&p,vec![("mod_cutoff_step_status".into(),1.)]);apply(&p,&ctx,e);
         for page in [0,1] {let view=View::bank(&p,page);assert_eq!(view.mseg_enable.value(),1.);assert!((view.mseg_amount.value()-0.6).abs()<0.001);assert!((view.mseg_p0_y.value()-0.8).abs()<0.001);}
         assert_eq!(View::bank(&p,2).get("step_status").unwrap().value(),1.);
+    }
+}
+
+#[cfg(test)]
+mod tracking_ui_tests {
+    use super::*;use std::sync::Arc;use nih_plug::context::process::TestProcessContext;
+    #[test]
+    fn six_tracking_graphs_edit_independently_and_do_not_enable_lfos() {
+        let p=Arc::new(ModelFParams::default());let ctx=TestProcessContext::<crate::ModelF>::new(p.clone() as Arc<dyn Params>,48000.,ProcessMode::Offline);
+        for page in 0..6 {let mut s=State::default();s.page=page;
+            let(e,_)=down(&p,&mut s,1000.,225.,false,Modifiers::empty());
+            for(id,value) in e {let par=p.get(&id).unwrap();assert!(ctx.automate(par.as_ptr(),par.preview_normalized(value)));}
+            let(e,_)=down(&p,&mut s,TRACK.0+TRACK.2,TRACK.1,false,Modifiers::empty());
+            for(id,value) in e {let par=p.get(&id).unwrap();assert!(ctx.automate(par.as_ptr(),par.preview_normalized(value)));}
+            for other in 0..6 {let v=View::bank(&p,other);assert_eq!(v.get("lfo_status").unwrap().value(),0.);assert_eq!(v.get("lfo_track_mode").unwrap().value(),if other<=page {1.}else{0.});}
+            let v=View::bank(&p,page);assert_eq!(v.get("lfo_track_4").unwrap().value(),1.);
+            let(e,_)=down(&p,&mut s,TRACK.0+TRACK.2,TRACK.1,true,Modifiers::empty());
+            for(id,value) in e {let par=p.get(&id).unwrap();assert!(ctx.automate(par.as_ptr(),par.preview_normalized(value)));}
+            assert_eq!(v.get("lfo_track_4").unwrap().value(),0.);assert!(s.tracking_drag.is_none());
+        }
+    }
+}
+
+#[cfg(test)]
+mod tracking_capture_regression {
+    use super::*;
+    use std::sync::Arc;
+    use nih_plug::context::process::TestProcessContext;
+    #[test]
+    fn tracking_pointer_motion_stays_routed_with_no_envelope_or_step_drag() {
+        let p=Arc::new(ModelFParams::default());let ctx=TestProcessContext::<crate::ModelF>::new(p.clone() as Arc<dyn Params>,48000.,ProcessMode::Offline);
+        let mut s=State::default();
+        let (edits,_)=down(&p,&mut s,1060.,260.,false,Modifiers::empty());
+        for(id,v) in edits {let par=p.get(&id).unwrap();assert!(ctx.automate(par.as_ptr(),par.preview_normalized(v)));}
+        assert!(s.drag.is_none() && s.extra_drag.is_none() && !s.step_drag);
+        assert!(s.pointer_dragging(),"native dispatcher must retain a tracking-only drag");
+        let edits=motion(&p,&mut s,1060.,240.,Modifiers::empty());
+        for(id,v) in edits {let par=p.get(&id).unwrap();assert!(ctx.automate(par.as_ptr(),par.preview_normalized(v)));}
+        assert!(p.get("mod_pitch_lfo_track_4").unwrap().value()>0.9);
+        assert_eq!(p.get("mod_pitch_lfo_status").unwrap().value(),0.);
+        s.tracking_drag=None;assert!(!s.pointer_dragging());
     }
 }

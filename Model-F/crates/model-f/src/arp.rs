@@ -9,7 +9,7 @@ pub const DIVISION_NAMES: [&str; 6] = ["1/4", "1/8", "1/8T", "1/16", "1/16T", "1
 
 #[derive(Debug)]
 pub struct Arp {
-    physical: [u16; 128],
+    physical: [u32; 128],
     held: [bool; 128],
     enabled: bool,
     latch: bool,
@@ -53,7 +53,7 @@ impl Arp {
         host_tempo: Option<f64>,
         mut emit: impl FnMut(Event),
     ) {
-        let enabled = p.arp_on.value() > 0.5;
+        let enabled = !p.dmini() && p.arp_on.value() > 0.5;
         let latch = p.arp_latch.value() > 0.5;
         if self.latch && !latch {
             for n in 0..128 {
@@ -103,7 +103,7 @@ impl Arp {
             return;
         }
         let n = key as usize;
-        let bit = 1u16 << channel.min(15);
+        let bit = 1u32 << channel.min(crate::dmini_sequence::FREESTYLE_CHANNEL);
         let was = self.physical[n] != 0;
         let empty = self.physical.iter().all(|&m| m == 0);
         if on {

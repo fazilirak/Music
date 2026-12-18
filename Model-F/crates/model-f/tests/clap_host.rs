@@ -462,7 +462,8 @@ fn clap_automation_and_full_session_roundtrip() {
     ]);
     let saved = a.save();
     let json = json_of(&saved);
-    assert_eq!(json["params"].as_object().unwrap().len(), 1840);
+    assert_eq!(json["params"].as_object().unwrap().len(), 1888);
+    assert_eq!(json["params"]["dmini_enabled"]["f32"], 1.0);
     let b = Instance::new();
     assert!(b.load(&saved));
     for id in [
@@ -502,7 +503,7 @@ fn clap_automation_and_full_session_roundtrip() {
 // Eşzamanlılık sınırı: bu kilidin hangi thread’de alındığını kontrol edin; audio callback’e yeni bekleyen kilit taşımayın.
 fn clap_supersaw_midi_is_sample_timed_and_can_be_silenced() {
     let p = Instance::new();
-    p.process(&[In::Param(0, "mode", 1.0 / 6.0), In::Note(96, 60, true)]);
+    p.process(&[In::Param(0, "dmini_enabled", 0.0), In::Param(0, "mode", 1.0 / 6.0), In::Note(96, 60, true)]);
     assert!(p.audio.lock().unwrap()[..96].iter().all(|v| v.abs() < 1e-6));
     let mut peak = 0f32;
     for _ in 0..40 {
@@ -517,6 +518,34 @@ fn clap_supersaw_midi_is_sample_timed_and_can_be_silenced() {
         p.process(&[]);
     }
     assert!(p.audio.lock().unwrap().iter().all(|v| v.abs() < 1e-6));
+}
+
+#[test]
+fn dmini_plays_paraphonic_midi_and_restores_its_state() {
+    let plugin = Instance::new();
+    plugin.process(&[
+        In::Param(0, "dmini_mode", 0.0),
+        In::Param(0, "dmini_wave", 0.2),
+        In::Note(96, 48, true),
+        In::Note(96, 55, true),
+        In::Note(96, 60, true),
+    ]);
+    assert!(plugin.audio.lock().unwrap()[..96].iter().all(|sample| sample.abs() < 1e-6));
+    let mut peak = 0.0f32;
+    for _ in 0..16 {
+        plugin.process(&[]);
+        for sample in plugin.audio.lock().unwrap().iter() {
+            assert!(sample.is_finite());
+            peak = peak.max(sample.abs());
+        }
+    }
+    assert!(peak > 0.001);
+    let state = plugin.save();
+    let restored = Instance::new();
+    assert!(restored.load(&state));
+    assert_eq!(restored.value("dmini_enabled"), 1.0);
+    assert_eq!(restored.value("dmini_mode"), 0.0);
+    assert!((restored.value("dmini_wave") - 0.2).abs() < 0.001);
 }
 
 #[test]
@@ -576,4 +605,19 @@ fn legacy_six_target_sessions_migrate_to_the_three_targets() {
         assert!(p.load(&bytes));
         assert_eq!(p.value("mseg_target"), new, "old target {old}");
     }
+}
+
+#[test]
+fn keyboard_tracking_automates_roundtrips_and_old_states_clear_all_six_curves() {
+    let a=Instance::new();let b=Instance::new();
+    for target in ["pitch","pitch2","cutoff","resonance","pan","amp"] {
+        let mode=format!("mod_{target}_lfo_track_mode");let node=format!("mod_{target}_lfo_track_4");
+        a.process(&[In::Param(17,Box::leak(mode.clone().into_boxed_str()),1.0),In::Param(93,Box::leak(node.clone().into_boxed_str()),0.85),In::Note(110,84,true)]);
+        assert!(b.load(&a.save()));assert_eq!(a.value(&mode),b.value(&mode));assert!((b.value(&node)-0.85).abs()<0.002);
+    }
+    let mut old=json_of(&a.save());old["version"]=serde_json::json!("0.3.0");
+    old["params"].as_object_mut().unwrap().retain(|id,_|!id.contains("_lfo_track_"));
+    let payload=serde_json::to_vec(&old).unwrap();let mut bytes=(payload.len() as u64).to_le_bytes().to_vec();bytes.extend(payload);
+    assert!(a.load(&bytes));
+    for target in ["pitch","pitch2","cutoff","resonance","pan","amp"] {for suffix in ["mode","0","1","2","3","4"] {assert_eq!(a.value(&format!("mod_{target}_lfo_track_{suffix}")),if suffix=="mode" {0.}else{0.5});}}
 }

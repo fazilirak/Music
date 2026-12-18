@@ -54,6 +54,7 @@ pub enum Waveform {
     Triangle,
     SharkTooth,
     ReverseSawtooth,
+    Ramp,
     Sawtooth,
     Square,
     WideRectangle,
@@ -386,6 +387,7 @@ pub(crate) fn waveform_source(w: Waveform, o: &VcoOut, rev: Option<&RevSawOut>) 
     match (w, rev) {
         (Waveform::Triangle, _) => tri,
         (Waveform::Sawtooth, _) => saw,
+        (Waveform::Ramp, _) => (-saw.0, saw.1),
         (Waveform::SharkTooth | Waveform::ReverseSawtooth, Some(r)) => (r.rev, r.r_rev),
         (Waveform::SharkTooth | Waveform::ReverseSawtooth, None) => {
             let (ga, gb) = (1.0 / (saw.1 + 47e3), 1.0 / (tri.1 + 10e3));
@@ -529,6 +531,7 @@ pub struct Jacks {
     pub loudness: Option<f64>,
     pub s_trig: bool,
     pub detune: [f64; 3],
+    pub oscillator_gates: Option<[bool; 3]>,
     pub cutoff: f64,
     pub resonance: f64,
 }
@@ -1139,6 +1142,11 @@ impl Voice {
     // Gövdedeki başlıca çağrılar: self.keys.step → self.audio.pre.warm.gate → self.kbd.tick → self.ctl.tick. Ayrıntı/sıra için aşağıdaki çağrı yerlerini izleyin.
     fn tick_at(&mut self, j: &Jacks) -> f64 {
         let mut p = self.panel;
+        if let Some(gates) = j.oscillator_gates {
+            for (osc, gate) in p.osc.iter_mut().zip(gates) {
+                osc.on &= gate;
+            }
+        }
         p.emphasis=(p.emphasis+j.resonance).clamp(0.,1.);
         let mut c = self.keys.step();
         c.s_trig = j.s_trig;

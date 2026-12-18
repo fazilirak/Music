@@ -82,7 +82,7 @@ impl Preset {
         }
         let p = ModelFParams::default();
         if p.list().iter().any(|(id, _)| {
-            (!id.starts_with("mod_") || *id=="mod_depth") && !id.starts_with("preamp_") && !self.values.contains_key(*id)
+            (!id.starts_with("mod_") || *id=="mod_depth") && !id.starts_with("preamp_") && !id.starts_with("dmini_") && !self.values.contains_key(*id)
                 && !matches!(*id,"global_tuning" | "character" | "character_shape" | "output_voicing")
                 && !(*id == "overload" && matches!(self.values.len() - usize::from(self.values.contains_key("output_voicing")), 27 | 160 | 161 | 172))
                 && !(id.starts_with("mseg_") && self.values.len() - usize::from(self.values.contains_key("output_voicing")) == 27)
@@ -112,10 +112,11 @@ impl Preset {
             return self.clone().upgrade()?.apply(p, setter);
         }
         self.validate()?;
+        let migrated = self.migrated_controls(p);
         for (id, param) in p.list() {
             // Global Tuning DAW oturumuna aittir; ses/preset yüklemesi akordu değiştirmez.
             if id=="global_tuning" {continue;}
-            let value=self.values.get(id).copied().unwrap_or_else(||if matches!(id,"output_voicing"|"preamp_path") {0.0}else{param.default_plain_value()});
+            let value = self.value_for(id, param, migrated.as_ref());
             if param.unmodulated_plain_value()==value {continue;}
             setter.begin_set_parameter(param);
             setter.set_parameter(param,value);
@@ -135,12 +136,28 @@ impl Preset {
                 .upgrade()
                 .map_or(true, |preset| preset.differs(p));
         }
+        let migrated = self.migrated_controls(p);
         p.list().iter().filter(|(id,_)| *id!="global_tuning").any(|(id, param)| {
-            self.values.get(*id).map_or(
-                ((if *id=="preamp_path" {0.0}else{param.default_plain_value()}) - param.unmodulated_plain_value()).abs() > 0.011,
-                |v| (*v - param.unmodulated_plain_value()).abs() > 0.011,
-            )
+            (self.value_for(id, param, migrated.as_ref()) - param.unmodulated_plain_value()).abs() > 0.011
         })
+    }
+
+    fn migrated_controls(&self, params: &ModelFParams) -> Option<[(&'static str, f32); 5]> {
+        (params.dmini() && self.values.get("dmini_enabled").copied().unwrap_or(0.0) < 0.5)
+            .then(|| crate::dmini::migrate_legacy(|id| self.values.get(id).copied()))
+    }
+
+    fn value_for(&self, id: &str, param: &FloatParam, migrated: Option<&[(&str, f32); 5]>) -> f32 {
+        migrated.and_then(|controls| controls.iter().find(|(key, _)| *key == id).map(|(_, value)| *value))
+            .or_else(|| self.values.get(id).copied())
+            .unwrap_or_else(|| missing_value(id, param))
+    }
+}
+
+fn missing_value(id: &str, param: &FloatParam) -> f32 {
+    match id {
+        "output_voicing" | "preamp_path" | "dmini_enabled" => 0.0,
+        _ => param.default_plain_value(),
     }
 }
 // factory alt adımı: Preset sürüm geçişi, doğrulama, capture/apply, fabrika/kullanıcı dosyaları ve arama akışıdır.
@@ -148,7 +165,11 @@ pub fn factory() -> Vec<Preset> {
     // Yeni fabrika seçimi Full kullanır; eski DAW state filtre_state ile Legacy kalır.
     let mut bank:Vec<Preset> = serde_json::from_str(include_str!("../sounds/factory.json"))
         .expect("validated built-in Model F bank");
-    for preset in &mut bank {preset.values.insert("output_voicing".into(),1.0);preset.values.insert("preamp_path".into(),1.0);}
+    // 0.3.1: measured headroom trims are after the colour stage; saved sessions are untouched.
+    let trims:BTreeMap<String,f32>=serde_json::from_str(include_str!("../sounds/factory-trim-031.json")).expect("validated factory headroom trims");
+    for preset in &mut bank {preset.values.insert("output_voicing".into(),1.0);preset.values.insert("preamp_path".into(),1.0);
+        preset.values.insert("preamp_trim".into(),trims[&preset.name]);
+    }
     bank
 }
 // directory alt adımı: Preset sürüm geçişi, doğrulama, capture/apply, fabrika/kullanıcı dosyaları ve arama akışıdır.
@@ -432,6 +453,21 @@ mod tests {
                 }
             );
             p.validate().unwrap();
+        }
+    }
+}
+
+#[cfg(test)]
+mod factory_headroom_tests {
+    use super::*;
+    #[test]
+    fn factory_calibration_changes_final_trim_only_and_preserves_original_bank() {
+        let original:Vec<Preset>=serde_json::from_str(include_str!("../sounds/factory.json")).unwrap();
+        let bank=factory();assert_eq!(original.len(),160);assert_eq!(bank.len(),160);
+        for (old,new) in original.iter().zip(&bank) {
+            assert_eq!(old.name,new.name);assert_eq!(old.description,new.description);
+            for (id,value) in &old.values {if !matches!(id.as_str(),"output_voicing"|"preamp_path") {assert_eq!(new.values[id],*value,"{} / {id}",old.name);}}
+            assert!((-60. ..=0.).contains(&new.values["preamp_trim"]));new.validate().unwrap();
         }
     }
 }

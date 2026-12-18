@@ -80,6 +80,7 @@ const ENTROPY_KNOBS: usize = 6;
 /// VOICES, ENTROPY and SPREAD (0..1).
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Controls {
+    pub dmini: Option<crate::dmini::Config>,
     pub mseg: crate::mseg::Config,
     pub modulators: crate::modulators::Config,
     pub ring: bool,
@@ -117,6 +118,7 @@ impl Default for Controls {
     // Eşzamanlılık sınırı: bu kilidin hangi thread’de alındığını kontrol edin; audio callback’e yeni bekleyen kilit taşımayın.
     fn default() -> Self {
         Controls {
+            dmini: None,
             mseg: crate::mseg::Config::default(),
             modulators: Default::default(),
             ring: false,
@@ -325,6 +327,8 @@ impl Slot {
 pub struct Playing {
     envelope: crate::mseg::Envelope,
     modulators: crate::modulators::Runtime,
+    dmini: Option<crate::dmini::Config>,
+    dmini_lfo: crate::dmini::Lfo,
     voice: Voice,
     character: Character,
     key: PolyKey,
@@ -349,6 +353,7 @@ impl Playing {
     // play alt adımı: Nota/voice, MIDI, çalışma kipleri, arpej, MSEG, filtre ve ses render akışını koordine eder.
     // Gövdedeki başlıca çağrılar: ext.iter → enumerate → take → self.key.step. Ayrıntı/sıra için aşağıdaki çağrı yerlerini izleyin.
     pub fn play(&mut self, n: usize, ext: &[f64; CHUNK], rate: f64, m: &Mix) {
+        self.modulators.set_key(i32::from(self.note));
         let mut peak = 0.0f64;
         let (gl, gr) = self.character.gains(m.spread);
         for (k, &x) in ext.iter().enumerate().take(n) {
@@ -362,8 +367,15 @@ impl Playing {
                 (self.out[0][k], self.out[1][k]) = (0.0, 0.0);
                 continue;
             }
+            let previous_note = self.key.down;
             self.key.step(gate, i32::from(self.note), &mut self.voice);
             let mut j = jacks(&mut self.character, x, rate, m);
+            if let Some(config) = self.dmini {
+                if self.key.down.is_some() && self.key.down != previous_note {
+                    self.dmini_lfo.note_on(Some(config));
+                }
+                self.dmini_lfo.tick(config, rate, &mut j);
+            }
             let envelope_gain = self.envelope.route(self.key.down.is_some(), &mut j);
             let modulation=self.modulators.tick(self.key.down.is_some(),&mut j);
             let (ml,mr)=crate::modulators::pan(modulation.pan);
@@ -493,6 +505,7 @@ pub struct Engine {
     output_blend_step: f64,
     /// Keys held (MIDI numbers), played on by voices built for a new rate (POLY off).
     held: [bool; 128],
+    para_offsets: [Option<f64>; 3],
     /// POLY's notes taken so far (each voice's age).
     counter: u64,
     bend: f32,
@@ -562,6 +575,7 @@ impl Engine {
             output_blend: 0.0, output_blend_step: 1.0,
             controls,
             held: [false; 128],
+            para_offsets: [Some(0.0), None, None],
             counter: 0,
             bend: 0.0,
             modulation: 0.0,
@@ -646,6 +660,8 @@ impl Engine {
                     play: Arc::new(Mutex::new(Playing {
                         envelope: crate::mseg::Envelope::default(),
                         modulators: Default::default(),
+                        dmini: None,
+                        dmini_lfo: Default::default(),
                         voice,
                         character: Character::new(voice_seed(seed, k), k, 3, ENTROPY_KNOBS),
                         key: PolyKey::new(voice_rate),
@@ -806,7 +822,12 @@ impl Engine {
                     s.gate = false;
                 }
             }
+            let enter_paraphony = c.dmini.is_some_and(|config| config.paraphonic)
+                && !self.controls.dmini.is_some_and(|config| config.paraphonic);
             self.controls = *c;
+            if enter_paraphony {
+                self.allocate_paraphonic();
+            }
             self.output_preamp.configure(c.preamp);
             self.gain = output_gain(c.volume, c.main_output)
                 * if c.lock { lock_trim(&c.panel) } else { 1.0 };
@@ -818,8 +839,17 @@ impl Engine {
     /// is free, if a worker late from an earlier run holds it).
     // one_note alt adımı: Nota/voice, MIDI, çalışma kipleri, arpej, MSEG, filtre ve ses render akışını koordine eder.
     fn one_note(&mut self, key: i32, on: bool) {
+        let tracking_key=self.held.iter().position(|&h|h).map(|n|n as i32);
+        let dmini = self.controls.dmini;
         let s = &mut self.slots[0];
-        if with_voice(s, |p| {p.voice.note(key, on);if on {p.modulators.note_on();}}).is_none() && s.pending < s.notes.len() {
+        if with_voice(s, |p| {
+            p.voice.note(key, on);
+            if let Some(note) = tracking_key { p.modulators.set_key(note); }
+            if on {
+                p.modulators.note_on();
+                p.dmini_lfo.note_on(dmini);
+            }
+        }).is_none() && s.pending < s.notes.len() {
             s.notes[s.pending] = (key, on);
             s.pending += 1;
         }
@@ -834,6 +864,9 @@ impl Engine {
                     return;
                 };
                 *h = on;
+                if self.controls.dmini.is_some_and(|config| config.paraphonic) {
+                    self.allocate_paraphonic();
+                }
                 if self.slots.is_empty() {
                     return;
                 }
@@ -864,6 +897,18 @@ impl Engine {
             Event::AllNotesOff => self.release_all(),
             Event::AllSoundOff => self.all_sound_off(),
         }
+    }
+
+    fn allocate_paraphonic(&mut self) {
+        let mut held = self.held.iter().enumerate().filter_map(|(key, &on)| on.then_some(key));
+        // During release the shared envelope keeps the last chord's pitches.
+        if let Some(root) = held.next() {
+            self.para_offsets = [Some(0.0), held.next().map(|key| (key - root) as f64 * 100.0), held.next().map(|key| (key - root) as f64 * 100.0)];
+        }
+    }
+
+    fn para_offsets(&self) -> Option<[Option<f64>; 3]> {
+        self.controls.dmini.filter(|config| config.paraphonic).map(|_| self.para_offsets)
     }
 
     /// All Sound Off (decisions.md R18): every key released and the output faded out over
@@ -947,6 +992,7 @@ impl Engine {
         p.voice.set_seed(voice_seed(self.seed, k));
         p.key.rest();
         p.envelope.reset(); p.modulators.reset();
+        p.dmini_lfo = Default::default();
         (p.broken, p.drop) = (false, false);
         let s = &mut self.slots[k];
         (s.lift, s.pending, s.shown) = (false, 0, false);
@@ -1095,10 +1141,12 @@ impl Engine {
             self.bring_up(0, &mut p);
             let rate = self.voice_rate(); let mix = self.mix();
             let gate = self.held.iter().any(|&h| h);
+            let para = self.para_offsets();
             let (gl, gr) = p.character.gains(mix.spread);
             for i in 0..len {
                 if p.broken { left[i]=0.0; right[i]=0.0; continue; }
                 let mut j = jacks(&mut p.character, f64::from(at(i)), rate, &mix);
+                dmini_mono_jacks(&mut p, para, rate, &mut j);
                 let envelope_gain = p.envelope.route(gate, &mut j);
                 let modulation=p.modulators.tick(gate,&mut j);
                 let (ml,mr)=crate::modulators::pan(modulation.pan);
@@ -1236,9 +1284,13 @@ impl Engine {
         }
         for &(key, on) in &s.notes[..s.pending] {
             p.voice.note(key, on);
-            if on {p.modulators.note_on();}
+            if on {
+                p.modulators.note_on();
+                p.dmini_lfo.note_on(self.controls.dmini);
+            }
         }
         s.pending = 0;
+        if !self.controls.poly {if let Some(note)=self.held.iter().position(|&h|h) {p.modulators.set_key(note as i32);}}
         if p.panel_gen != self.panel_gen {
             self.voice_panel(p, &self.panel());
         }
@@ -1331,6 +1383,7 @@ impl Engine {
                 return (0.0, 0.0);
             }
             let mut j = jacks(&mut p.character, ext, rate, &mix);
+            dmini_mono_jacks(&mut p, self.para_offsets(), rate, &mut j);
             let envelope_gain = p.envelope.route(self.held.iter().any(|&h| h), &mut j);
             let modulation=p.modulators.tick(self.held.iter().any(|&h|h),&mut j);
             let (ml,mr)=crate::modulators::pan(modulation.pan);
@@ -1467,12 +1520,25 @@ impl Engine {
         v.voice.sync = self.controls.sync;
         v.voice.fm = self.controls.fm;
         v.voice.supersaw = self.controls.supersaw;
+        v.dmini = self.controls.dmini;
         v.voice.pitch_offsets = [
             self.controls.transpose * 100.0+self.controls.global_cents,
             (self.controls.transpose + self.controls.interval) * 100.0+self.controls.global_cents,
-            0.0,
+            v.dmini.map_or(0.0, |config| config.third_cents + self.controls.global_cents),
         ];
         v.panel_gen = self.panel_gen;
+    }
+}
+
+fn dmini_mono_jacks(voice: &mut Playing, para: Option<[Option<f64>; 3]>, rate: f64, jacks: &mut Jacks) {
+    if let Some(config) = voice.dmini {
+        voice.dmini_lfo.tick(config, rate, jacks);
+    }
+    if let Some(offsets) = para {
+        jacks.oscillator_gates = Some(offsets.map(|offset| offset.is_some()));
+        for (cents, offset) in jacks.detune.iter_mut().zip(offsets) {
+            *cents += offset.unwrap_or(0.0);
+        }
     }
 }
 
@@ -2221,6 +2287,23 @@ mod tests {
                 format!("{:?}", y.character),
                 "voice {k}"
             );
+        }
+    }
+}
+
+#[cfg(test)]
+mod key_tracking_routing_tests {
+    use super::*;
+    #[test]
+    fn mono_low_note_priority_and_poly_individual_keys_reach_tracking() {
+        for poly in [false,true] {
+            let mut c=Controls {poly,..Default::default()};c.modulators.enabled=true;
+            let d=&mut c.modulators.targets[0];d.lfo_status=1;d.lfo_tracking=crate::modulators::Tracking {mode:1,nodes:[-1.,-0.5,0.,0.5,1.]};
+            let mut e=Engine::new();e.set(&c);e.prepare(48000.,42);
+            for key in [84,36] {e.event(Event::Note {key,on:true});}
+            let(mut l,mut r)=([0.;128],[0.;128]);e.render(&[],&mut l,&mut r);
+            if poly {for slot in e.slots.iter().filter(|s|s.gate) {let p=slot.play.lock().unwrap();assert_eq!(p.modulators.tracking_key(),p.note);}}
+            else {assert_eq!(e.slots[0].play.lock().unwrap().modulators.tracking_key(),36);e.event(Event::Note {key:36,on:false});e.render(&[],&mut l,&mut r);assert_eq!(e.slots[0].play.lock().unwrap().modulators.tracking_key(),84);}
         }
     }
 }

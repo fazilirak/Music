@@ -64,6 +64,11 @@ fn new_modes_do_not_allocate_or_free_on_the_audio_thread() {
     finite &= left.iter().chain(&right).all(|x| x.is_finite());
     engine.event(Event::AllSoundOff);
     for block in 0..240 {
+        c.modulators.enabled=true;
+        for (i,d) in c.modulators.targets.iter_mut().enumerate() {
+            d.lfo_status=1;d.lfo_depth=0.05;d.lfo_tracking.mode=1+(block%2) as usize;
+            d.lfo_tracking.nodes=[-0.4,-0.2,0.,0.2,0.4+(i as f64)*0.02];
+        }
         c.preamp.mic=block%2==0;c.preamp.enabled=block%3!=0;c.preamp.trim_db=-6.+(block%12) as f64;
         c.panel.character=(block%6) as u8;
         c.panel.character_shape=(block%100) as f64/100.0;
