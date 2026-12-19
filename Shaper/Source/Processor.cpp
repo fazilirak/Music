@@ -142,6 +142,8 @@ ShaperProcessor::ShaperProcessor()
     modules[8]=std::make_unique<MultibandProcessor>([]{return new UtilityEffect(false);},8);
     // Bir FX modülünde tek plugin: bant başına dört instance oluşturulmaz.
     modules[9]=std::make_unique<UtilityEffect>(true);
+    // The FX module keeps its target, pin and loaded plugin outside the parameters; tell the host so the project shows as changed.
+    if(auto* fx=dynamic_cast<UtilityEffect*>(modules[9].get()))fx->onStateChanged=[this]{updateHostDisplay(juce::AudioProcessor::ChangeDetails().withNonParameterStateChanged(true));};
     modules[10]=std::make_unique<MultibandProcessor>([]{return new DelayEffect();},10);
     pitchPosition = state.getRawParameterValue("pitch_position");
     for (int e = 0; e < effectCount; ++e)

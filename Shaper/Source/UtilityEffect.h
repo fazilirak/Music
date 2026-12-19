@@ -25,6 +25,8 @@ public:
     void closePluginEditor();
     void editorClosed(){if(!pinned)closePluginEditor();} // a pinned plugin window outlives the Jellybone editor
     void setPluginWindowPinned(bool);
+    std::function<void()> onStateChanged; // set by the rack: marks the host project as changed (state that is not a parameter)
+    void stateChanged(){if(onStateChanged)onStateChanged();}
     bool pluginWindowPinned() const{return pinned;}
     void prepareToPlay(double,int) override;
     void releaseResources() override;
@@ -57,7 +59,7 @@ private:
     juce::String status{"No VST3 loaded"};
     juce::String modId;                          // saved with the session; guarded by pluginLock
     juce::AudioProcessorParameter* modParam=nullptr; // owned by plugin; guarded by pluginLock
-    bool pinned=false;                           // hosted plugin window stays on top and open; UI thread only
+    std::atomic<bool> pinned{false};             // hosted plugin window stays on top and open; saved with the session
     float modSent=-1.f;                          // last value sent from the audio thread
     juce::AudioBuffer<float> cv,wet,delay,curveDelay;
     juce::MidiBuffer events;

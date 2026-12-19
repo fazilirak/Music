@@ -58,7 +58,8 @@ class UtilityEditor final : public juce::AudioProcessorEditor, public RackEditor
     std::unique_ptr<juce::AudioProcessorEditor> curveEditor;
     struct Settings : juce::Component {void paint(juce::Graphics& g) override {g.fillAll(juce::Colour(0xff1c2027));}} settings;
     std::unique_ptr<shaperui::RackKnob> low,high;
-    juce::TextButton load{"Load VST3"},edit{"Edit plugin"},pin{"Keep plugin window on top"};
+    juce::TextButton load{"Load VST3"},edit{"Edit plugin"};
+    juce::ToggleButton pin{"Keep plugin window on top"};
     juce::Label info,fxTitle,mixLegend,targetLabel;
     std::unique_ptr<shaperui::RackKnob> modLow,modHigh;
     juce::ComboBox target;
@@ -95,7 +96,7 @@ public:
             sidebar.addAndMakeVisible(info);sidebar.addAndMakeVisible(fxTitle);
             fxTitle.setText("FX / VST3 EFFECT",juce::dontSendNotification);
             // Fazıl Irak · 03.11.2026: tüm etkin kontroller rack kartının pembe rengini izler.
-            for(auto* button:{&load,&edit,&pin}) {
+            for(auto* button:{&load,&edit}) {
                 button->setColour(juce::TextButton::textColourOffId,colour);
                 button->setColour(juce::TextButton::buttonColourId,colour.withAlpha(.12f));
                 button->setColour(juce::TextButton::buttonOnColourId,colour);
@@ -110,12 +111,13 @@ public:
                 chooser=std::make_unique<juce::FileChooser>("Select an installed VST3 effect",vst3ChooserStart(),"*.vst3");
                 juce::Component::SafePointer<UtilityEditor> safe(this);
                 chooser->launchAsync(juce::FileBrowserComponent::openMode|juce::FileBrowserComponent::canSelectFiles|juce::FileBrowserComponent::canSelectDirectories,[safe](const juce::FileChooser& c){
-                    if(safe&&c.getResult().exists()){rememberVst3Folder(c.getResult());auto error=safe->owner.loadPlugin(c.getResult());if(error.isNotEmpty())juce::AlertWindow::showMessageBoxAsync(juce::AlertWindow::WarningIcon,"Could not load VST3",error);safe->info.setText(error.isEmpty()?safe->owner.pluginName():error,juce::dontSendNotification);}
+                    if(safe&&c.getResult().exists()){rememberVst3Folder(c.getResult());auto error=safe->owner.loadPlugin(c.getResult());safe->owner.stateChanged();if(error.isNotEmpty())juce::AlertWindow::showMessageBoxAsync(juce::AlertWindow::WarningIcon,"Could not load VST3",error);safe->info.setText(error.isEmpty()?safe->owner.pluginName():error,juce::dontSendNotification);}
                 });
             };
             edit.onClick=[this]{owner.showPluginEditor();};
-            pin.setClickingTogglesState(true);pin.setToggleState(p.pluginWindowPinned(),juce::dontSendNotification);
-            pin.onClick=[this]{owner.setPluginWindowPinned(pin.getToggleState());};
+            pin.setToggleState(p.pluginWindowPinned(),juce::dontSendNotification);
+            pin.setColour(juce::ToggleButton::textColourId,juce::Colour(0xffd7dde5));pin.setColour(juce::ToggleButton::tickColourId,colour);pin.setColour(juce::ToggleButton::tickDisabledColourId,colour.withAlpha(.4f));
+            pin.onClick=[this]{owner.setPluginWindowPinned(pin.getToggleState());owner.stateChanged();};
             // Curve to hosted-plugin parameter: pick a target, the curve then moves it between Mod Min and Mod Max.
             modLow=std::make_unique<shaperui::RackKnob>(p.state,"modMin","Mod Min",colour);
             modHigh=std::make_unique<shaperui::RackKnob>(p.state,"modMax","Mod Max",colour);
@@ -125,7 +127,7 @@ public:
             target.setColour(juce::ComboBox::textColourId,juce::Colour(0xffd7dde5));target.setColour(juce::ComboBox::backgroundColourId,juce::Colour(0xff141820));
             target.setColour(juce::ComboBox::outlineColourId,colour.withAlpha(.5f));target.setColour(juce::ComboBox::arrowColourId,colour);
             target.setTooltip("Choose a parameter of the loaded VST3 to move with the curve. Off leaves the plugin untouched.");
-            target.onChange=[this]{const int id=target.getSelectedId();owner.setModulationTarget(id>=2&&(size_t)(id-2)<targets.size()?targets[(size_t)(id-2)].id:juce::String());};
+            target.onChange=[this]{const int id=target.getSelectedId();owner.setModulationTarget(id>=2&&(size_t)(id-2)<targets.size()?targets[(size_t)(id-2)].id:juce::String());owner.stateChanged();};
             shownPlugin=p.pluginName();refreshTargets();
         }else info.setText("0% Mono  /  100% Original stereo  /  200% Wide",juce::dontSendNotification);
         setSize(1060,700);startTimerHz(5);
@@ -141,7 +143,7 @@ public:
             sidebar.setBounds(0,0,dock-12,292);sidebar.toFront(false);
             fxTitle.setBounds(16,16,sidebar.getWidth()-32,28);
             info.setBounds(16,56,sidebar.getWidth()-32,72);
-            load.setBounds(16,150,sidebar.getWidth()-32,30);edit.setBounds(16,192,sidebar.getWidth()-32,30);pin.setBounds(16,234,sidebar.getWidth()-32,30);
+            load.setBounds(16,150,sidebar.getWidth()-32,30);edit.setBounds(16,192,sidebar.getWidth()-32,30);pin.setBounds(16,232,sidebar.getWidth()-32,26);
             mixLegend.setBounds(getWidth()-184,2,180,76);mixLegend.toFront(false);
             targetLabel.setBounds(176,10,260,18);target.setBounds(176,32,260,28);modLow->setBounds(452,8,68,64);modHigh->setBounds(528,8,68,64);
         }
@@ -251,6 +253,7 @@ void UtilityEffect::getStateInformation(juce::MemoryBlock& data){
     juce::MemoryBlock bytes;curve->getStateInformation(bytes);xml->createNewChildElement("Curve")->addTextElement(bytes.toBase64Encoding());
     const juce::ScopedLock lock(pluginLock);
     if(external&&modId.isNotEmpty())xml->setAttribute("modTarget",modId);
+    if(external&&pinned)xml->setAttribute("pinWindow",true); // old sessions have no attribute = off
     if(plugin){xml->addChildElement(description.createXml().release());bytes.reset();plugin->getStateInformation(bytes);xml->createNewChildElement("PluginState")->addTextElement(bytes.toBase64Encoding());}
     copyXmlToBinary(*xml,data);
 }
@@ -264,6 +267,7 @@ void UtilityEffect::setStateInformation(const void* data,int size){
                 auto error=loadPlugin(juce::File(desc.fileOrIdentifier));if(error.isNotEmpty()){const juce::ScopedLock lock(pluginLock);closePluginEditor();modParam=nullptr;plugin.reset();status="Missing / unavailable: "+desc.name;}
                 else if(auto* s=xml->getChildByName("PluginState")){juce::MemoryBlock b;if(b.fromBase64Encoding(s->getAllSubText())){const juce::ScopedLock lock(pluginLock);plugin->setStateInformation(b.getData(),(int)b.getSize());}}
             }}else{const juce::ScopedLock lock(pluginLock);closePluginEditor();modParam=nullptr;plugin.reset();status="No VST3 loaded";}
+            pinned=xml->getBoolAttribute("pinWindow",false);
             setModulationTarget(xml->getStringAttribute("modTarget")); // after the plugin is back; old sessions have no attribute = off
         }
         (external?fxcurve::forceCV(*curve):widthcurve::forceCV(*curve));
