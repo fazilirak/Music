@@ -20,6 +20,7 @@ public:
     std::vector<HostedParameterInfo> hostedParameters();
     bool setModulationTarget(const juce::String&); // empty id = off; the id is kept even if the plugin lacks it
     juce::String modulationTarget();
+    bool modulationActive(); // a target is chosen and found in the loaded plugin
     float hostedParameterValue(const juce::String&);
     void showPluginEditor();
     void closePluginEditor();

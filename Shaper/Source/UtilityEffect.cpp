@@ -81,6 +81,11 @@ class UtilityEditor final : public juce::AudioProcessorEditor, public RackEditor
         if(owner.external){
             const auto name=owner.pluginName();info.setText(name,juce::dontSendNotification);
             if(name!=shownPlugin){shownPlugin=name;refreshTargets();} // plugin loaded from the button or restored from a session
+            // Only the knobs that act are bright: Min/Max Mix without a target, Mod Min/Max with one (the mix is fixed then).
+            const bool active=owner.modulationActive();
+            auto show=[](shaperui::RackKnob* k,bool on){k->setEnabled(on);k->setInterceptsMouseClicks(on,on);k->setAlpha(on?1.f:.35f);};
+            show(low.get(),!active);show(high.get(),!active);show(modLow.get(),active);show(modHigh.get(),active);
+            mixLegend.setText(active?"MIX FIXED\nCurve drives target":"CURVE MIX\nDry to wet",juce::dontSendNotification);
         }
     }
 public:
@@ -217,6 +222,7 @@ void UtilityEffect::processBlock(juce::AudioBuffer<float>& b,juce::MidiBuffer& m
     (external?fxcurve::forceCV(*curve):widthcurve::forceCV(*curve));curve->setPlayHead(getPlayHead());events.clear();events.addEvents(midi,0,n,0);curve->processBlock(cv,events);
     const juce::ScopedTryLock lock(pluginLock); // UI yüklerken beklemek yerine kuru geç.
     auto* fx=lock.isLocked()?plugin.get():nullptr;
+    const bool modulating=external&&fx&&modParam; // a parameter target is active: keep the plugin fully wet so only that parameter moves
     const int fxLatency=fx?juce::jlimit(0,delay.getNumSamples()-capacity-1,fx->getLatencySamples()):0;
     if(fx){
         for(int i=0;i<n;++i){
@@ -240,7 +246,7 @@ void UtilityEffect::processBlock(juce::AudioBuffer<float>& b,juce::MidiBuffer& m
         float dry[2];for(int c=0;c<2;++c){delay.setSample(c,write,b.getSample(c,i));dry[c]=delay.getSample(c,(write+delay.getNumSamples()-lookahead-fxLatency)%delay.getNumSamples());}
         write=(write+1)%delay.getNumSamples();
         if(!external){auto stereo=widthSample(dry[0],dry[1],amount);b.setSample(0,i,stereo.first);b.setSample(1,i,stereo.second);}
-        else {const float mix=juce::jlimit(0.f,1.f,amount);for(int c=0;c<2;++c)b.setSample(c,i,fx?dry[c]+mix*(wet.getSample(c,i)-dry[c]):dry[c]);}
+        else {const float mix=modulating?1.f:juce::jlimit(0.f,1.f,amount);for(int c=0;c<2;++c)b.setSample(c,i,fx?dry[c]+mix*(wet.getSample(c,i)-dry[c]):dry[c]);}
         const float blend=outputMix.getNextValue(),gain=outputGain.getNextValue();
         auto stereo=widthSample(dry[0]+blend*(b.getSample(0,i)-dry[0]),dry[1]+blend*(b.getSample(1,i)-dry[1]),outputWidth.getNextValue());
         b.setSample(0,i,stereo.first*gain);b.setSample(1,i,stereo.second*gain);
@@ -297,6 +303,7 @@ bool UtilityEffect::setModulationTarget(const juce::String& id) {
     return false;
 }
 juce::String UtilityEffect::modulationTarget(){const juce::ScopedLock lock(pluginLock);return modId;}
+bool UtilityEffect::modulationActive(){const juce::ScopedLock lock(pluginLock);return modParam!=nullptr;}
 float UtilityEffect::hostedParameterValue(const juce::String& id) {
     const juce::ScopedLock lock(pluginLock);
     if(plugin)for(auto* p:plugin->getParameters())if(auto* h=dynamic_cast<juce::HostedAudioProcessorParameter*>(p))if(h->getParameterID()==id)return p->getValue();
