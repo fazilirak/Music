@@ -47,9 +47,13 @@ bool usableModulationTarget(juce::AudioPluginInstance& host,juce::AudioProcessor
 }
 class HostedWindow final : public juce::DocumentWindow {
 public:
-    HostedWindow(juce::AudioPluginInstance& p):DocumentWindow(p.getName(),juce::Colour(0xff141820),closeButton){
+    HostedWindow(juce::AudioPluginInstance& p,bool hasPos,int x,int y):DocumentWindow(p.getName(),juce::Colour(0xff141820),closeButton){
         setUsingNativeTitleBar(true);setContentOwned(p.createEditorIfNeeded(),true);
-        centreWithSize(getWidth(),getHeight());setVisible(true);
+        centreWithSize(getWidth(),getHeight());
+        if(hasPos){ // reopen where it was left, but only if its title bar would still be on a screen (monitor unplugged = centred)
+            for(auto& d:juce::Desktop::getInstance().getDisplays().displays)if(d.userArea.contains(juce::Point<int>(x+40,y+20))){setTopLeftPosition(x,y);break;}
+        }
+        setVisible(true);
     }
     void closeButtonPressed() override{setVisible(false);}
 };
@@ -224,10 +228,10 @@ juce::String UtilityEffect::loadPlugin(const juce::File& file){
     setLatencySamples(lookahead+plugin->getLatencySamples());return {};
 }
 juce::String UtilityEffect::pluginName(){const juce::ScopedLock lock(pluginLock);return status;}
-void UtilityEffect::showPluginEditor(){const juce::ScopedLock lock(pluginLock);if(plugin&&plugin->hasEditor()){if(!pluginWindow)pluginWindow=std::make_unique<HostedWindow>(*plugin);pluginWindow->setAlwaysOnTop(pinned);pluginWindow->setVisible(true);pluginWindow->toFront(true);}}
+void UtilityEffect::showPluginEditor(){const juce::ScopedLock lock(pluginLock);if(plugin&&plugin->hasEditor()){if(!pluginWindow)pluginWindow=std::make_unique<HostedWindow>(*plugin,hasWinPos,winX,winY);pluginWindow->setAlwaysOnTop(pinned);pluginWindow->setVisible(true);pluginWindow->toFront(true);}}
 void UtilityEffect::closePluginEditor(){pluginWindow.reset();windowOpen=false;}
 void UtilityEffect::editorClosed(){syncWindowOpen();const juce::ScopedLock lock(pluginLock);pluginWindow.reset();}
-void UtilityEffect::syncWindowOpen(){const juce::ScopedLock lock(pluginLock);windowOpen=pluginWindow!=nullptr&&pluginWindow->isVisible();}
+void UtilityEffect::syncWindowOpen(){const juce::ScopedLock lock(pluginLock);windowOpen=pluginWindow!=nullptr&&pluginWindow->isVisible();if(pluginWindow){const auto pos=pluginWindow->getPosition();winX=pos.x;winY=pos.y;hasWinPos=true;}}
 bool UtilityEffect::consumeReopen(){return pinned&&windowOpen;}
 void UtilityEffect::setPluginWindowPinned(bool pin){pinned=pin;if(pluginWindow)pluginWindow->setAlwaysOnTop(pin);}
 void UtilityEffect::processBlock(juce::AudioBuffer<float>& b,juce::MidiBuffer& midi){
@@ -276,6 +280,7 @@ void UtilityEffect::getStateInformation(juce::MemoryBlock& data){
     if(external&&modId.isNotEmpty())xml->setAttribute("modTarget",modId);
     if(external&&pinned)xml->setAttribute("pinWindow",true); // old sessions have no attribute = off
     if(external&&pinned&&windowOpen)xml->setAttribute("windowOpen",true);
+    if(external&&hasWinPos){xml->setAttribute("windowX",winX.load());xml->setAttribute("windowY",winY.load());}
     if(plugin){xml->addChildElement(description.createXml().release());bytes.reset();plugin->getStateInformation(bytes);xml->createNewChildElement("PluginState")->addTextElement(bytes.toBase64Encoding());}
     copyXmlToBinary(*xml,data);
 }
@@ -290,6 +295,7 @@ void UtilityEffect::setStateInformation(const void* data,int size){
                 else if(auto* s=xml->getChildByName("PluginState")){juce::MemoryBlock b;if(b.fromBase64Encoding(s->getAllSubText())){const juce::ScopedLock lock(pluginLock);plugin->setStateInformation(b.getData(),(int)b.getSize());}}
             }}else{const juce::ScopedLock lock(pluginLock);closePluginEditor();modParam=nullptr;plugin.reset();status="No VST3 loaded";}
             pinned=xml->getBoolAttribute("pinWindow",false);windowOpen=pinned&&xml->getBoolAttribute("windowOpen",false);
+            hasWinPos=xml->hasAttribute("windowX")&&xml->hasAttribute("windowY");if(hasWinPos){winX=xml->getIntAttribute("windowX");winY=xml->getIntAttribute("windowY");}
             setModulationTarget(xml->getStringAttribute("modTarget")); // after the plugin is back; old sessions have no attribute = off
         }
         (external?fxcurve::forceCV(*curve):widthcurve::forceCV(*curve));

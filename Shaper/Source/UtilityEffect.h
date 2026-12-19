@@ -62,6 +62,8 @@ private:
     juce::String status{"No VST3 loaded"};
     juce::String modId;                          // saved with the session; guarded by pluginLock
     juce::AudioProcessorParameter* modParam=nullptr; // owned by plugin; guarded by pluginLock
+    std::atomic<bool> hasWinPos{false};          // the plugin window was moved or restored: reopen it at winX/winY
+    std::atomic<int> winX{0},winY{0};
     std::atomic<bool> windowOpen{false};         // plugin window was showing; saved only while pinned
     std::atomic<bool> pinned{false};             // hosted plugin window stays on top and open; saved with the session
     float modSent=-1.f;                          // last value sent from the audio thread
