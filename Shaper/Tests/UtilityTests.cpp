@@ -61,6 +61,13 @@ int main(int argc,char** argv){try{
         std::cout<<"PASS 12 A/B hosted F-Saturator state/audio switches\n";
     }}
     UtilityEffect fx(true);fx.prepareToPlay(48000,256);require(fx.loadPlugin(juce::File("bad.txt")).isNotEmpty(),"Reject non-VST3");
+    // Curve-to-parameter modulation: FX only, off by default, target id survives a missing plugin and session recall.
+    require(fx.state.getParameter("modMin")&&fx.state.getParameter("modMax"),"FX modulation depth parameters");
+    {UtilityEffect w(false);require(!w.state.getParameter("modMin"),"Width has no modulation depth parameters");}
+    require(fx.modulationTarget().isEmpty(),"Modulation target off by default");
+    require(!fx.setModulationTarget("missing")&&fx.modulationTarget()=="missing","Unknown target kept without a plugin");
+    {juce::MemoryBlock b;fx.getStateInformation(b);UtilityEffect again(true);again.setStateInformation(b.getData(),(int)b.getSize());require(again.modulationTarget()=="missing","Missing-plugin target survives recall");}
+    require(fx.setModulationTarget({})&&fx.modulationTarget().isEmpty(),"Modulation target clears");
     if(argc>1){
         auto error=fx.loadPlugin(juce::File(juce::String(argv[1])));require(error.isEmpty(),error.toRawUTF8());
         juce::MemoryBlock state;fx.getStateInformation(state);UtilityEffect copy(true);copy.prepareToPlay(48000,256);copy.setStateInformation(state.getData(),(int)state.getSize());require(copy.pluginName()==fx.pluginName(),"Hosted effect recall");
@@ -71,6 +78,17 @@ int main(int argc,char** argv){try{
             for(int i=0;i<256;++i)errors[(int)mix]+=std::abs(audio.getSample(0,i)-.1f*std::sin(i*.1f));
         }
         require(errors[0]<1e-4,"FX curve dry endpoint exact");require(errors[1]>1e-3,"FX wet endpoint differs from dry");
+        {
+            auto params=copy.hostedParameters();require(!params.empty(),"Hosted parameters listed");
+            auto pick=params.front().id;for(auto& p:params)if(p.name.startsWith("Intensity"))pick=p.id;
+            require(copy.setModulationTarget(pick),"Modulation target resolves");
+            set(copy.state,"modMin",.25f);set(copy.state,"modMax",.25f);
+            for(int b=0;b<4;++b){audio.clear();copy.processBlock(audio,midi);}
+            require(std::abs(copy.hostedParameterValue(pick)-.25f)<.02f,"Curve drives the hosted parameter");
+            juce::MemoryBlock modState;copy.getStateInformation(modState);UtilityEffect again(true);again.prepareToPlay(48000,256);
+            again.setStateInformation(modState.getData(),(int)modState.getSize());require(again.modulationTarget()==pick,"Modulation target recall");
+            std::cout<<"Curve-to-parameter modulation and recall passed\n";
+        }
         std::cout<<"Hosted VST3 load, audio and state recall: "<<copy.pluginName()<<"\n";
     }
     if(argc>1)require(dynamic_cast<UtilityEffect&>(rack.module(9)).loadPlugin(juce::File(juce::String(argv[1]))).isEmpty(),"FX screenshot plugin");
