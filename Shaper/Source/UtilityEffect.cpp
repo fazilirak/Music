@@ -65,6 +65,14 @@ class UtilityEditor final : public juce::AudioProcessorEditor, public RackEditor
     juce::ComboBox target;
     std::vector<UtilityEffect::HostedParameterInfo> targets;
     juce::String shownPlugin;
+    int namesCheck=0;
+    // True when the hosted plugin now reports other parameter names (multi-mode plugins rename them when their mode changes).
+    bool targetsChanged(){
+        const auto now=owner.hostedParameters();
+        if(now.size()!=targets.size())return true;
+        for(size_t i=0;i<now.size();++i)if(now[i].id!=targets[i].id||now[i].name!=targets[i].name)return true;
+        return false;
+    }
     // Lists the hosted plugin's automatable parameters; the saved target stays selected when it still exists.
     void refreshTargets(){
         targets=owner.hostedParameters();target.clear(juce::dontSendNotification);target.addItem("Off",1);
@@ -81,6 +89,7 @@ class UtilityEditor final : public juce::AudioProcessorEditor, public RackEditor
         if(owner.external){
             const auto name=owner.pluginName();info.setText(name,juce::dontSendNotification);
             if(name!=shownPlugin){shownPlugin=name;refreshTargets();} // plugin loaded from the button or restored from a session
+            else if(++namesCheck>=5){namesCheck=0;if(!target.isPopupActive()&&targetsChanged())refreshTargets();} // plugin changed its parameter names or mode
             // Only the knobs that act are bright: Min/Max Mix without a target, Mod Min/Max with one (the mix is fixed then).
             const bool active=owner.modulationActive();
             auto show=[](shaperui::RackKnob* k,bool on){k->setEnabled(on);k->setInterceptsMouseClicks(on,on);k->setAlpha(on?1.f:.35f);};
