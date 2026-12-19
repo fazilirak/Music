@@ -15,8 +15,17 @@ public:
     juce::String loadPlugin(const juce::File&);
     juce::String pluginName();
     bool setHostedParameter(const juce::String&,float);
+    // The FX curve can drive one automatable parameter of the hosted plugin between "modMin" and "modMax".
+    struct HostedParameterInfo{juce::String id,name;};
+    std::vector<HostedParameterInfo> hostedParameters();
+    bool setModulationTarget(const juce::String&); // empty id = off; the id is kept even if the plugin lacks it
+    juce::String modulationTarget();
+    float hostedParameterValue(const juce::String&);
     void showPluginEditor();
     void closePluginEditor();
+    void editorClosed(){if(!pinned)closePluginEditor();} // a pinned plugin window outlives the Jellybone editor
+    void setPluginWindowPinned(bool);
+    bool pluginWindowPinned() const{return pinned;}
     void prepareToPlay(double,int) override;
     void releaseResources() override;
     void processBlock(juce::AudioBuffer<float>&,juce::MidiBuffer&) override;
@@ -46,6 +55,10 @@ private:
     std::unique_ptr<juce::DocumentWindow> pluginWindow;
     juce::PluginDescription description;
     juce::String status{"No VST3 loaded"};
+    juce::String modId;                          // saved with the session; guarded by pluginLock
+    juce::AudioProcessorParameter* modParam=nullptr; // owned by plugin; guarded by pluginLock
+    bool pinned=false;                           // hosted plugin window stays on top and open; UI thread only
+    float modSent=-1.f;                          // last value sent from the audio thread
     juce::AudioBuffer<float> cv,wet,delay,curveDelay;
     juce::MidiBuffer events;
     juce::SmoothedValue<float> motion,outputMix,outputGain,outputWidth;
